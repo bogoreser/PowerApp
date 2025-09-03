@@ -1,0 +1,22 @@
+[
+  {
+    "HasLibraryLogicalName": true,
+    "InstanceCount": 1,
+    "LibraryId": "97ff239d-1120-4b3e-8407-71939e3c356d",
+    "LibraryLogicalName": "quoteng_quotingcomponents_83125",
+    "LibraryVersion": "2025-09-01T07:10:09Z",
+    "OriginalComponentDefinitionTemplateId": "10db0dcda19c43af9f6de226a68066eb",
+    "RefusedSourceLastTimeSaved": "0001-01-01T00:00:00",
+    "SourceLastTimeSaved": "2025-09-01T07:10:12.482+00:00"
+  },
+  {
+    "HasLibraryLogicalName": true,
+    "InstanceCount": 4,
+    "LibraryId": "97ff239d-1120-4b3e-8407-71939e3c356d",
+    "LibraryLogicalName": "quoteng_quotingcomponents_83125",
+    "LibraryVersion": "2025-09-01T07:10:09Z",
+    "OriginalComponentDefinitionTemplateId": "f3e352262cbc452b9b5374ed661f92aa",
+    "RefusedSourceLastTimeSaved": "0001-01-01T00:00:00",
+    "SourceLastTimeSaved": "2025-09-01T07:10:12.482+00:00"
+  }
+]

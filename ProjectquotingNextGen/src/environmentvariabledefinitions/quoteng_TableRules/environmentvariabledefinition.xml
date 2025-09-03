@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_TableRules">
+  <defaultvalue>[{"table":"Projekttabelle","allowInGenericFlow":false,"filter":{"bid":{"deny":["needed Sales Margin","choose CM / discount"]},"tss":{"deny":["needed Sales Margin","choose CM / discount"]}}},{"table":"PriceBookTable","allowInGenericFlow":false}, {"table":"Summary","allowInGenericFlow":false,"filter":{"bid":{"deny":["HQ","World"]}}}]</defaultvalue>
+  <description default="Rules what table can be accessed by the generic table workflow and what column limitation exists">
+    <label description="Rules what table can be accessed by the generic table workflow and what column limitation exists" languagecode="1033" />
+  </description>
+  <displayname default="TableRules">
+    <label description="TableRules" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

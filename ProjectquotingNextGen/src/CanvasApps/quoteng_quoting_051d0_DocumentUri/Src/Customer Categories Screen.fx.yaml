@@ -1,0 +1,1773 @@
+"'Customer Categories Screen' As screen":
+    Height: =If('Customer Categories Screen'.Printing, conTableHeaderAreaCC.Height + conCustomerCategoriesTableCC.Height + 'conBorderBetwwenTable&CalculationCC'.Height + conTableCalculationCC.Height, Max(App.Height, App.MinScreenHeight))
+    OnVisible: |
+        =UpdateContext(
+            {
+                locCustomerCategoriesCalculationSpinner: true,
+                locSumInterestSpecialTPCC: 0
+            }
+        );
+        ClearCollect(
+            colCustomerCategoriesAggregatedData,
+            AddColumns(
+                GroupBy(
+                    Filter(
+                        colQuoteRows,
+                        IsItemGroup = false
+                    ),
+                    CustomerCategories,
+                    CustomerCategoriesGrouping
+                ),
+                BasePriceTotal,
+                Sum(
+                    ForAll(
+                        CustomerCategoriesGrouping,
+                        If(
+                            !IsBlank(SingleCosts),
+                            SingleCosts * QTY,
+                            LookUp(
+                                colPriceBook,
+                                'Article No_x002e_' = ArticalNo,
+                                'Base Price €'
+                            ) * QTY
+                        )
+                    ),
+                    Value
+                ),
+                SpecialTP,
+                RoundUp(
+                    Sum(
+                        CustomerCategoriesGrouping.TP,
+                        TP
+                    ),
+                    3
+                ),
+                CRP,
+                RoundUp(
+                    Sum(
+                        CustomerCategoriesGrouping.CRP,
+                        CRP
+                    ),
+                    3
+                ),
+                CRPLocalCurrency,
+                RoundUp(
+                    Sum(
+                        CustomerCategoriesGrouping.CRPLocalCurrency,
+                        CRPLocalCurrency
+                    ),
+                    3
+                )
+            )
+        );
+        Patch(
+            colCustomerCategoriesAggregatedData,
+            LookUp(
+                colCustomerCategoriesAggregatedData,
+                IsBlank(CustomerCategories)
+            ),
+            {CustomerCategories: "No Customer Categories"}
+        );
+        UpdateContext(
+            {
+                locDefaultSortIconCustomerGrouping: true,
+                locCustomerCategoriesCalculationSpinner: false
+            }
+        );
+        Select(icoSortCustomerGroupingCC);
+
+    conMainCustomerCategories As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutMode: =LayoutMode.Auto
+        LayoutOverflowX: =LayoutOverflow.Scroll
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conScreenHeaderRoleCustomerCategories As groupContainer.horizontalAutoLayoutContainer:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =If('Customer Categories Screen'.Printing, DropShadow.None, DropShadow.Light)
+            Fill: |-
+                =If(
+                    IsBID,
+                    gblAppTheming.headerColor_BID,
+                    If(
+                        IsTSS,
+                        gblAppTheming.headerColor_TSS,
+                        If(
+                            IsFI,
+                            gblAppTheming.headerColor_FI,
+                            gblAppTheming.headerColor_Default
+                        )
+                    )
+                )
+            FillPortions: =0
+            Height: =gblAppTheming.headerScreenHeight + gblAppTheming.headerScreenRoleHeight
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            X: =40
+            Y: =40
+            ZIndex: =1
+
+            conScreenHeaderCustomerCategories As groupContainer.manualLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =gblAppTheming.headerColor_Default
+                FillPortions: =0
+                Height: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ContainerHeaderSize, gblAppTheming.headerScreenHeight)
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                Width: =Parent.Width
+                X: =40
+                Y: =40
+                ZIndex: =1
+
+                lblScreenCaptionCustomerCategories As label:
+                    Align: =Align.Center
+                    BorderColor: =App.Theme.Colors.Darker40
+                    Color: =gblAppTheming.Caption_FontColor
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Font: =gblAppTheming.Caption_Font
+                    FontWeight: =gblAppTheming.Caption_FontWeight
+                    Height: =Parent.Height
+                    Italic: =gblAppTheming.Caption_Italic
+                    PaddingBottom: =0
+                    PaddingLeft: =0   
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_CaptionSize, gblAppTheming.Caption_FontSize)
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: =If(Not(IsBlank(gblSelectedProjectDetail)), gblSelectedProjectDetail.CustomerName & " - " & gblSelectedProjectDetail.ProjectName, "Quote Line Edit")
+                    Underline: =gblAppTheming.Caption_Underline
+                    Width: =Parent.Width
+                    ZIndex: =1
+
+                conScreenHeaderElementsCustomerCategories As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    Fill: =RGBA(0,0,0,0)
+                    Height: =Parent.Height
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =1
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =15
+                    Width: =Parent.Width
+                    ZIndex: =2
+
+                    icoLogo_CustomerCategories As image:
+                        BorderColor: =gblAppTheming.img_FocusColor
+                        Height: =80
+                        Image: =logo_rgb
+                        OnSelect: =
+                        PaddingRight: =0.00
+                        PaddingTop: =0.00
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Width: =141.50
+                        X: =14.82
+                        ZIndex: =1
+
+                    icoBack_CustomerCategories As icon:
+                        BorderColor: =gblAppTheming.img_FocusColor
+                        Color: =gblAppTheming.ico_Color
+                        DisplayMode: =If(!gblSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                        Fill: =gblAppTheming.ico_BgColor
+                        Height: =32
+                        Icon: =Icon.BackArrow
+                        OnSelect: |-
+                            =
+                            //#BeginDuplicatedCode
+                            //DiscardOrNavigateToDiscardDialog()
+                            //#Code
+                            If(
+                                btnSaveAllChanges.DisplayMode = DisplayMode.Disabled,
+                                Navigate('Project Overview Screen'),
+                                Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'});
+                            )
+                            //#EndDuplicatedCode
+                        TabIndex: =0
+                        Visible: =!'Customer Categories Screen'.Printing
+                        Width: =32
+                        X: =40
+                        Y: =40
+                        ZIndex: =2
+
+                    conScreenHeaderElementsRightCustomerCategories As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =Parent.Height
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingRight: =15
+                        ZIndex: =3
+
+                        btnSaveAllChangesCustomerCategories As button:
+                            BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                            BorderThickness: =gblAppTheming.btn_BorderThickness
+                            Color: =gblAppTheming.btnPrimary_FontColor
+                            DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                            DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                            DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                            DisplayMode: |-
+                                =If(
+                                    !gblSaving && Or(
+                                        !IsEmpty(colUpdatePortfolioElements),
+                                        !IsEmpty(colUpdateOptions),
+                                        !IsEmpty(colCUD),
+                                        !IsEmpty(colItemGroupsCUD),
+                                        gblEnableOptions <> chkEnableOptions.Value
+                                    ),
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                            Fill: =gblAppTheming.btnPrimary_Fill
+                            FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                            FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                            Font: =gblAppTheming.btn_Font
+                            FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                            Height: =gblAppTheming.btn_Height
+                            HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                            HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                            HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                            OnSelect: |-
+                                =Set(
+                                    gblSaving,
+                                    true
+                                );
+                                With(
+                                    {
+                                        varQuoteData: JSON(
+                                            {
+                                                table: "Projekttabelle",
+                                                keyField: "GUID",
+                                                operations: colCUD
+                                            }
+                                        ),
+                                        varOptionsData: JSON(
+                                            {
+                                                table: "OptionsTable",
+                                                keyField: "GUID",
+                                                operations: colUpdateOptions
+                                            },
+                                            JSONFormat.IncludeBinaryData
+                                        ),
+                                        varPortfolioElementData: JSON(
+                                            {
+                                                table: "PortfolioElementTable",
+                                                keyField: "Portfolio Element Nr_x002e_",
+                                                operations: colUpdatePortfolioElements
+                                            },
+                                            JSONFormat.IncludeBinaryData
+                                        ),
+                                        varUpdateOptionsEnabled: JSON(
+                                            {
+                                                table: "OptionToggle",
+                                                keyField: "Property",
+                                                operations: [
+                                                    {
+                                                        type: "modify",
+                                                        key: "OPTION ON - OPTION OFF",
+                                                        data: {
+                                                            State: If(
+                                                                chkEnableOptions.Value,
+                                                                "yes",
+                                                                "no"
+                                                            )
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ),
+                                        varItemGroupData: JSON(
+                                            {
+                                                table: "ItemGroups",
+                                                keyField: "GUID",
+                                                operations: colItemGroupsCUD
+                                            }
+                                        ),
+                                        varCalculationDateTimeStamp: JSON(
+                                            {
+                                                table: "MenuTable",
+                                                keyField: "Property",
+                                                operations: [
+                                                    {
+                                                        type: "modify",
+                                                        key: "Calculation Date:",
+                                                        data: {
+                                                            Value: Text(
+                                                                Now(),
+                                                                DateTimeFormat.ShortDate
+                                                            )
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ),
+                                        varMustWaitForDataToPersist: false
+                                    },
+                                    Concurrent(
+                                        If(
+                                            CountRows(colCUD) > 0,
+                                            With(
+                                                {
+                                                    varCUDRespond: WriteQuoteData.Run(
+                                                        gblSelectedProjectDetail.ProjectFolder,
+                                                        gblSelectedProjectDetail.QuoteFileName,
+                                                        varQuoteData,
+                                                        varMustWaitForDataToPersist
+                                                    ).success
+                                                },
+                                                If(
+                                                    varCUDRespond,
+                                                    Notify(
+                                                        "Save was successful",
+                                                        NotificationType.Success,
+                                                        3000
+                                                    );
+                                                    Clear(colCUD),
+                                                    Notify(
+                                                        "Save failed. Please try again.",
+                                                        NotificationType.Error,
+                                                        3000
+                                                    )
+                                                )
+                                            )
+                                        ),
+                                        If(
+                                            CountRows(colUpdateOptions) > 0,
+                                            With(
+                                                {
+                                                    varUpdateOptionsRespond: UpdateGenericTableV2.Run(
+                                                        varOptionsData,
+                                                        gblSelectedProjectDetail.ProjectFolder,
+                                                        gblSelectedProjectDetail.QuoteFileName,
+                                                        varMustWaitForDataToPersist
+                                                    ).success
+                                                },
+                                                If(
+                                                    varUpdateOptionsRespond,
+                                                    Notify(
+                                                        "Options save was successful",
+                                                        NotificationType.Success,
+                                                        3000
+                                                    );
+                                                    Clear(colUpdateOptions),
+                                                    Notify(
+                                                        "Saving the 'Options' failed. Please check your inputs and try again.",
+                                                        NotificationType.Error,
+                                                        3000
+                                                    )
+                                                )
+                                            )
+                                        ),
+                                        If(
+                                            CountRows(colUpdatePortfolioElements) > 0,
+                                            With(
+                                                {
+                                                    varUpdatePortfolioElementRespond: UpdateGenericTableV2.Run(
+                                                        varPortfolioElementData,
+                                                        gblSelectedProjectDetail.ProjectFolder,
+                                                        gblSelectedProjectDetail.QuoteFileName,
+                                                        varMustWaitForDataToPersist
+                                                    ).success
+                                                },
+                                                If(
+                                                    varUpdatePortfolioElementRespond,
+                                                    Notify(
+                                                        "Portfolio Element save was successful",
+                                                        NotificationType.Success,
+                                                        3000
+                                                    );
+                                                    Clear(colUpdatePortfolioElements),
+                                                    Notify(
+                                                        "Saving the 'Portfolio Elements' failed. Please check your inputs and try again.",
+                                                        NotificationType.Error,
+                                                        3000
+                                                    )
+                                                )
+                                            )
+                                        ),
+                                        If(
+                                            gblEnableOptions <> chkEnableOptions.Value,
+                                            With(
+                                                {
+                                                    varUpdateOptionsEnabledRespond: UpdateGenericTableV2.Run(
+                                                        varUpdateOptionsEnabled,
+                                                        gblSelectedProjectDetail.ProjectFolder,
+                                                        gblSelectedProjectDetail.QuoteFileName,
+                                                        varMustWaitForDataToPersist
+                                                    ).success
+                                                },
+                                                If(
+                                                    varUpdateOptionsEnabledRespond,
+                                                    Notify(
+                                                        "Changing 'Enable Options'-State save was successful",
+                                                        NotificationType.Success,
+                                                        3000
+                                                    );
+                                                    Set(
+                                                        gblEnableOptions,
+                                                        chkEnableOptions.Value
+                                                    ),
+                                                    Notify(
+                                                        "Saving the 'Enable Options'-State failed. Please check your inputs and try again.",
+                                                        NotificationType.Error,
+                                                        3000
+                                                    )
+                                                )
+                                            )
+                                        ),
+                                        If(
+                                            CountRows(colItemGroupsCUD) > 0,
+                                            With(
+                                                {
+                                                    varItemGroupDataRespond: UpdateGenericTableV2.Run(
+                                                        varItemGroupData,
+                                                        gblSelectedProjectDetail.ProjectFolder,
+                                                        gblSelectedProjectDetail.QuoteFileName,
+                                                        varMustWaitForDataToPersist
+                                                    ).success
+                                                },
+                                                If(
+                                                    varItemGroupDataRespond,
+                                                    Notify(
+                                                        "Saving Item Groups was successful",
+                                                        NotificationType.Success,
+                                                        3000
+                                                    );
+                                                    Clear(colItemGroupsCUD),
+                                                    Notify(
+                                                        "Saving Item Groups failed. Please try again.",
+                                                        NotificationType.Error,
+                                                        3000
+                                                    )
+                                                )
+                                            )
+                                        ),
+                                        With(
+                                            {
+                                                varCalculationDateRespond: UpdateGenericTableV2.Run(
+                                                    varCalculationDateTimeStamp,
+                                                    gblSelectedProjectDetail.ProjectFolder,
+                                                    gblSelectedProjectDetail.QuoteFileName,
+                                                    varMustWaitForDataToPersist
+                                                ).success
+                                            },
+                                            If(
+                                                !varCalculationDateRespond,
+                                                Notify(
+                                                    "Saving the current timestamp failed. Please check your connection and try again.",
+                                                    NotificationType.Error,
+                                                    3000
+                                                )
+                                            )
+                                        )
+                                    )
+                                );
+                                Set(
+                                    gblSaving,
+                                    false
+                                );
+                                Clear(colAssignedQuoteLines);
+                            PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                            PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                            PaddingRight: =gblAppTheming.btn_PaddingRight
+                            PaddingTop: =gblAppTheming.btn_PaddingTop
+                            PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                            PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                            PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                            RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                            RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                            RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                            RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                            Size: =gblAppTheming.btn_FontSize
+                            Text: ="Save All"
+                            Visible: =!'Customer Categories Screen'.Printing
+                            Width: =gblAppTheming.btn_Width
+                            X: =794
+                            Y: =380
+                            ZIndex: =2
+
+        navToolbarCC As NavigationToolbar:
+            ChildTabPriority: =true
+            cmpTheming: =gblAppTheming
+            ContentLanguage: =""
+            EnableChildFocus: =true
+            LayoutMinHeight: =640
+            LayoutMinWidth: =640
+            OnTabClicked: |-
+                =
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = TabClicked))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = TabClicked)
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+            Screens: =colNavigationToolBarScreens
+            Visible: =Not('Customer Categories Screen'.Printing)
+            ZIndex: =2
+
+        conCustomerCategoriesArea As groupContainer.horizontalAutoLayoutContainer:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =DropShadow.None
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =10
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            LayoutWrap: =true
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            ZIndex: =4
+
+            conCustomerCategoriesInteractionAreaCC As groupContainer.horizontalAutoLayoutContainer:
+                AlignInContainer: =AlignInContainer.SetByContainer
+                DropShadow: =DropShadow.None
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutMinHeight: =190
+                LayoutMinWidth: =180
+                LayoutMode: =LayoutMode.Auto
+                X: =59
+                Y: =121
+                ZIndex: =1
+
+                conCustomerCategoriesButtonCC As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =If('Customer Categories Screen'.Printing, 65, 45)
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =2
+                    LayoutJustifyContent: =LayoutJustifyContent.End
+                    LayoutMinHeight: =45
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingRight: =1
+                    Width: =Parent.Width
+                    X: =40
+                    Y: =40
+                    ZIndex: =1
+
+                    btnPrintCalculationCC As button:
+                        BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                        BorderThickness: =gblAppTheming.btn_BorderThickness
+                        Color: =gblAppTheming.btnPrimary_FontColor
+                        DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                        DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                        DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                        DisplayMode: =If(gblSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =gblAppTheming.btnPrimary_Fill
+                        FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                        Font: =gblAppTheming.btn_Font
+                        FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                        Height: =gblAppTheming.btn_Height
+                        HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                        HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                        HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                        OnSelect: =Print()
+                        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                        PaddingRight: =gblAppTheming.btn_PaddingRight
+                        PaddingTop: =gblAppTheming.btn_PaddingTop
+                        PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                        PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                        PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                        Size: =gblAppTheming.btn_FontSize
+                        Text: ="Print"
+                        Visible: =!'Customer Categories Screen'.Printing
+                        Width: =gblAppTheming.btn_Width
+                        X: =794
+                        Y: =380
+                        ZIndex: =1
+
+                    lblPrintDateCC As label:
+                        Align: =Align.Center
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        FontWeight: =FontWeight.Bold
+                        Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize)
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: |-
+                            ="Date: " & Text(Today(), "[$-en-US]mm/dd/yyyy")
+                        Visible: =If( 'Customer Categories Screen'.Printing, true, false)
+                        X: =40
+                        Y: =40
+                        ZIndex: =2
+
+                conCustomerCategoriesTableCC As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.Center
+                    DropShadow: =DropShadow.None
+                    FillPortions: =If(Not('Customer Categories Screen'.Printing),1)
+                    Height: =If( 'Customer Categories Screen'.Printing, conCustomerCategoriesTableValuesCC.Height + conTableCalculationCC.Height + 79)
+                    LayoutDirection: =LayoutDirection.Vertical
+                    LayoutMinHeight: =100
+                    LayoutMinWidth: =1
+                    LayoutMode: =LayoutMode.Auto
+                    LayoutOverflowX: =LayoutOverflow.Scroll
+                    Width: =Parent.Width
+                    X: =40
+                    Y: =40
+                    ZIndex: =2
+
+                    conTableHeaderAreaCC As groupContainer.horizontalAutoLayoutContainer:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Fill: =gblAppTheming.gal_TableHeaderFillColor
+                        FillPortions: =0
+                        Height: =If('Customer Categories Screen'.Printing, 80 ,50)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =500
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        RadiusBottomLeft: =gblAppTheming.gal_CaptionBorderRadiusBottom
+                        RadiusBottomRight: =gblAppTheming.gal_CaptionBorderRadiusBottom
+                        RadiusTopLeft: =gblAppTheming.gal_CaptionBorderRadiusTop
+                        RadiusTopRight: =gblAppTheming.gal_CaptionBorderRadiusTop
+                        Width: =Parent.Width
+                        Y: =40
+                        ZIndex: =1
+
+                        conTableHeaderAndSortIconCustomerGroupingCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.SetByContainer
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =Parent.Height
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =lblTableHeaderCustomerGroupingCC.Width + icoSortCustomerGroupingCC.Width
+                            ZIndex: =1
+
+                            lblTableHeaderCustomerGroupingCC As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Font: =gblAppTheming.Font
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: ="Customer Grouping"
+                                Tooltip: ="Customer Grouping"
+                                X: =40
+                                Y: =40
+                                ZIndex: =1
+
+                            icoSortCustomerGroupingCC As icon:
+                                BorderColor: =gblAppColors.Clementine
+                                Color: =gblAppColors.Clementine
+                                FocusedBorderColor: =gblAppColors.Clementine
+                                Height: =25
+                                Icon: =If(locDefaultSortIconCustomerGrouping, Icon.ArrowDown, Icon.ArrowUp)
+                                OnSelect: |-
+                                    =If(
+                                        locDefaultSortIconCustomerGrouping,
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "CustomerCategories",
+                                                locSortDirection: SortOrder.Ascending
+                                            }
+                                        ),
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "CustomerCategories",
+                                                locSortDirection: SortOrder.Descending
+                                            }
+                                        )
+                                    );
+                                    UpdateContext(
+                                        {
+                                            locDefaultSortIconBPTotal: true,
+                                            locDefaultSortIconSpecialTP: true,
+                                            locDefaultSortIconCRP: true,
+                                            locDefaultSortIconCRPLocalCurrency: true,
+                                            locDefaultSortIconCustomerGrouping: !locDefaultSortIconCustomerGrouping
+                                        }
+                                    )
+                                TabIndex: =0
+                                Tooltip: =If( locDefaultSortIconCustomerGrouping, "Ascending Sort", "Descending Sort")
+                                Visible: =!'Customer Categories Screen'.Printing
+                                Width: =40
+                                X: =40
+                                Y: =40
+                                ZIndex: =2
+
+                        conTableHeaderAndSortIconBPTotalCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.SetByContainer
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =Parent.Height
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =lblTableHeaderBPTotalCC.Width + icoSortBPTotalCC.Width
+                            ZIndex: =2
+
+                            lblTableHeaderBPTotalCC As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Font: =gblAppTheming.Font
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: ="BP Total"
+                                Tooltip: ="Base Price Total"
+                                Width: =160
+                                X: =40
+                                Y: =40
+                                ZIndex: =1
+
+                            icoSortBPTotalCC As icon:
+                                BorderColor: =gblAppColors.Clementine
+                                Color: =gblAppColors.Clementine
+                                Height: =25
+                                Icon: =If(locDefaultSortIconBPTotal, Icon.ArrowDown, Icon.ArrowUp)
+                                OnSelect: |-
+                                    =If(
+                                        locDefaultSortIconBPTotal,
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "BasePriceTotal",
+                                                locSortDirection: SortOrder.Ascending
+                                            }
+                                        ),
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "BasePriceTotal",
+                                                locSortDirection: SortOrder.Descending
+                                            }
+                                        )
+                                    );
+                                    UpdateContext(
+                                        {
+                                            locDefaultSortIconCustomerGrouping: true,
+                                            locDefaultSortIconSpecialTP: true,
+                                            locDefaultSortIconCRP: true,
+                                            locDefaultSortIconCRPLocalCurrency: true,
+                                            locDefaultSortIconBPTotal: !locDefaultSortIconBPTotal
+                                        }
+                                    )
+                                TabIndex: =0
+                                Tooltip: =If( locDefaultSortIconBPTotal, "Ascending Sort", "Descending Sort")
+                                Visible: =!'Customer Categories Screen'.Printing
+                                Width: =40
+                                X: =40
+                                Y: =40
+                                ZIndex: =2
+
+                        conTableHeaderAndSortIconSpecialTPCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.SetByContainer
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =Parent.Height
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =lblTableHeaderSpecialTPCC.Width + icoSortSpecialTPCC.Width
+                            ZIndex: =3
+
+                            lblTableHeaderSpecialTPCC As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Font: =gblAppTheming.Font
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: ="Special TP"
+                                Tooltip: ="Special Transfer Price"
+                                Width: =170
+                                X: =40
+                                Y: =40
+                                ZIndex: =1
+
+                            icoSortSpecialTPCC As icon:
+                                BorderColor: =gblAppColors.Clementine
+                                Color: =gblAppColors.Clementine
+                                Height: =25
+                                Icon: =If(locDefaultSortIconSpecialTP, Icon.ArrowDown, Icon.ArrowUp)
+                                OnSelect: |-
+                                    =If(
+                                        locDefaultSortIconSpecialTP,
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "SpecialTP",
+                                                locSortDirection: SortOrder.Ascending
+                                            }
+                                        ),
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "SpecialTP",
+                                                locSortDirection: SortOrder.Descending
+                                            }
+                                        )
+                                    );
+                                    UpdateContext(
+                                        {
+                                            locDefaultSortIconCustomerGrouping: true,
+                                            locDefaultSortIconBPTotal: true,
+                                            locDefaultSortIconCRP: true,
+                                            locDefaultSortIconCRPLocalCurrency: true,
+                                            locDefaultSortIconSpecialTP: !locDefaultSortIconSpecialTP
+                                        }
+                                    )
+                                TabIndex: =0
+                                Tooltip: =If( locDefaultSortIconSpecialTP, "Ascending Sort", "Descending Sort")
+                                Visible: =!'Customer Categories Screen'.Printing
+                                Width: =40
+                                X: =40
+                                Y: =40
+                                ZIndex: =2
+
+                        conTableHeaderAndSortIconCRPCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.SetByContainer
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =Parent.Height
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =lblTableHeaderCRPCC.Width + icoSortCRPCC.Width
+                            ZIndex: =4
+
+                            lblTableHeaderCRPCC As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: ="CRP"
+                                Tooltip: ="Customer Realized Price"
+                                Width: =170
+                                X: =40
+                                Y: =40
+                                ZIndex: =1
+
+                            icoSortCRPCC As icon:
+                                BorderColor: =gblAppColors.Clementine
+                                Color: =gblAppColors.Clementine
+                                Height: =25
+                                Icon: =If(locDefaultSortIconCRP, Icon.ArrowDown, Icon.ArrowUp)
+                                OnSelect: |-
+                                    =If(
+                                        locDefaultSortIconCRP,
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "CRP",
+                                                locSortDirection: SortOrder.Ascending
+                                            }
+                                        ),
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "CRP",
+                                                locSortDirection: SortOrder.Descending
+                                            }
+                                        )
+                                    );
+                                    UpdateContext(
+                                        {
+                                            locDefaultSortIconCustomerGrouping: true,
+                                            locDefaultSortIconSpecialTP: true,
+                                            locDefaultSortIconBPTotal: true,
+                                            locDefaultSortIconCRPLocalCurrency: true,
+                                            locDefaultSortIconCRP: !locDefaultSortIconCRP
+                                        }
+                                    )
+                                TabIndex: =0
+                                Tooltip: =If( locDefaultSortIconCRP, "Ascending Sort", "Descending Sort")
+                                Visible: =!'Customer Categories Screen'.Printing
+                                Width: =40
+                                X: =40
+                                Y: =40
+                                ZIndex: =2
+
+                        conTableHeaderAndSortIconCRPLocalCurrencyCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.SetByContainer
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =Parent.Height
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =lblTableHeaderCRPLocalCurrencyCC.Width + icoSortCRPLocalCurrencyCC.Width
+                            ZIndex: =5
+
+                            lblTableHeaderCRPLocalCurrencyCC As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: ="CRP - local Currency "
+                                Tooltip: ="Customer Realized Price - local Currency "
+                                Width: =200
+                                X: =40
+                                Y: =40
+                                ZIndex: =1
+
+                            icoSortCRPLocalCurrencyCC As icon:
+                                BorderColor: =gblAppColors.Clementine
+                                Color: =gblAppColors.Clementine
+                                Height: =25
+                                Icon: =If(locDefaultSortIconCRPLocalCurrency, Icon.ArrowDown, Icon.ArrowUp)
+                                OnSelect: |-
+                                    =If(
+                                        locDefaultSortIconCRPLocalCurrency,
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "CRPLocalCurrency",
+                                                locSortDirection: SortOrder.Ascending
+                                            }
+                                        ),
+                                        UpdateContext(
+                                            {
+                                                locSortBy: "CRPLocalCurrency",
+                                                locSortDirection: SortOrder.Descending
+                                            }
+                                        )
+                                    );
+                                    UpdateContext(
+                                        {
+                                            locDefaultSortIconCustomerGrouping: true,
+                                            locDefaultSortIconBPTotal: true,
+                                            locDefaultSortIconSpecialTP: true,
+                                            locDefaultSortIconCRP: true,
+                                            locDefaultSortIconCRPLocalCurrency: !locDefaultSortIconCRPLocalCurrency
+                                        }
+                                    )
+                                TabIndex: =0
+                                Tooltip: =If( locDefaultSortIconCRPLocalCurrency, "Ascending Sort", "Descending Sort")
+                                Visible: =!'Customer Categories Screen'.Printing
+                                Width: =40
+                                X: =40
+                                Y: =40
+                                ZIndex: =2
+
+                    conCustomerCategoriesTableValuesCC As groupContainer.manualLayoutContainer:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =If(Not('Customer Categories Screen'.Printing),1)
+                        Height: =If( 'Customer Categories Screen'.Printing, conCustomerCategoriesGalleryValues.Height * CountRows(galCustomerCategoriesCC.AllItems) + 15)
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =conTableHeaderAreaCC.LayoutMinWidth
+                        Width: =Parent.Width
+                        ZIndex: =2
+
+                        "galCustomerCategoriesCC As gallery.'BrowseLayout_Vertical_ThreeTextOneImageVariant_ver5.0'":
+                            '#CopilotOverlayLabel': ="Filtered"
+                            BorderColor: =gblAppTheming.gal_BorderColor
+                            DelayItemLoading: =true
+                            Fill: =gblAppTheming.gal_BgColor
+                            FocusedBorderThickness: =2
+                            Height: =Parent.Height
+                            Items: |-
+                                =SortByColumns(
+                                    colCustomerCategoriesAggregatedData,
+                                    locSortBy,
+                                    locSortDirection
+                                )
+                            Layout: =Layout.Vertical
+                            LoadingSpinner: =LoadingSpinner.Data
+                            OnSelect: =
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            TemplateFill: |-
+                                =If(
+                                    Not('Customer Categories Screen'.Printing),
+                                    If(
+                                        ThisItem.IsSelected,
+                                        ColorFade(
+                                            gblAppTheming.gal_SelectedBgColor,
+                                            -1%
+                                        ),
+                                        RGBA(
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        )
+                                    )
+                                )
+                            TemplatePadding: =0
+                            TemplateSize: =If('Customer Categories Screen'.Printing, 60, 47)
+                            Width: =Parent.Width
+                            ZIndex: =1
+
+                            shpCustomerCategoriesSelected As rectangle:
+                                Fill: =gblAppTheming.gal_SelectedColor
+                                Height: =Parent.TemplateHeight - gblAppTheming.gal_Spacing
+                                OnSelect: =Select(Parent)
+                                Visible: =If( Not('Customer Categories Screen'.Printing), ThisItem.IsSelected)
+                                Width: =4
+                                ZIndex: =1
+
+                            shpCustomerCategoriesCC As rectangle:
+                                Fill: =RGBA(0, 0, 0, 1)
+                                Height: =gblAppTheming.gal_Spacing -1
+                                OnSelect: =Select(Parent)
+                                Width: =Parent.TemplateWidth
+                                Y: =Parent.TemplateHeight - Self.Height
+                                ZIndex: =2
+
+                            conCustomerCategoriesGalleryValues As groupContainer.horizontalAutoLayoutContainer:
+                                DropShadow: =DropShadow.None
+                                Height: =Parent.TemplateHeight
+                                LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingLeft: =conTableHeaderAreaCC.PaddingLeft + 1
+                                PaddingRight: =conTableHeaderAreaCC.PaddingRight
+                                Width: =Parent.Width
+                                ZIndex: =3
+
+                                conTableValueCustomerGroupingCC As groupContainer.horizontalAutoLayoutContainer:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =250
+                                    LayoutMode: =LayoutMode.Auto
+                                    PaddingRight: =icoSortCustomerGroupingCC.Width
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =conTableHeaderAndSortIconCustomerGroupingCC.Width
+                                    ZIndex: =1
+
+                                    lblTableValueCustomerGroupingCC As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        Color: =RGBA(50, 49, 48, 1)
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                        Height: =Parent.Height
+                                        OnSelect: =Select(galCustomerCategoriesCC)
+                                        PaddingBottom: =0
+                                        PaddingLeft: =0
+                                        PaddingRight: =0
+                                        PaddingTop: =0
+                                        Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: =ThisItem.CustomerCategories
+                                        Width: =lblTableHeaderCustomerGroupingCC.Width
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =1
+
+                                conTableValueBPTotalCC As groupContainer.horizontalAutoLayoutContainer:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =250
+                                    LayoutMode: =LayoutMode.Auto
+                                    PaddingRight: =icoSortBPTotalCC.Width
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =conTableHeaderAndSortIconBPTotalCC.Width
+                                    ZIndex: =2
+
+                                    lblTableValueBPTotalCC As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        Color: =RGBA(50, 49, 48, 1)
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                        Height: =Parent.Height
+                                        OnSelect: =Select(galCustomerCategoriesCC)
+                                        PaddingBottom: =0
+                                        PaddingLeft: =0
+                                        PaddingRight: =0
+                                        PaddingTop: =0
+                                        Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: |-
+                                            =Text(
+                                                ThisItem.BasePriceTotal,
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        Width: =lblTableHeaderBPTotalCC.Width
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =1
+
+                                conTableValueSpecialTPCC As groupContainer.horizontalAutoLayoutContainer:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =250
+                                    LayoutMode: =LayoutMode.Auto
+                                    PaddingRight: =icoSortSpecialTPCC.Width
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =conTableHeaderAndSortIconSpecialTPCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =3
+
+                                    lblTableValueSpecialTPCC As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        Color: =RGBA(50, 49, 48, 1)
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                        Height: =Parent.Height
+                                        OnSelect: =Select(galCustomerCategoriesCC)
+                                        PaddingBottom: =0
+                                        PaddingLeft: =25
+                                        PaddingRight: =30
+                                        PaddingTop: =0
+                                        Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: |-
+                                            =Text(
+                                                ThisItem.SpecialTP,
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        Width: =lblTableHeaderSpecialTPCC.Width
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =1
+
+                                conTableValueCRPCC As groupContainer.horizontalAutoLayoutContainer:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =250
+                                    LayoutMode: =LayoutMode.Auto
+                                    PaddingRight: =icoSortCRPCC.Width
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =conTableHeaderAndSortIconCRPCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =4
+
+                                    lblTableValueCRPCC As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        Color: =RGBA(50, 49, 48, 1)
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                        Height: =Parent.Height
+                                        OnSelect: =Select(galCustomerCategoriesCC)
+                                        PaddingBottom: =0
+                                        PaddingLeft: =0
+                                        PaddingRight: =0
+                                        PaddingTop: =0
+                                        Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: |-
+                                            =Text(
+                                                ThisItem.CRP,
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        Width: =lblTableHeaderCRPCC.Width
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =1
+
+                                conTableValueCRPLocalCurrencyCC As groupContainer.horizontalAutoLayoutContainer:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =250
+                                    LayoutMode: =LayoutMode.Auto
+                                    PaddingRight: =icoSortCRPLocalCurrencyCC.Width
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =conTableHeaderAndSortIconCRPLocalCurrencyCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =5
+
+                                    lblTableValueCRPLocalCurrencyCC As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        Color: =RGBA(50, 49, 48, 1)
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                        Height: =Parent.Height
+                                        OnSelect: =Select(galCustomerCategoriesCC)
+                                        PaddingBottom: =0
+                                        PaddingLeft: =0
+                                        PaddingRight: =0
+                                        PaddingTop: =0
+                                        Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: |-
+                                            =Text(
+                                                ThisItem.CRPLocalCurrency,
+                                                "[$-en-US],#,##0.00"
+                                            )
+                                        Width: =lblTableHeaderCRPLocalCurrencyCC.Width
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =1
+
+                    "'conBorderBetwwenTable&CalculationCC' As groupContainer.manualLayoutContainer":
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(0, 0, 0, 1)
+                        FillPortions: =0
+                        Height: =2
+                        LayoutMinHeight: =2
+                        LayoutMinWidth: =250
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        ZIndex: =3
+
+                    conTableCalculationCC As groupContainer.horizontalAutoLayoutContainer:
+                        AlignInContainer: =AlignInContainer.Start
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =conInterestCC.Height + conTotalPriceCC.Height + 1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =79
+                        LayoutMinWidth: =500
+                        LayoutMode: =LayoutMode.Auto
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =!locCustomerCategoriesCalculationSpinner
+                        Width: =Parent.Width
+                        ZIndex: =4
+
+                        conInterestCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.Start
+                            DropShadow: =DropShadow.None
+                            Fill: =RGBA(255, 255, 255, 1)
+                            FillPortions: =0
+                            Height: =39
+                            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            PaddingLeft: =conTableHeaderAreaCC.PaddingLeft
+                            PaddingRight: =conTableHeaderAreaCC.PaddingRight
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =conCustomerCategoriesTableCC.Width
+                            X: =40
+                            Y: =40
+                            ZIndex: =2
+
+                            conSumInterestCustomerGroupingCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortCustomerGroupingCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCustomerGroupingCC.Width
+                                ZIndex: =1
+
+                                lblSumInterestCustomerGroupingCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: ="interest"
+                                    Width: =lblTableHeaderCustomerGroupingCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumInterestBPTotalCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortBPTotalCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCustomerGroupingCC.Width
+                                ZIndex: =2
+
+                                lblSumInterestBPTotalCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =9
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: =
+                                    Width: =lblTableHeaderBPTotalCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumInterestSpecialTPCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortSpecialTPCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconSpecialTPCC.Width
+                                ZIndex: =3
+
+                                lblSumInterestSpecialTPCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            IsEmpty(colCustomerCategoriesAggregatedData),
+                                            "0.00 €",
+                                            Text(
+                                                locSumInterestSpecialTPCC,
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        )
+                                    Width: =lblTableHeaderSpecialTPCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumInterestCRPCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortCRPCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCRPCC.Width
+                                ZIndex: =4
+
+                                lblSumInterestCRPCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: =lblSumInterestSpecialTPCC.Text
+                                    Width: =lblTableHeaderCRPCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSuminterestCRPLocalCurrencyCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortCRPLocalCurrencyCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCRPLocalCurrencyCC.Width
+                                ZIndex: =5
+
+                                lblSumInterestCRPLocalCurrencyCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            IsEmpty(colCustomerCategoriesAggregatedData),
+                                            "0.00",
+                                            Text(
+                                                locSumInterestSpecialTPCC * gblLocalCurrency,
+                                                "[$-en-US],#,##0.00"
+                                            )
+                                        )
+                                    Width: =lblTableHeaderCRPLocalCurrencyCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                        conTotalPriceCC As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.Start
+                            DropShadow: =DropShadow.None
+                            Fill: =RGBA(255, 255, 255, 1)
+                            FillPortions: =0
+                            Height: =39
+                            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            PaddingLeft: =conTableHeaderAreaCC.PaddingLeft
+                            PaddingRight: =conTableHeaderAreaCC.PaddingRight
+                            RadiusBottomLeft: =0
+                            RadiusBottomRight: =0
+                            RadiusTopLeft: =0
+                            RadiusTopRight: =0
+                            Width: =conCustomerCategoriesTableCC.Width
+                            X: =40
+                            Y: =40
+                            ZIndex: =3
+
+                            conSumTotalPriceCustomerGroupingCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortCustomerGroupingCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCustomerGroupingCC.Width
+                                ZIndex: =1
+
+                                lblSumTotalPriceCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: ="Total Price"
+                                    Underline: =true
+                                    Width: =lblTableHeaderCustomerGroupingCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumTotalPriceBPTotalCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortBPTotalCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCustomerGroupingCC.Width
+                                ZIndex: =2
+
+                                lblSumBPTotalCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            IsEmpty(colCustomerCategoriesAggregatedData),
+                                            "0.00 €",
+                                            Text(
+                                                Sum(
+                                                    colCustomerCategoriesAggregatedData,
+                                                    BasePriceTotal
+                                                ),
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        )
+                                    Underline: =true
+                                    Width: =lblTableHeaderBPTotalCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumTotalPriceSpecialTPCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortSpecialTPCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconSpecialTPCC.Width
+                                ZIndex: =3
+
+                                lblSumSpecialTPCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            IsEmpty(colCustomerCategoriesAggregatedData),
+                                            "0.00 €",
+                                            Text(
+                                                Sum(colCustomerCategoriesAggregatedData, SpecialTP) + locSumInterestSpecialTPCC,
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        )
+                                    Underline: =true
+                                    Width: =lblTableHeaderSpecialTPCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumTotalPriceCRPCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortCRPCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCRPCC.Width
+                                ZIndex: =4
+
+                                lblSumCRPCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            IsEmpty(colCustomerCategoriesAggregatedData),
+                                            "0.00 €",
+                                            Text(
+                                                Sum(colCustomerCategoriesAggregatedData, CRP) + locSumInterestSpecialTPCC,
+                                                "[$-en-US],#,##0.00 €"
+                                            )
+                                        )
+                                    Underline: =true
+                                    Width: =lblTableHeaderCRPCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+                            conSumTotalPriceCRPLocalCurrencyCC As groupContainer.horizontalAutoLayoutContainer:
+                                AlignInContainer: =AlignInContainer.SetByContainer
+                                DropShadow: =DropShadow.None
+                                FillPortions: =0
+                                Height: =Parent.Height
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutMinHeight: =100
+                                LayoutMinWidth: =250
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingRight: =icoSortCRPLocalCurrencyCC.Width
+                                RadiusBottomLeft: =0
+                                RadiusBottomRight: =0
+                                RadiusTopLeft: =0
+                                RadiusTopRight: =0
+                                Width: =conTableHeaderAndSortIconCRPLocalCurrencyCC.Width
+                                ZIndex: =5
+
+                                lblSumCRPLocalCurrencyCC As label:
+                                    Align: =Align.Center
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =39
+                                    LayoutMinWidth: =200
+                                    Size: =If('Customer Categories Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 9)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            IsEmpty(colCustomerCategoriesAggregatedData),
+                                            "0.00",
+                                            Text(
+                                                Sum(colCustomerCategoriesAggregatedData, CRPLocalCurrency) + locSumInterestSpecialTPCC * gblLocalCurrency,
+                                                "[$-en-US],#,##0.00"
+                                            )
+                                        )
+                                    Underline: =true
+                                    Width: =lblTableHeaderCRPLocalCurrencyCC.Width
+                                    X: =40
+                                    Y: =40
+                                    ZIndex: =1
+
+    conSpinnerCustomerCategoriesCC As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =conCustomerCategoriesTableCC.Height
+        Visible: =locCustomerCategoriesCalculationSpinner
+        Width: =conCustomerCategoriesTableCC.Width
+        X: =conCustomerCategoriesTableCC.X
+        Y: =conCustomerCategoriesTableCC.Y + 115
+        ZIndex: =2
+
+        spiCalculationCC As Spinner:
+            AccessibleLabel: =""
+            Appearance: ="Primary"
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: =""
+            FontItalic: =false
+            FontSize: =0
+            FontStrikethrough: =false
+            FontUnderline: =false
+            FontWeight: =""
+            Height: =Parent.Height
+            Label: =""
+            LabelPosition: ="After"
+            OnChange: =false
+            SpinnerColor: =gblAppTheming.spinner_ColorBold
+            SpinnerSize: ="Medium"
+            TabIndex: =0
+            Tooltip: =""
+            TrackColor: =gblAppTheming.spinner_ColorTrack
+            Visible: =true
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+            ZIndex: =1
+

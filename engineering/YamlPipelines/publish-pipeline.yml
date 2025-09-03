@@ -1,0 +1,72 @@
+trigger: none
+pr: none
+name: "$(Date:yyyyMMdd).$(Rev:r) - '${{ parameters.Environment}}'"
+appendCommitMessageToRunName: true
+
+parameters:
+- name: Environment
+  type: string
+  values:
+  - 'dev-ayman'
+  - 'dev-lorenz'
+  - 'dev-felix'
+  - 'dev-tim'
+  - 'dev'
+  - 'test-ayman'
+  - 'test-lorenz'
+  - 'test-tim'
+  - 'test'
+  default: 'dev'
+
+jobs:
+- job: Publish_Solution
+  displayName: 'Publish Solution'
+  variables:
+  - template: 'pipeline.shared.vars.yaml'
+  - template: 'environments/environment.${{ parameters.Environment }}.vars.yaml'
+  - group: PipelineSecrets
+  pool:
+    vmImage: windows-latest
+  steps:
+  - task: PowerPlatformToolInstaller@2
+    inputs:
+      DefaultVersion: true
+
+  - task: CmdLine@2
+    inputs:
+      script: |
+        call engineering/scripts/PackMsApp.cmd "$(SolutionName)/$(SourceDirectoryName)" Tools/PASopa/PASopa.exe
+    displayName: 'Pack folders to .msapp'
+
+  - task: PowerPlatformPackSolution@2
+    inputs:
+      SolutionSourceFolder: '$(System.DefaultWorkingDirectory)/$(SolutionName)/$(SourceDirectoryName)'
+      SolutionOutputFile: '$(Build.StagingDirectory)/$(SolutionName).zip'
+
+  - task: PowerPlatformImportSolution@2
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ variables.ServiceConnection }}
+      SolutionInputFile: '$(Build.StagingDirectory)/$(SolutionName).zip'
+      UseDeploymentSettingsFile: true
+      DeploymentSettingsFile: '$(Build.SourcesDirectory)/engineering/deployment-settings/environment.${{ parameters.Environment }}.json'
+      AsyncOperation: true
+      MaxAsyncWaitTime: '60'
+
+- job: ActiveFlowConnection
+  displayName: 'Activate Flows in Solution'
+  variables:
+  - template: 'pipeline.shared.vars.yaml'
+  - template: 'environments/environment.${{ parameters.Environment }}.vars.yaml'
+  - group: PipelineSecrets
+  dependsOn: Publish_Solution
+  pool:
+    vmImage: 'windows-latest'
+  steps:
+  - task: PowerShell@2
+    inputs:
+      filePath: "$(System.DefaultWorkingDirectory)/engineering/scripts/ActivateFlows.ps1"
+      arguments: -clientId "$(EntraClientId)" -clientSecret "$(EntraClientSecret)" -tenantId "$(EntraTenantId)" -environmentUrl "$(EnvironmentUrl)" -solutionName "$(SolutionName)"
+      failOnStderr: true
+      pwsh: true
+    displayName: 'Execute PowerShell Script to activate flows'

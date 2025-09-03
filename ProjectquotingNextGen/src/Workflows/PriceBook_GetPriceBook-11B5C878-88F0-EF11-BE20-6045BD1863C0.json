@@ -1,0 +1,842 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedexcelonlinebusiness_ede6f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)": {
+          "defaultValue": "MetaCountry",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuoteMetaCountryTableName",
+            "description": "The Name of the Country Table inside the Template Quote"
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/TEST/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        },
+        "SharePointDriveId (quoteng_SharePointDriveId)": {
+          "defaultValue": "b!XcJT3K11ykWsR3C-NtJd8yqRzspAXltKrA6C0hNmbjviB2vtkAX4R7YNEpPTbSo0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointDriveId",
+            "description": "DriveId of the SharePoint that contains the RootFolder"
+          }
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "QuoteMenuTable (quoteng_QuoteMenuTable)": {
+          "defaultValue": "MenuTable",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuoteMenuTable",
+            "description": "The table name of the meta data on the Menu worksheet."
+          }
+        },
+        "QuotePricebookTable (quoteng_QuotePricebookTable)": {
+          "defaultValue": "PriceBookTable",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuotePricebookTable",
+            "description": "The table name of the Pricebook inside the quote"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "project",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "quote",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "e399f611-b6d1-4ff7-b0ab-5d4527907e0d"
+          }
+        }
+      },
+      "actions": {
+        "Run_a_Child_Flow_-_Validate_File_Name": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "f6500030-cff2-ef11-be20-6045bd1863c0"
+            },
+            "body": {
+              "text": "[\"@{replace(replace(triggerBody()['text'], '\\', '\\\\'), '\"', '\\\"')}\", \"@{replace(replace(triggerBody()['text_1'], '\\', '\\\\'), '\"', '\\\"')}\"]"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "aa9d2f77-be93-48d9-984f-528f3dfbce17"
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Validate_File_Name')?['success']",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Parse_JSON_-_Country_Information": {
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@body('Get_Country')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "@@odata.context": {
+                      "type": "string"
+                    },
+                    "@@odata.etag": {
+                      "type": "string"
+                    },
+                    "ItemInternalId": {
+                      "type": "string"
+                    },
+                    "Property": {
+                      "type": "string"
+                    },
+                    "Value": {
+                      "type": "string"
+                    },
+                    "Abbrev_x002e_": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Country": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e6f5e64a-e1a0-4590-8705-0efcb144b6f7"
+              }
+            },
+            "Get_Country": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                  "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                  "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                  "table": "@parameters('QuoteMenuTable (quoteng_QuoteMenuTable)')",
+                  "idColumn": "Property",
+                  "id": "Country (ISO-Code):"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                  "operationId": "GetItem",
+                  "connectionName": "shared_excelonlinebusiness"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "d0989794-eba4-4582-a63e-eaaa091ed08f",
+                "tableId": "@parameters('QuoteMenuTable (quoteng_QuoteMenuTable)')"
+              }
+            },
+            "Run_a_Child_Flow_-_Get_Country_Permission": {
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "1933bd74-a361-f011-bec1-7ced8d02d6bf"
+                },
+                "body": {
+                  "email": "@triggerOutputs()['headers']['x-ms-user-email']",
+                  "text": "@triggerOutputs()['headers']['x-ms-user-id']"
+                }
+              },
+              "runAfter": {
+                "Parse_JSON_-_Country_Information": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Select_-_Allowed_Countries": {
+              "type": "Select",
+              "inputs": {
+                "from": "@json(body('Run_a_Child_Flow_-_Get_Country_Permission')?['result'])",
+                "select": "@item()['Country']"
+              },
+              "runAfter": {
+                "Run_a_Child_Flow_-_Get_Country_Permission": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Condition_-_Permission": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "contains": [
+                      "@body('Select_-_Allowed_Countries')",
+                      "@body('Parse_JSON_-_Country_Information')?['Value']"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Get_Country_Default_Discounts": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                      "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                      "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                      "table": "PriceBookCountryDiscounts",
+                      "idColumn": "Country Code",
+                      "id": "@body('Parse_JSON_-_Country_Information')?['Abbrev_x002e_']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                      "operationId": "GetItem",
+                      "connectionName": "shared_excelonlinebusiness"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "67ccb2f1-752c-413d-a95e-944c43e0287d",
+                    "tableId": "PriceBookCountryDiscounts"
+                  }
+                },
+                "Compose_-_Discard_secrets_(Country_price_information)": {
+                  "type": "Compose",
+                  "inputs": {
+                    "root": "@removeProperty(\r\nremoveProperty(\r\nremoveProperty(\r\nremoveProperty(\r\nremoveProperty(\r\nremoveProperty(\r\nbody('Get_Country_Default_Discounts'),\r\n'SAP Materialgruppe_x003a_'),\r\n'Materialgroup in SAP_x003a_'),\r\n'ItemInternalId'),\r\n'Column2'),\r\n'Column3'),\r\n'Country Code')"
+                  },
+                  "runAfter": {
+                    "Get_Country_Default_Discounts": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f3e25283-6190-47ca-8ee6-93becf84328a"
+                  }
+                },
+                "Compose_-_Convert_to_XML_-_Country_Prices": {
+                  "type": "Compose",
+                  "inputs": "@xpath(xml(outputs('Compose_-_Discard_secrets_(Country_price_information)')), '/root/*')",
+                  "runAfter": {
+                    "Compose_-_Discard_secrets_(Country_price_information)": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "d06a5a32-8564-43c1-9bfd-fb58ce2f1f34"
+                  }
+                },
+                "Select_-_Convert_to_Array_-_Country_Prices": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@outputs('Compose_-_Convert_to_XML_-_Country_Prices')",
+                    "select": {
+                      "key": "@xpath(item(), 'name(/*)')",
+                      "value": "@if(greater(length(xpath(item(), '/*/text()')), 0), xpath(item(), '/*/text()')[0], 0)"
+                    }
+                  },
+                  "runAfter": {
+                    "Compose_-_Convert_to_XML_-_Country_Prices": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "baeadc62-6ac5-46b8-bef5-bebeb920c2f5"
+                  }
+                },
+                "List_rows_present_in_PriceBook": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                      "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                      "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                      "table": "@parameters('QuotePricebookTable (quoteng_QuotePricebookTable)')",
+                      "$skip": 3
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                      "operationId": "GetItems",
+                      "connectionName": "shared_excelonlinebusiness"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "paginationPolicy": {
+                      "minimumItemCount": 3000
+                    },
+                    "secureData": {
+                      "properties": [
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "bd143768-b9ac-42d6-a333-d9e3069e8a0f",
+                    "tableId": "@parameters('QuotePricebookTable (quoteng_QuotePricebookTable)')"
+                  }
+                },
+                "Parse_JSON_-_PriceBook": {
+                  "type": "ParseJson",
+                  "inputs": {
+                    "content": "@outputs('List_rows_present_in_PriceBook')?['body/value']",
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "@@odata.etag": {
+                            "type": "string"
+                          },
+                          "ItemInternalId": {
+                            "type": "string"
+                          },
+                          "Article No_x002e_": {
+                            "type": "string"
+                          },
+                          "Part Description": {
+                            "type": "string"
+                          },
+                          "Base Price €": {
+                            "type": "string"
+                          },
+                          "Price Code": {
+                            "type": "string"
+                          },
+                          "Manufactoring Costs\nLevel Group": {
+                            "type": "string"
+                          },
+                          "Manufactoring Costs\nLevel HQ": {
+                            "type": "string"
+                          },
+                          "Business \nLine": {
+                            "type": "string"
+                          },
+                          "Material Pricing group (Name)": {
+                            "type": "string"
+                          },
+                          "Current Base Price Currency": {
+                            "type": "string"
+                          },
+                          "Product Code": {
+                            "type": "string"
+                          },
+                          "pre combined CODE": {
+                            "type": "string"
+                          },
+                          "combined CODE": {
+                            "type": "string"
+                          },
+                          "Material Pricing group": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "@@odata.etag",
+                          "ItemInternalId",
+                          "Article No_x002e_",
+                          "Part Description",
+                          "Base Price €",
+                          "Price Code",
+                          "Manufactoring Costs\nLevel Group",
+                          "Manufactoring Costs\nLevel HQ",
+                          "Business \nLine",
+                          "Material Pricing group (Name)",
+                          "Current Base Price Currency",
+                          "Product Code",
+                          "pre combined CODE",
+                          "combined CODE",
+                          "Material Pricing group"
+                        ]
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "List_rows_present_in_PriceBook": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "16a9bba5-29f2-4a1c-a0e0-9c89c718733e"
+                  }
+                },
+                "Filter_array_-_Filter_Regular_Items": {
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Parse_JSON_-_PriceBook')",
+                    "where": "@or(startsWith(item()['Article No_x002e_'], '1'), startsWith(item()['Article No_x002e_'], '2'), startsWith(item()['Article No_x002e_'], '3'), startsWith(item()['Article No_x002e_'], '4'), startsWith(item()['Article No_x002e_'], '5'), startsWith(item()['Article No_x002e_'], '6'), startsWith(item()['Article No_x002e_'], '7'), startsWith(item()['Article No_x002e_'], '8'), startsWith(item()['Article No_x002e_'], '9'), startsWith(item()['Article No_x002e_'], '0'))"
+                  },
+                  "runAfter": {
+                    "Parse_JSON_-_PriceBook": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "dfad2bc9-5e44-4410-8699-c62cb490b22d"
+                  }
+                },
+                "Get_Cluster": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                      "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                      "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                      "table": "@parameters('QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)')",
+                      "idColumn": "Country",
+                      "id": "@body('Get_Country')['Value']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                      "operationId": "GetItem",
+                      "connectionName": "shared_excelonlinebusiness"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "d0989794-eba4-4582-a63e-eaaa091ed08f",
+                    "tableId": "@parameters('QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)')"
+                  }
+                },
+                "List_rows_present_in_table_-_Metadata_Region_Specific_Code_Group": {
+                  "type": "OpenApiConnection",
+                  "description": "Loads fields that are relevant to determine if a regional price should be used.",
+                  "inputs": {
+                    "parameters": {
+                      "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                      "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                      "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                      "table": "MetaRegionSpecificCodeGroup"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                      "operationId": "GetItems",
+                      "connectionName": "shared_excelonlinebusiness"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "paginationPolicy": {
+                      "minimumItemCount": 3000
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "bd143768-b9ac-42d6-a333-d9e3069e8a0f",
+                    "tableId": "MetaRegionSpecificCodeGroup"
+                  }
+                },
+                "Filter_array_-_Metadata_Region_Specific_Code_Group_eq_yes": {
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('List_rows_present_in_table_-_Metadata_Region_Specific_Code_Group')?['body/value']",
+                    "where": "@equals(item()['included in pricing'],'yes')"
+                  },
+                  "runAfter": {
+                    "List_rows_present_in_table_-_Metadata_Region_Specific_Code_Group": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "d092506a-bfcb-459f-b66a-1332902d1df6"
+                  }
+                },
+                "Select_-_Convert_to_Array_-_Product_Code": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Filter_array_-_Metadata_Region_Specific_Code_Group_eq_yes')",
+                    "select": "@item()?['product']"
+                  },
+                  "runAfter": {
+                    "Filter_array_-_Metadata_Region_Specific_Code_Group_eq_yes": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a81e6ece-8e80-4a85-b17c-27001fdf508f"
+                  }
+                },
+                "List_rows_present_in_table_-_Metadata_Region_specific_Material_Pricing_Group": {
+                  "type": "OpenApiConnection",
+                  "description": "Loads fields that are relevant to determine if a regional price should be used.",
+                  "inputs": {
+                    "parameters": {
+                      "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                      "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                      "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                      "table": "MetaRegionSpecificMaterialPricingGroup"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                      "operationId": "GetItems",
+                      "connectionName": "shared_excelonlinebusiness"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "paginationPolicy": {
+                      "minimumItemCount": 3000
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "bd143768-b9ac-42d6-a333-d9e3069e8a0f",
+                    "tableId": "MetaRegionSpecificMaterialPricingGroup"
+                  }
+                },
+                "Select_-_Property_Material_Pricing_Group": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@outputs('List_rows_present_in_table_-_Metadata_Region_specific_Material_Pricing_Group')?['body/value']",
+                    "select": "@item()?['e-health Material-gruppe']"
+                  },
+                  "runAfter": {
+                    "List_rows_present_in_table_-_Metadata_Region_specific_Material_Pricing_Group": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "30f4875d-965e-4fe5-a7ba-63a6cd0aedd2"
+                  }
+                },
+                "Filter_array_-_Filter_Region_Prices": {
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Parse_JSON_-_PriceBook')",
+                    "where": "@startsWith(item()['Article No_x002e_'],body('Get_Cluster')['CLUSTER'])"
+                  },
+                  "runAfter": {
+                    "Filter_array_-_Filter_Regular_Items": [
+                      "Succeeded"
+                    ],
+                    "Get_Cluster": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "62dbfc3a-fa8d-47cb-91f3-613e050eee5c"
+                  }
+                },
+                "Select_-_Remove_Region_Code_from_Regional_Prices": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Filter_array_-_Filter_Region_Prices')",
+                    "select": "@setProperty(item(), 'Article No_x002e_', trim(replace(item()?['Article No_x002e_'], body('Get_Cluster')['CLUSTER'], '')))"
+                  },
+                  "runAfter": {
+                    "Filter_array_-_Filter_Region_Prices": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "97bfdde2-a773-43d4-89a1-b31135fbef5d"
+                  }
+                },
+                "Compose_-_Convert_to_XML_-_Regional_Prices": {
+                  "type": "Compose",
+                  "inputs": "@xml(json(concat('{\"body\":{\"items\":', body('Select_-_Remove_Region_Code_from_Regional_Prices'), '}}')))",
+                  "runAfter": {
+                    "Select_-_Remove_Region_Code_from_Regional_Prices": [
+                      "Succeeded"
+                    ],
+                    "Select_-_Convert_to_Array_-_Product_Code": [
+                      "Succeeded"
+                    ],
+                    "Select_-_Property_Material_Pricing_Group": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "5c516039-e336-47cd-8414-6fe9926bdd1d"
+                  }
+                },
+                "Select_-_Replace_Prices_with_Regional_Prices": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Filter_array_-_Filter_Regular_Items')",
+                    "select": "@if(\r\n  and(\r\n    contains(body('Select_-_Property_Material_Pricing_Group'), item()?['Material Pricing group']),\r\n    contains(body('Select_-_Convert_to_Array_-_Product_Code'), item()?['combined CODE']),\r\n    not(empty(xpath(outputs('Compose_-_Convert_to_XML_-_Regional_Prices'), concat('//items[./Article_x0020_No_x005F_x002e_ = ', item()?['Article No_x002e_'], ']'))))),\r\n  json(xml(decodeBase64(xpath(outputs('Compose_-_Convert_to_XML_-_Regional_Prices'), concat('//items[./Article_x0020_No_x005F_x002e_ = ', item()?['Article No_x002e_'], ']'))[0].$content))).items,\r\n  item()\r\n)"
+                  },
+                  "runAfter": {
+                    "Compose_-_Convert_to_XML_-_Regional_Prices": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "155dc57d-d7d0-4fad-8f10-9cd0edf09be8"
+                  }
+                },
+                "Respond_to_a_Power_App_or_flow_1": {
+                  "type": "Response",
+                  "kind": "PowerApp",
+                  "inputs": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "title": "result",
+                          "type": "string",
+                          "x-ms-content-hint": "TEXT",
+                          "x-ms-dynamically-added": true
+                        },
+                        "message": {
+                          "title": "message",
+                          "type": "string",
+                          "x-ms-content-hint": "TEXT",
+                          "x-ms-dynamically-added": true
+                        },
+                        "success": {
+                          "title": "success",
+                          "type": "boolean",
+                          "x-ms-content-hint": "BOOLEAN",
+                          "x-ms-dynamically-added": true
+                        }
+                      },
+                      "additionalProperties": {}
+                    },
+                    "statusCode": 200,
+                    "body": {
+                      "result": "{\n\"priceBook\": @{body('Select_-_Replace_Prices_with_Regional_Prices')},\n\"discount\": @{body('Select_-_Convert_to_Array_-_Country_Prices')}\n}",
+                      "success": "@true"
+                    }
+                  },
+                  "runAfter": {
+                    "Select_-_Replace_Prices_with_Regional_Prices": [
+                      "Succeeded"
+                    ],
+                    "Select_-_Convert_to_Array_-_Country_Prices": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Respond_to_a_Power_App_or_flow_-_Error_Permission": {
+                    "type": "Response",
+                    "kind": "PowerApp",
+                    "inputs": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "result": {
+                            "title": "result",
+                            "type": "string",
+                            "x-ms-content-hint": "TEXT",
+                            "x-ms-dynamically-added": true
+                          },
+                          "message": {
+                            "title": "message",
+                            "type": "string",
+                            "x-ms-content-hint": "TEXT",
+                            "x-ms-dynamically-added": true
+                          },
+                          "success": {
+                            "title": "success",
+                            "type": "boolean",
+                            "x-ms-content-hint": "BOOLEAN",
+                            "x-ms-dynamically-added": true
+                          }
+                        },
+                        "additionalProperties": {}
+                      },
+                      "statusCode": 200,
+                      "body": {
+                        "message": "You do not have permissions to access this pricebook",
+                        "success": "@false"
+                      }
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Select_-_Allowed_Countries": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Respond_to_a_Power_App_or_flow_-_Error_Country": {
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "result": {
+                        "title": "result",
+                        "type": "string",
+                        "x-ms-content-hint": "TEXT",
+                        "x-ms-dynamically-added": true
+                      },
+                      "message": {
+                        "title": "message",
+                        "type": "string",
+                        "x-ms-content-hint": "TEXT",
+                        "x-ms-dynamically-added": true
+                      },
+                      "success": {
+                        "title": "success",
+                        "type": "boolean",
+                        "x-ms-content-hint": "BOOLEAN",
+                        "x-ms-dynamically-added": true
+                      }
+                    },
+                    "additionalProperties": {}
+                  },
+                  "statusCode": 200,
+                  "body": {
+                    "message": "@{body('Run_a_Child_Flow_-_Validate_File_Name')?['message']}",
+                    "success": "@false"
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow_-_Validate_File_Name": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "afb6b4ef-42b4-44d6-8f4a-c0e59fab8969"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

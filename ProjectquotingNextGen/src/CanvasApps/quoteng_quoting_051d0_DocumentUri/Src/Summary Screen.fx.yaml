@@ -1,0 +1,910 @@
+"'Summary Screen' As screen":
+    Fill: =gblAppTheming.screen_BgColor
+    Height: =If('Summary Screen'.Printing, 1750, Max(App.Height, App.MinScreenHeight))
+    OnHidden: |-
+        =Reset(tglShowColumn3rdPartyLocalSummary);
+        If(
+            IsFI || IsTSS,
+            Reset(tglShowColumnHQSummary);
+            Reset(tglShowColumnWorldSummary)
+        )
+    OnVisible: |
+        =UpdateContext({locShowFilterSummary: false});
+        Reset(tglShowColumnCountrySummary);
+
+    conMainSummary As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutMode: =LayoutMode.Auto
+        LayoutOverflowX: =LayoutOverflow.Scroll
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conScreenHeaderRoleSummary As groupContainer.horizontalAutoLayoutContainer:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =If('Summary Screen'.Printing, DropShadow.None, DropShadow.Light)
+            Fill: |-
+                =If(
+                    IsBID,
+                    gblAppTheming.headerColor_BID,
+                    If(
+                        IsTSS,
+                        gblAppTheming.headerColor_TSS,
+                        If(
+                            IsFI,
+                            gblAppTheming.headerColor_FI,
+                            gblAppTheming.headerColor_Default
+                        )
+                    )
+                )
+            FillPortions: =0
+            Height: =gblAppTheming.headerScreenHeight + gblAppTheming.headerScreenRoleHeight
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            X: =40
+            Y: =40
+            ZIndex: =1
+
+            conScreenHeaderS As groupContainer.manualLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =gblAppTheming.headerColor_Default
+                FillPortions: =0
+                Height: =gblAppTheming.headerScreenHeight
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                Width: =Parent.Width
+                X: =40
+                Y: =40
+                ZIndex: =1
+
+                lblScreenCaptionS As label:
+                    Align: =Align.Center
+                    BorderColor: =App.Theme.Colors.Darker40
+                    Color: =gblAppTheming.Caption_FontColor
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Font: =gblAppTheming.Caption_Font
+                    FontWeight: =gblAppTheming.Caption_FontWeight
+                    Height: =Parent.Height
+                    Italic: =gblAppTheming.Caption_Italic
+                    PaddingBottom: =0
+                    PaddingLeft: =0   
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =gblAppTheming.Caption_FontSize
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: |-
+                        =LookUp(
+                            colMenuProperties,
+                            Property = "Country (ISO-Code):"
+                        ).Value & " - " & LookUp(
+                            colMenuProperties,
+                            Property = "Project ID / Share ID"
+                        ).Value & " - " & LookUp(
+                            colMenuProperties,
+                            Property = "Project Name:"
+                        ).Value
+                    Underline: =gblAppTheming.Caption_Underline
+                    Width: =Parent.Width
+                    ZIndex: =1
+
+                conScreenHeaderElementsS As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    Fill: =RGBA(0,0,0,0)
+                    Height: =Parent.Height
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =15
+                    Width: =Parent.Width
+                    ZIndex: =2
+
+                    icoLogo_Summary As image:
+                        BorderColor: =App.Theme.Colors.Darker40
+                        Height: =80
+                        Image: =logo_rgb
+                        OnSelect: =
+                        PaddingRight: =0.00
+                        PaddingTop: =0.00
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Width: =141.50
+                        X: =14.82
+                        ZIndex: =1
+
+                    icoBack_Summary As icon:
+                        Color: =gblAppTheming.ico1_Color
+                        DisplayMode: =If(!gblSaving, DisplayMode.Edit, DisplayMode.Disabled)
+                        Height: =32
+                        Icon: =Icon.BackArrow
+                        OnSelect: |-
+                            =
+                            //#BeginDuplicatedCode
+                            //DiscardOrNavigateToDiscardDialog()
+                            //#Code
+                            If(
+                                btnSaveAllChanges.DisplayMode = DisplayMode.Disabled,
+                                Navigate('Project Overview Screen'),
+                                Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'});
+                            )
+                            //#EndDuplicatedCode
+                        TabIndex: =0
+                        Visible: =!'Summary Screen'.Printing
+                        Width: =32
+                        X: =59
+                        Y: =23
+                        ZIndex: =2
+
+        navToolbarSummary As NavigationToolbar:
+            ChildTabPriority: =true
+            cmpTheming: =gblAppTheming
+            ContentLanguage: =""
+            EnableChildFocus: =true
+            LayoutMinHeight: =640
+            LayoutMinWidth: =640
+            OnTabClicked: |-
+                =
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = TabClicked))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = TabClicked)
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+            Screens: =colNavigationToolBarScreens
+            Visible: |
+                =Not('Summary Screen'.Printing)
+            ZIndex: =2
+
+        conSummaryArea As groupContainer.horizontalAutoLayoutContainer:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =DropShadow.None
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =10
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            LayoutWrap: =true
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            ZIndex: =4
+
+            conSummaryInteractionAreaS As groupContainer.horizontalAutoLayoutContainer:
+                AlignInContainer: =AlignInContainer.SetByContainer
+                DropShadow: =DropShadow.None
+                LayoutAlignItems: =LayoutAlignItems.End
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGap: =5
+                LayoutMinHeight: =190
+                LayoutMinWidth: =180
+                LayoutMode: =LayoutMode.Auto
+                X: =59
+                Y: =121
+                ZIndex: =1
+
+                conSummaryButtonS As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =If('Summary Screen'.Printing, 65, 45)
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =5
+                    LayoutJustifyContent: =LayoutJustifyContent.End
+                    LayoutMinHeight: =45
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingRight: =5
+                    Width: =Parent.Width
+                    X: =40
+                    Y: =40
+                    ZIndex: =1
+
+                    "'conAggregationLevel&BLSummary' As groupContainer.horizontalAutoLayoutContainer":
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.Height
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        ZIndex: =1
+
+                        lblAggregationLevelLableSummary As label:
+                            Align: =Align.Center
+                            AlignInContainer: =AlignInContainer.Center
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            FontWeight: =FontWeight.Bold
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 11)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: |-
+                                ="Aggregation Level:"
+                            Width: =If('Summary Screen'.Printing, 200, lblTableValueSummaryCategoriesS.Width)
+                            X: =40
+                            Y: =40
+                            ZIndex: =1
+
+                        lblAggregationLevelValueSummary As label:
+                            Align: =Align.Center
+                            AlignInContainer: =AlignInContainer.Center
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 11)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: =If(IsBlank(gblCurrentAggregationLevel), "-", gblCurrentAggregationLevel)
+                            Width: =If('Summary Screen'.Printing, 250, lblTableValueAttributeS.Width)
+                            X: =40
+                            Y: =40
+                            ZIndex: =2
+
+                        lblBLLableSummary As label:
+                            Align: =Align.Center
+                            AlignInContainer: =AlignInContainer.Center
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            FontWeight: =FontWeight.Bold
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 11)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: |-
+                                ="Business Line:"
+                            Width: =If('Summary Screen'.Printing, 160, lblTableValueSummaryCategoriesS.Width)
+                            X: =40
+                            Y: =40
+                            ZIndex: =3
+
+                        lblBLValueSummary As label:
+                            Align: =Align.Center
+                            AlignInContainer: =AlignInContainer.Center
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, 11)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: =If(IsBlank(gblCurrentBusinessLine), "-", gblCurrentBusinessLine)
+                            Width: =If('Summary Screen'.Printing, 300, 250)
+                            X: =40
+                            Y: =40
+                            ZIndex: =4
+
+                    lblPrintDateSummary As label:
+                        Align: =Align.Center
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        FontWeight: =FontWeight.Bold
+                        Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize)
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: |-
+                            ="Date: " & Text(Today(), "[$-en-US]mm/dd/yyyy")
+                        Visible: =If( 'Summary Screen'.Printing, true, false)
+                        X: =40
+                        Y: =40
+                        ZIndex: =6
+
+                    btnPrintCalculationSummary As button:
+                        BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                        BorderThickness: =gblAppTheming.btn_BorderThickness
+                        Color: =gblAppTheming.btnPrimary_FontColor
+                        DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                        DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                        DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                        DisplayMode: =If(gblSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =gblAppTheming.btnPrimary_Fill
+                        FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                        Font: =gblAppTheming.btn_Font
+                        FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                        Height: =gblAppTheming.btn_Height
+                        HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                        HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                        HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                        OnSelect: =Print()
+                        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                        PaddingRight: =gblAppTheming.btn_PaddingRight
+                        PaddingTop: =gblAppTheming.btn_PaddingTop
+                        PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                        PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                        PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                        Size: =gblAppTheming.btn_FontSize
+                        Text: ="Print"
+                        Visible: =!'Summary Screen'.Printing
+                        Width: =gblAppTheming.btn_Width
+                        X: =794
+                        Y: =380
+                        ZIndex: =7
+
+                    conFilterIconS As groupContainer.manualLayoutContainer:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =gblAppTheming.iconButton_Fill
+                        FillPortions: =0
+                        Height: =gblAppTheming.iconButton_Diameter
+                        LayoutMinHeight: =35
+                        LayoutMinWidth: =250
+                        RadiusBottomLeft: =gblAppTheming.iconButton_BorderRadius
+                        RadiusBottomRight: =gblAppTheming.iconButton_BorderRadius
+                        RadiusTopLeft: =gblAppTheming.iconButton_BorderRadius
+                        RadiusTopRight: =gblAppTheming.iconButton_BorderRadius
+                        Visible: =!'Summary Screen'.Printing
+                        Width: =gblAppTheming.iconButton_Diameter
+                        X: =40
+                        ZIndex: =8
+
+                        icoButtonFilterIconS As icon:
+                            AccessibleLabel: ="SearchIconAndButton"
+                            BorderColor: =gblAppTheming.iconButton_BorderColor
+                            Color: =gblAppTheming.iconButton_BorderColor
+                            FocusedBorderThickness: =1
+                            Height: =gblAppTheming.iconButton_Diameter-1
+                            Icon: |-
+                                =If(
+                                    !tglShowColumnCountrySummary.Value || !tglShowColumn3rdPartyLocalSummary.Value || ((IsFI || IsTSS) && (!tglShowColumnHQSummary.Value || !tglShowColumnWorldSummary.Value)),
+                                    Icon.FilterFlatFilled,
+                                    Icon.FilterFlat
+                                )
+                            OnSelect: =
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Width: =Parent.Width/2
+                            X: =(Parent.Width-Self.Width)/2
+                            Y: =(Parent.Height-Self.Height)/2 - 0.5
+                            ZIndex: =2
+
+                        btnIconButtonFilterIconS As button:
+                            BorderColor: =gblAppTheming.iconButton_BorderColor
+                            BorderThickness: =gblAppTheming.iconButton_BorderThickness
+                            Color: =App.Theme.Colors.PrimaryForeground
+                            DisabledBorderColor: =gblAppTheming.iconButton_DisabledBorderColor
+                            DisabledFill: =gblAppTheming.iconButton_DisabledFill
+                            Fill: =gblAppTheming.iconButton_FillTransparent
+                            FocusedBorderColor: =gblAppTheming.iconButton_FocusedBorderColor
+                            FocusedBorderThickness: =gblAppTheming.iconButton_FocusedBorderThickness
+                            Font: =App.Theme.Font
+                            Height: =gblAppTheming.iconButton_Diameter-1
+                            HoverBorderColor: =gblAppTheming.iconButton_HoverBorderColor
+                            HoverColor: =App.Theme.Colors.PrimaryForeground
+                            HoverFill: =gblAppTheming.iconButton_HoverFill
+                            OnSelect: |-
+                                =UpdateContext({locShowFilterSummary: !locShowFilterSummary})
+                            PressedBorderColor: =gblAppTheming.iconButton_PressedBorderColor
+                            PressedColor: =Self.Color
+                            PressedFill: =gblAppTheming.iconButton_PressedFill
+                            RadiusBottomLeft: =gblAppTheming.iconButton_BorderRadius
+                            RadiusBottomRight: =gblAppTheming.iconButton_BorderRadius
+                            RadiusTopLeft: =gblAppTheming.iconButton_BorderRadius
+                            RadiusTopRight: =gblAppTheming.iconButton_BorderRadius
+                            Text: |-
+                                ="
+                                "
+                            Width: =gblAppTheming.iconButton_Diameter-1
+                            X: =(Parent.Width-Self.Width)/2
+                            Y: =(Parent.Height-Self.Height)/2
+                            ZIndex: =3
+
+                conFilterSummary As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.Center
+                    DropShadow: =DropShadow.None
+                    Fill: =RGBA(255, 255, 255, 1)
+                    FillPortions: =0
+                    Height: =45
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =25
+                    LayoutJustifyContent: =LayoutJustifyContent.End
+                    LayoutMinHeight: =Parent.LayoutMinHeight
+                    LayoutMinWidth: =935
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =15
+                    PaddingRight: =15
+                    RadiusBottomLeft: =20
+                    RadiusBottomRight: =20
+                    RadiusTopLeft: =20
+                    RadiusTopRight: =20
+                    Visible: =locShowFilterSummary && !'Summary Screen'.Printing
+                    Width: =Parent.Width
+                    ZIndex: =2
+
+                    tglShowColumnCountrySummary As toggleSwitch:
+                        BorderColor: =gblAppTheming.tgl_BorderColor
+                        BorderStyle: =gblAppTheming.tgl_BorderStyle
+                        Default: =true
+                        FalseText: ="Hide Country Column"
+                        FocusedBorderColor: =gblAppTheming.tgl_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.tgl_FocusedBorderThickness
+                        Height: =gblAppTheming.tgl_Height
+                        HoverBorderColor: =gblAppTheming.tgl_HoverBorderColor
+                        PressedBorderColor: =gblAppTheming.tgl_PressedBorderColor
+                        Size: =gblAppTheming.tgl_Size
+                        TrueFill: =gblAppTheming.tgl_OnColor
+                        TrueText: ="Show Country Column"
+                        Width: =220
+                        ZIndex: =1
+
+                    tglShowColumn3rdPartyLocalSummary As toggleSwitch:
+                        BorderColor: =gblAppTheming.tgl_BorderColor
+                        BorderStyle: =gblAppTheming.tgl_BorderStyle
+                        Default: =true
+                        FalseText: ="Hide 3rd Party Local Column"
+                        FocusedBorderColor: =gblAppTheming.tgl_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.tgl_FocusedBorderThickness
+                        Height: =gblAppTheming.tgl_Height
+                        HoverBorderColor: =gblAppTheming.tgl_HoverBorderColor
+                        PressedBorderColor: =gblAppTheming.tgl_PressedBorderColor
+                        Size: =gblAppTheming.tgl_Size
+                        TrueFill: =gblAppTheming.tgl_OnColor
+                        TrueText: ="Show 3rd Party Local Column"
+                        Width: =270
+                        ZIndex: =2
+
+                    tglShowColumnHQSummary As toggleSwitch:
+                        BorderColor: =gblAppTheming.tgl_BorderColor
+                        BorderStyle: =gblAppTheming.tgl_BorderStyle
+                        Default: =IsFI || IsTSS
+                        DisplayMode: =If(IsFI || IsTSS, DisplayMode.Edit, DisplayMode.Disabled)
+                        FalseText: ="Hide HQ Column"
+                        FocusedBorderColor: =gblAppTheming.tgl_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.tgl_FocusedBorderThickness
+                        Height: =gblAppTheming.tgl_Height
+                        HoverBorderColor: =gblAppTheming.tgl_HoverBorderColor
+                        PressedBorderColor: =gblAppTheming.tgl_PressedBorderColor
+                        Size: =gblAppTheming.tgl_Size
+                        TrueFill: =gblAppTheming.tgl_OnColor
+                        TrueText: ="Show HQ Column"
+                        Visible: =IsFI || IsTSS
+                        Width: =185
+                        ZIndex: =3
+
+                    tglShowColumnWorldSummary As toggleSwitch:
+                        BorderColor: =gblAppTheming.tgl_BorderColor
+                        BorderStyle: =gblAppTheming.tgl_BorderStyle
+                        Default: =IsFI || IsTSS
+                        DisplayMode: =If(IsFI || IsTSS, DisplayMode.Edit, DisplayMode.Disabled)
+                        FalseText: ="Hide World Column"
+                        FocusedBorderColor: =gblAppTheming.tgl_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.tgl_FocusedBorderThickness
+                        Height: =gblAppTheming.tgl_Height
+                        HoverBorderColor: =gblAppTheming.tgl_HoverBorderColor
+                        PressedBorderColor: =gblAppTheming.tgl_PressedBorderColor
+                        Size: =gblAppTheming.tgl_Size
+                        TrueFill: =gblAppTheming.tgl_OnColor
+                        TrueText: ="Show World Column"
+                        Visible: =IsFI || IsTSS
+                        Width: =205
+                        ZIndex: =4
+
+                conSummaryTableS As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    DropShadow: =DropShadow.None
+                    FillPortions: =If(Not('Summary Screen'.Printing),1)
+                    Height: =If('Summary Screen'.Printing, 1750)
+                    LayoutAlignItems: =LayoutAlignItems.End
+                    LayoutDirection: =LayoutDirection.Vertical
+                    LayoutGap: =10
+                    LayoutMinHeight: =100
+                    LayoutMinWidth: =1
+                    LayoutMode: =LayoutMode.Auto
+                    LayoutOverflowX: =LayoutOverflow.Scroll
+                    LayoutOverflowY: =LayoutOverflow.Scroll
+                    Width: =Parent.Width
+                    X: =40
+                    Y: =40
+                    ZIndex: =3
+
+                    conTableHeaderAreaS As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        Fill: =gblAppTheming.screen_BgColor
+                        FillPortions: =0
+                        Height: =If('Summary Screen'.Printing, 80 ,30)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =30
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =500
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingLeft: =2
+                        PaddingRight: =50
+                        RadiusBottomLeft: =gblAppTheming.gal_CaptionBorderRadiusBottom
+                        RadiusBottomRight: =gblAppTheming.gal_CaptionBorderRadiusBottom
+                        RadiusTopLeft: =gblAppTheming.gal_CaptionBorderRadiusTop
+                        RadiusTopRight: =gblAppTheming.gal_CaptionBorderRadiusTop
+                        Width: =Parent.Width
+                        X: =40
+                        Y: =40
+                        ZIndex: =1
+
+                        conTableHeaderCategoriesAndAttributesSummary As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.SetByContainer
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =Parent.Height
+                            LayoutGap: =30
+                            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            PaddingLeft: =1
+                            PaddingTop: =1
+                            Width: =If('Summary Screen'.Printing, 450, 400)
+                            ZIndex: =1
+
+                            lblTableHeaderSummaryCategoriesS As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Font: =gblAppTheming.Font
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: =
+                                Tooltip: =
+                                Width: =If('Summary Screen'.Printing, 230, 180)
+                                X: =40
+                                Y: =40
+                                ZIndex: =1
+
+                            lblTableHeaderAttributeS As label:
+                                Align: =Align.Center
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Font: =gblAppTheming.Font
+                                FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                Height: =Parent.Height
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: =
+                                Tooltip: =
+                                Width: =180
+                                X: =40
+                                Y: =40
+                                ZIndex: =2
+
+                        lblTableHeaderCountryS As label:
+                            Align: =Align.Center
+                            Fill: =gblAppTheming.gal_TableHeaderFillColor
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Font: =gblAppTheming.Font
+                            FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                            Height: =Parent.Height
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: ="Country"
+                            Tooltip: =
+                            Visible: =tglShowColumnCountrySummary.Value
+                            Width: =180
+                            X: =40
+                            Y: =40
+                            ZIndex: =4
+
+                        lblTableHeader3rdPartyLocalS As label:
+                            Align: =Align.Center
+                            Fill: =gblAppTheming.gal_TableHeaderFillColor
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Font: =gblAppTheming.Font
+                            FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                            Height: =Parent.Height
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: ="3rd Party Local"
+                            Tooltip: ="Base Price Total"
+                            Visible: =tglShowColumn3rdPartyLocalSummary.Value
+                            Width: =180
+                            X: =40
+                            Y: =40
+                            ZIndex: =5
+
+                        lblTableHeaderHQS As label:
+                            Align: =Align.Center
+                            Fill: =gblAppTheming.gal_TableHeaderFillColor
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Font: =gblAppTheming.Font
+                            FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                            Height: =Parent.Height
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: ="HQ"
+                            Tooltip: ="Headquarter"
+                            Visible: =(IsFI || IsTSS) && tglShowColumnHQSummary.Value 
+                            Width: =180
+                            X: =40
+                            Y: =40
+                            ZIndex: =6
+
+                        lblTableHeaderWorldS As label:
+                            Align: =Align.Center
+                            Fill: =gblAppTheming.gal_TableHeaderFillColor
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                            Height: =Parent.Height
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: ="World"
+                            Tooltip: =
+                            Visible: =(IsFI || IsTSS) && tglShowColumnWorldSummary.Value 
+                            Width: =180
+                            X: =40
+                            Y: =40
+                            ZIndex: =7
+
+                    conSummaryTableValuesS As groupContainer.manualLayoutContainer:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Fill: =gblAppTheming.screen_BgColor
+                        FillPortions: =If(Not('Summary Screen'.Printing),1)
+                        Height: =If('Summary Screen'.Printing, 1750)
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =conTableHeaderAreaS.LayoutMinWidth
+                        Width: =Parent.Width
+                        ZIndex: =2
+
+                        lblEmptyTableSummary As label:
+                            Align: =Align.Center
+                            Fill: =gblAppTheming.gal_BgColor
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            FontWeight: =FontWeight.Bold
+                            Height: =Parent.Height
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: ="All columns have been hidden"
+                            Visible: =!tglShowColumnCountrySummary.Value && !tglShowColumn3rdPartyLocalSummary.Value && !tglShowColumnHQSummary.Value && !tglShowColumnWorldSummary.Value
+                            Width: =Parent.Width
+                            ZIndex: =1
+
+                        "galSummaryS As gallery.'BrowseLayout_Vertical_ThreeTextOneImageVariant_ver5.0'":
+                            '#CopilotOverlayLabel': ="Filtered"
+                            BorderColor: =gblAppTheming.gal_BorderColor
+                            DelayItemLoading: =true
+                            Fill: =gblAppTheming.gal_BgColor
+                            FocusedBorderThickness: =2
+                            Height: =If('Summary Screen'.Printing, 1750, Parent.Height) 
+                            Items: =colSummary
+                            Layout: =Layout.Vertical
+                            LoadingSpinner: =LoadingSpinner.Data
+                            OnSelect: =
+                            Selectable: =false
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            TemplateFill: =
+                            TemplatePadding: =0
+                            TemplateSize: =35
+                            Visible: =tglShowColumnCountrySummary.Value || tglShowColumn3rdPartyLocalSummary.Value || tglShowColumnHQSummary.Value || tglShowColumnWorldSummary.Value
+                            Width: =Parent.Width
+                            ZIndex: =2
+
+                            conSummaryGalleryValues As groupContainer.horizontalAutoLayoutContainer:
+                                DropShadow: =DropShadow.None
+                                Height: =35
+                                LayoutAlignItems: =LayoutAlignItems.Center
+                                LayoutGap: =30
+                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                LayoutMode: =LayoutMode.Auto
+                                PaddingLeft: =2
+                                PaddingRight: =50
+                                Width: =Parent.Width
+                                ZIndex: =1
+
+                                conTableValueCategoriesAndAttributesSummary As groupContainer.horizontalAutoLayoutContainer:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutGap: =30
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =250
+                                    LayoutMode: =LayoutMode.Auto
+                                    PaddingLeft: =1
+                                    PaddingTop: =1
+                                    Width: =If('Summary Screen'.Printing, 450, conTableHeaderCategoriesAndAttributesSummary.Width)
+                                    ZIndex: =1
+
+                                    lblTableValueSummaryCategoriesS As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        BorderThickness: =If(IsBlank(lblTableValueSummaryCategoriesS.Text), 0, 1)
+                                        Fill: =If(IsBlank(lblTableValueSummaryCategoriesS.Text), RGBA(0, 0, 0, 0), RGBA(191, 191, 191, 1))
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        Font: =gblAppTheming.Font
+                                        FontWeight: =FontWeight.Bold
+                                        Height: =Parent.Height - 2
+                                        PaddingBottom: =0
+                                        PaddingLeft: =0
+                                        PaddingRight: =0
+                                        PaddingTop: =0
+                                        Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: =ThisItem.SummaryCategories
+                                        Tooltip: =
+                                        Width: =If('Summary Screen'.Printing, 230, lblTableHeaderAttributeS.Width)
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =1
+
+                                    lblTableValueAttributeS As label:
+                                        Align: =Align.Center
+                                        BorderColor: =RGBA(0, 0, 0, 1)
+                                        BorderThickness: =If(IsBlank(lblTableValueAttributeS.Text), 0, 1)
+                                        Fill: =If(IsBlank(lblTableValueAttributeS.Text), RGBA(0, 0, 0, 0), RGBA(217, 217, 217, 1))
+                                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                        Font: =gblAppTheming.Font
+                                        FontWeight: =gblAppTheming.lbl_FontWeightTableHeader
+                                        Height: =Parent.Height - 2
+                                        PaddingBottom: =0
+                                        PaddingLeft: =0
+                                        PaddingRight: =0
+                                        PaddingTop: =0
+                                        Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_HeaderSize ,gblAppTheming.gal_CaptionFontSize)
+                                        TabIndex: =gblAppTheming.NoTabIndex
+                                        Text: =ThisItem.Attribute
+                                        Tooltip: =
+                                        Width: =180
+                                        X: =40
+                                        Y: =40
+                                        ZIndex: =2
+
+                                lblTableValueCountryS As label:
+                                    Align: =Align.Center
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    BorderThickness: =If(IsBlank(lblTableValueAttributeS.Text), 0, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =Parent.Height - 2
+                                    OnSelect: =Select(galSummaryS)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, gblAppTheming.gal_SummaryFontSize)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            !IsBlank(lblTableValueAttributeS.Text),
+                                            If(
+                                                lblTableValueAttributeS.Text = "in %",
+                                                Text(ThisItem.Country * 100, "0.00%"),
+                                                Text(
+                                                    ThisItem.Country,
+                                                    "0'000"
+                                                )
+                                            )
+                                        )
+                                    Visible: =tglShowColumnCountrySummary.Value
+                                    Width: =lblTableHeaderCountryS.Width
+                                    X: =lblTableHeaderCountryS.X
+                                    Y: =40
+                                    ZIndex: =4
+
+                                lblTableValue3rdPartyLocalS As label:
+                                    Align: =Align.Center
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    BorderThickness: =If(IsBlank(lblTableValueAttributeS.Text), 0, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =Parent.Height - 2
+                                    OnSelect: =Select(galSummaryS)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, gblAppTheming.gal_SummaryFontSize)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            !IsBlank(lblTableValueAttributeS.Text),
+                                            If(
+                                                lblTableValueAttributeS.Text = "in %",
+                                                Text(ThisItem.ThirdPartyLocal * 100, "0.00%"),
+                                                Text(
+                                                    ThisItem.ThirdPartyLocal,
+                                                    "0'000"
+                                                )
+                                            )
+                                        )
+                                    Visible: =tglShowColumn3rdPartyLocalSummary.Value
+                                    Width: =lblTableHeader3rdPartyLocalS.Width
+                                    X: =lblTableHeaderCountryS.X
+                                    Y: =40
+                                    ZIndex: =5
+
+                                lblTableValueHQS As label:
+                                    Align: =Align.Center
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    BorderThickness: =If(IsBlank(lblTableValueAttributeS.Text), 0, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =Parent.Height - 2
+                                    OnSelect: =Select(galSummaryS)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, gblAppTheming.gal_SummaryFontSize)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            !IsBlank(lblTableValueAttributeS.Text),
+                                            If(
+                                                lblTableValueAttributeS.Text = "in %",
+                                                Text(ThisItem.HQ * 100, "0.00%"),
+                                                Text(
+                                                    ThisItem.HQ,
+                                                    "0'000"
+                                                )
+                                            )
+                                        )
+                                    Visible: =(IsFI || IsTSS) && tglShowColumnHQSummary.Value 
+                                    Width: =lblTableHeaderHQS.Width
+                                    X: =lblTableHeaderCountryS.X
+                                    Y: =40
+                                    ZIndex: =6
+
+                                lblTableValueWorldS As label:
+                                    Align: =Align.Center
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    BorderThickness: =If(IsBlank(lblTableValueAttributeS.Text), 0, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =Parent.Height - 2
+                                    OnSelect: =Select(galSummaryS)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If('Summary Screen'.Printing, gblAppTheming.lbl_Printing_ValueSize, gblAppTheming.gal_SummaryFontSize)
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Text: |-
+                                        =If(
+                                            !IsBlank(lblTableValueAttributeS.Text),
+                                            If(
+                                                lblTableValueAttributeS.Text = "in %",
+                                                Text(ThisItem.World * 100, "0.00%"),
+                                                Text(
+                                                    ThisItem.World,
+                                                    "0'000"
+                                                )
+                                            )
+                                        )
+                                    Visible: =(IsFI || IsTSS) && tglShowColumnWorldSummary.Value 
+                                    Width: =lblTableHeaderWorldS.Width
+                                    X: =lblTableHeaderCountryS.X
+                                    Y: =40
+                                    ZIndex: =7
+

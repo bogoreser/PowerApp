@@ -1,0 +1,18 @@
+Screen2 As screen:
+    OnVisible: =
+
+    NavigationToolbar_2 As NavigationToolbar:
+        ChildTabPriority: =true
+        ContentLanguage: =""
+        EnableChildFocus: =true
+        OnTabClicked: |-
+            =With({Entry: LookUp(colScreens, ScreenName = TabClicked)},
+                If(Not(IsBlank(Entry.Screen)),
+                    Navigate(Entry.Screen),
+                    Notify(Entry.ScreenName)
+                )
+            )
+        Screens: =colScreens
+        Visible: =true
+        Width: =Parent.Width
+

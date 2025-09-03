@@ -1,0 +1,1250 @@
+"'16a2cd5f-5aab-442a-8291-10665fcbb15e' As TestSuite":
+    Description: =""
+    DisplayName: ="5. Test Bulk Functionality in Quote Edit Screem"
+
+    "'e05e15f6-4cdc-4d37-8e94-24b49b6490a6' As TestCase":
+        Description: =""
+        DisplayName: ="Bulk Assign PE, CC, Option & Group CRP"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Bulk");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Bulk");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Stauferklinikum_Bulk",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Bulk",
+                        CustomerName: "Stauferklinikum"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnTabConfigurationEditQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step6 As TestStep:
+            Description: ="Set Portfolio Element ""RIS"" and enable Options"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =SetProperty('drpPortfolioElements'.Selected, {'Value':"RIS"});
+                Select('btnApplyPortfolioElement');
+                SetProperty('chkEnableOptions'.Value, true);
+
+        Step9 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingPE&Q'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =
+                //#BeginDuplicatedCode
+                //ReloadPortfolioElementList()
+                //#Code
+                ClearCollect(
+                    colPortfolioElementsProjectDropDown,
+                    {PortfolioElementsProjectDropDown: "general"}
+                );
+                ForAll(
+                    colPortfolioElements,
+                    If(
+                        !IsBlank(ThisRecord.PortfolioElementName),
+                        ForAll(
+                            colPortfolioElementsSuffix,
+                            If(
+                                StartsWith(
+                                    PortfolioElementName,
+                                    "Third Party"
+                                ) && Boolean(ThisRecord.SuffixForThirdParty),
+                                Collect(
+                                    colPortfolioElementsProjectDropDown,
+                                    {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                ),
+                                If(
+                                    !StartsWith(
+                                        PortfolioElementName,
+                                        "Third Party"
+                                    ),
+                                    Collect(
+                                        colPortfolioElementsProjectDropDown,
+                                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                //#EndDuplicatedCode
+                
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step22 As TestStep:
+            Description: ="Add new Quote"
+            Value: =Select('btnAddRowQLE');
+
+        Step10 As TestStep:
+            Description: ="Save Quote 10745701"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745701");
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step23 As TestStep:
+            Description: ="Add new Quote"
+            Value: =Select('btnAddRowQLE');
+
+        Step14 As TestStep:
+            Description: ="Save Quote ""10745665"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745665");
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step12 As TestStep:
+            Description: ="Add new Quote"
+            Value: =Select('btnAddRowQLE');
+
+        Step17 As TestStep:
+            Description: ="Save Quote ""10745659"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745659");
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step19 As TestStep:
+            Description: ="Add new Quote"
+            Value: =Select('btnAddRowQLE');
+
+        Step20 As TestStep:
+            Description: ="Save Quote ""10745357"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745357");
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step8 As TestStep:
+            Description: ="Select line 4"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 4, 'chkSelectedBulkAssignQLE');
+
+        Step27 As TestStep:
+            Description: ="Tick line 4"
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true);
+
+        Step24 As TestStep:
+            Description: ="Select line 3"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3, 'chkSelectedBulkAssignQLE');
+
+        Step28 As TestStep:
+            Description: ="Tick line 3"
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true);
+
+        Step25 As TestStep:
+            Description: ="Select line 2"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 2, 'chkSelectedBulkAssignQLE');
+
+        Step29 As TestStep:
+            Description: ="Tick line 2"
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true);
+
+        Step26 As TestStep:
+            Description: ="Select line 1"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1, 'chkSelectedBulkAssignQLE');
+
+        Step30 As TestStep:
+            Description: ="Tick line 1"
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true);
+
+        Step21 As TestStep:
+            Description: ="Select 'btnBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnBulkAssignQLE')
+
+        Step16 As TestStep:
+            Description: ="Bulk assign custom category, portfolio element, and options"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty(cmbCustomerCategoriesBulkAssignQLE.SelectedItems, ["syngo Carbon"]);
+                SetProperty('drpAssignPortfolioElementBulkAssignQLE'.Selected, {'Value':"RIS EQ SW"});
+                SetProperty('drpAssignOptionBulkAssignQLE'.Selected, {'Value':"option 1"});
+                SetProperty(cmbGroupCRPBulkAssignQLE.SelectedItems, ["Group 1"]);
+
+        Step32 As TestStep:
+            Description: ="Apply bulk data"
+            Value: =Select('btnOffCanvasApplyBulkAssignQLE');
+
+        Step18 As TestStep:
+            Description: ="Verify that all items assined correct values"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 4),
+                    Assert(ThisRecord.CustomerCategories = "syngo Carbon", "The first 4 items in the quote gallery should have syngo Carbon as Customer Categorie.");
+                    Assert(ThisRecord.PortfolioElement = "RIS EQ SW", "The first 4 items in the quote gallery should have RIS EQ SW as Portfolio Elements.");
+                    Assert(ThisRecord.Option = "option 1", "The first 4 items in the quote gallery should have option 1 as Option.");
+                    Assert(ThisRecord.GroupCRPPrioTwo = "Group 1", "The first 4 items in the quote gallery should have Group 1 as group CRP.")
+                );
+
+        Step11 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('chkSelectAllBulkAssignQLE'.Value, true)
+
+        Step4 As TestStep:
+            Description: ="Select 'btnBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnBulkAssignQLE')
+
+        Step3 As TestStep:
+            Description: ="Clear custom category, portfolio element, and options"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Select('icoClearAssignCustomerCategoriesBulkAssignQLE');
+                Select('icoClearAssignPortfolioElementBulkAssignQLE');
+                Select('icoClearAssignOptionsBulkAssignQLE');
+                Select('icoClearAssignGroupCRPBulkAssignQLE');
+
+        Step31 As TestStep:
+            Description: ="Apply bulk clear"
+            Value: =Select('btnOffCanvasApplyBulkAssignQLE');
+
+        Step15 As TestStep:
+            Description: ="Verify that the first 4 items have been reset"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 4),
+                    Assert(IsBlank(ThisRecord.CustomerCategories), "The first 4 items in the quote gallery should been reset Customer Categories.");
+                    Assert(IsBlank(ThisRecord.PortfolioElement), "The first 4 items in the quote gallery should been reset Portfolio Elements.");
+                    Assert(IsBlank(ThisRecord.Option), "The first 4 items in the quote gallery should been reset Options.");
+                    Assert(IsBlank(ThisRecord.GroupCRPPrioTwo), "The first 4 items in the quote gallery should been reset Group CRP.");
+                );
+
+        Step13 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step7 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step2 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Bulk");
+
+    "'e5d8e968-55e3-4590-a6a4-76bef7dacff5' As TestCase":
+        Description: =""
+        DisplayName: ="Filter Functionality"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Filter");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Filter");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Stauferklinikum_Filter",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Filter",
+                        CustomerName: "Stauferklinikum"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step7 As TestStep:
+            Description: ="Set 'txtArticleNoQLE'.Text to ""14488051"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "14488051");
+                Select('btnOffCanvasApplyRowQLE')
+
+        Step9 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step10 As TestStep:
+            Description: ="Set 'txtArticleNoQLE'.Text to ""14488085"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "14488085");
+                Select('btnOffCanvasApplyRowQLE')
+
+        Step12 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step14 As TestStep:
+            Description: ="Set 'txtArticleNoQLE'.Text to ""14483788"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "14483788");
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step16 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step17 As TestStep:
+            Description: ="Set 'txtArticleNoQLE'.Text to ""14483777"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "14483777");
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step19 As TestStep:
+            Description: ="Select 'btnTabConfigurationEditQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step20 As TestStep:
+            Description: |-
+                ="Set 'drpPortfolioElements'.Selected to {'Value':""RIS""}"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =SetProperty('drpPortfolioElements'.Selected, {'Value':"RIS"});
+                Select('btnApplyPortfolioElement');
+                SetProperty('chkEnableOptions'.Value, true);
+
+        Step23 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingPE&Q'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =
+                //#BeginDuplicatedCode
+                //ReloadPortfolioElementList()
+                //#Code
+                ClearCollect(
+                    colPortfolioElementsProjectDropDown,
+                    {PortfolioElementsProjectDropDown: "general"}
+                );
+                ForAll(
+                    colPortfolioElements,
+                    If(
+                        !IsBlank(ThisRecord.PortfolioElementName),
+                        ForAll(
+                            colPortfolioElementsSuffix,
+                            If(
+                                StartsWith(
+                                    PortfolioElementName,
+                                    "Third Party"
+                                ) && Boolean(ThisRecord.SuffixForThirdParty),
+                                Collect(
+                                    colPortfolioElementsProjectDropDown,
+                                    {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                ),
+                                If(
+                                    !StartsWith(
+                                        PortfolioElementName,
+                                        "Third Party"
+                                    ),
+                                    Collect(
+                                        colPortfolioElementsProjectDropDown,
+                                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                //#EndDuplicatedCode
+                
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step24 As TestStep:
+            Description: ="Select 'chkSelectedBulkAssignQLE' in row 1 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1, 'chkSelectedBulkAssignQLE')
+
+        Step25 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true)
+
+        Step26 As TestStep:
+            Description: ="Select 'chkSelectedBulkAssignQLE' in row 2 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 2, 'chkSelectedBulkAssignQLE')
+
+        Step27 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true)
+
+        Step28 As TestStep:
+            Description: ="Select 'btnBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnBulkAssignQLE')
+
+        Step29 As TestStep:
+            Description: |-
+                ="Set 'drpAssignPortfolioElementBulkAssignQLE'.Selected to {'Value':""RIS EQ SW""}"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('drpAssignPortfolioElementBulkAssignQLE'.Selected, {'Value':"RIS EQ SW"})
+
+        Step30 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyBulkAssignQLE')
+
+        Step31 As TestStep:
+            Description: ="Select 'chkSelectedBulkAssignQLE' in row 3 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3, 'chkSelectedBulkAssignQLE')
+
+        Step32 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true)
+
+        Step33 As TestStep:
+            Description: ="Select 'chkSelectedBulkAssignQLE' in row 4 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 4, 'chkSelectedBulkAssignQLE')
+
+        Step34 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true)
+
+        Step35 As TestStep:
+            Description: ="Select 'btnBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnBulkAssignQLE')
+
+        Step36 As TestStep:
+            Description: |-
+                ="Set 'drpAssignOptionBulkAssignQLE'.Selected to {'Value':""option 1""}"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('drpAssignOptionBulkAssignQLE'.Selected, {'Value':"option 1"})
+
+        Step37 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyBulkAssignQLE')
+
+        Step40 As TestStep:
+            Description: ="Select 'icoQuoteLineItemEdit' in row 1 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1, 'icoQuoteLineItemEdit')
+
+        Step66 As TestStep:
+            Description: ="Set 'cmbCustomerCategoriesBulkAssignQLE' to 'CC'"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty(cmbCustomerCategoriesQLE.SelectedItems, ["Customer Categories"])
+
+        Step41 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step42 As TestStep:
+            Description: ="Select 'icoQuoteLineItemEdit' in row 4 in 'galQuoteLineItemsQLE'"
+            Value: =Select('galQuoteLineItemsQLE', 4, 'icoQuoteLineItemEdit')
+
+        Step67 As TestStep:
+            Description: ="SetProperty 'cmbGroupCRPQLE' to 'Group 1'"
+            Value: =SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 1"])
+
+        Step68 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step43 As TestStep:
+            Description: ="Select 'btnIconButtonFilterIconQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonFilterIconQLE')
+
+        Step69 As TestStep:
+            Description: ="Set 'tglShowEmptyGroupCRPBulkAssignQLE'.Value to true"
+            Value: =SetProperty('tglShowEmptyGroupCRPBulkAssignQLE'.Value, true)
+
+        Step38 As TestStep:
+            Description: ="Verify that only 3 have no Group CRP"
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 3),
+                    Assert(IsBlank(ThisRecord.GroupCRPPrioTwo), "The first 3 items in the quote gallery should have no Group CRP.");
+                );
+
+        Step39 As TestStep:
+            Description: ="Set 'tglShowEmptyGroupCRPBulkAssignQLE'.Value to false"
+            Value: =SetProperty('tglShowEmptyGroupCRPBulkAssignQLE'.Value, false)
+
+        Step44 As TestStep:
+            Description: ="Set 'tglShowEmptyCCBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyCCBulkAssignQLE'.Value, true)
+
+        Step45 As TestStep:
+            Description: ="Verify that only 3 items are shown"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert(galQuoteLineItemsQLE.AllItemsCount = 3, "There should be only 3 item with the name.")
+
+        Step2 As TestStep:
+            Description: ="Verify that only 3 have no Customer Categorie"
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 3),
+                    Assert(IsBlank(ThisRecord.CustomerCategories), "The first 3 items in the quote gallery should have no Customer Categorie.");
+                );
+
+        Step46 As TestStep:
+            Description: ="Set 'tglShowEmptyCCBulkAssignQLE'.Value to false"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyCCBulkAssignQLE'.Value, false)
+
+        Step18 As TestStep:
+            Description: ="Select 'tglShowEmptyCCBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowEmptyCCBulkAssignQLE')
+
+        Step47 As TestStep:
+            Description: ="Set 'tglShowEmptyPEBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyPEBulkAssignQLE'.Value, true)
+
+        Step15 As TestStep:
+            Description: ="Verify that only 2 have no Portfolio Element"
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 2),
+                    Assert(IsBlank(ThisRecord.PortfolioElement), "The first 2 items in the quote gallery should have no Portfolio Element.");
+                );
+
+        Step48 As TestStep:
+            Description: ="Set 'tglShowEmptyPEBulkAssignQLE'.Value to false"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyPEBulkAssignQLE'.Value, false)
+
+        Step49 As TestStep:
+            Description: ="Select 'tglShowEmptyPEBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowEmptyPEBulkAssignQLE')
+
+        Step50 As TestStep:
+            Description: ="Set 'tglShowEmptyOptionsBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyOptionsBulkAssignQLE'.Value, true)
+
+        Step8 As TestStep:
+            Description: ="Verify that only 2 have no Options"
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 2),
+                    Assert(IsBlank(ThisRecord.Option), "The first 2 items in the quote gallery should have no Option.");
+                );
+
+        Step51 As TestStep:
+            Description: ="Set 'tglShowEmptyOptionsBulkAssignQLE'.Value to false"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyOptionsBulkAssignQLE'.Value, false)
+
+        Step52 As TestStep:
+            Description: ="Select 'tglShowEmptyOptionsBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowEmptyOptionsBulkAssignQLE')
+
+        Step53 As TestStep:
+            Description: ="Set 'tglShowEmptyCCBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyCCBulkAssignQLE'.Value, true)
+
+        Step54 As TestStep:
+            Description: ="Verify that the first one has CC and disappear"
+            Value: =Assert(IsBlank(First(galQuoteLineItemsQLE.AllItems).CustomerCategories))
+
+        Step55 As TestStep:
+            Description: ="Select 'tglShowEmptyCCBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowEmptyCCBulkAssignQLE')
+
+        Step4 As TestStep:
+            Description: ="Set 'tglShowEmptyOptionsBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyOptionsBulkAssignQLE'.Value, true)
+
+        Step3 As TestStep:
+            Description: ="Verify that the first one is appearing because it does not have option"
+            Value: =Assert(!IsBlank(First(galQuoteLineItemsQLE.AllItems).CustomerCategories))
+
+        Step56 As TestStep:
+            Description: ="Set 'tglShowEmptyOptionsBulkAssignQLE'.Value to false"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyOptionsBulkAssignQLE'.Value, false)
+
+        Step57 As TestStep:
+            Description: ="Select 'tglShowEmptyOptionsBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowEmptyOptionsBulkAssignQLE')
+
+        Step58 As TestStep:
+            Description: ="Set 'tglShowEmptyCCBulkAssignQLE'.Value to false"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowEmptyCCBulkAssignQLE'.Value, false)
+
+        Step59 As TestStep:
+            Description: ="Select 'tglShowEmptyCCBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowEmptyCCBulkAssignQLE')
+
+        Step60 As TestStep:
+            Description: ="Select 'btnTabConfigurationEditQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step61 As TestStep:
+            Description: ="Select 'icoClearPortfolioElements_1'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('icoClearPortfolioElements_1')
+
+        Step62 As TestStep:
+            Description: ="Select 'btnApplyPortfolioElement'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('btnApplyPortfolioElement')
+
+        Step64 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingPE&Q'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =
+                //#BeginDuplicatedCode
+                //ReloadPortfolioElementList()
+                //#Code
+                ClearCollect(
+                    colPortfolioElementsProjectDropDown,
+                    {PortfolioElementsProjectDropDown: "general"}
+                );
+                ForAll(
+                    colPortfolioElements,
+                    If(
+                        !IsBlank(ThisRecord.PortfolioElementName),
+                        ForAll(
+                            colPortfolioElementsSuffix,
+                            If(
+                                StartsWith(
+                                    PortfolioElementName,
+                                    "Third Party"
+                                ) && Boolean(ThisRecord.SuffixForThirdParty),
+                                Collect(
+                                    colPortfolioElementsProjectDropDown,
+                                    {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                ),
+                                If(
+                                    !StartsWith(
+                                        PortfolioElementName,
+                                        "Third Party"
+                                    ),
+                                    Collect(
+                                        colPortfolioElementsProjectDropDown,
+                                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                //#EndDuplicatedCode
+                
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step65 As TestStep:
+            Description: ="Select 'btnIconButtonFilterIconQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonFilterIconQLE')
+
+        Step22 As TestStep:
+            Description: ="Set 'tglShowInvalidBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowInvalidBulkAssignQLE'.Value, true)
+
+        Step21 As TestStep:
+            Description: ="Select 'tglShowInvalidBulkAssignQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('tglShowInvalidBulkAssignQLE')
+
+        Step63 As TestStep:
+            Description: ="Verify that PE is removed and show invalid flag"
+            Value: |-
+                =ForAll(
+                    FirstN(galQuoteLineItemsQLE.AllItems, 2),
+                    icoEntryInvalidQLE.Visible = true
+                );
+
+        Step13 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step6 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step11 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Filter");
+
+    "'d083313a-d22f-4b8c-8b5f-01bfdc5101fc' As TestCase":
+        Description: =""
+        DisplayName: ="Display Invalid Configuration"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Invalid Config");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Invalid Config");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Stauferklinikum_Invalid Config",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Invalid Config",
+                        CustomerName: "Stauferklinikum"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnTabPortfolio&OptionsEditQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step6 As TestStep:
+            Description: ="Select 'lblPortfolioElementsGalleryName' in row 7 in 'galPortfolioElements'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('galPortfolioElements', 7, 'lblPortfolioElementsGalleryName')
+
+        Step7 As TestStep:
+            Description: |-
+                ="Set 'drpPortfolioElements'.Selected to {'Value':""Middlew. (Connector)""}"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =SetProperty('drpPortfolioElements'.Selected, {'Value':"Middlew. (Connector)"});
+                Select('btnApplyPortfolioElement');
+
+        Step9 As TestStep:
+            Description: ="SetProperty 'chkEnableOptions'"
+            Value: =SetProperty('chkEnableOptions'.Value, true)
+
+        Step10 As TestStep:
+            Description: ="Select 'lblOptionsGalleryName' in row 7 in 'galOptions'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('galOptions', 7, 'lblOptionsGalleryName')
+
+        Step11 As TestStep:
+            Description: ="Set 'txtOptionsForDropDown'.Text to ""option six"""
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =SetProperty('txtOptionsForDropDown'.Text, "option six");
+                Select('btnApplyOptions');
+
+        Step13 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingPE&Q'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =
+                //#BeginDuplicatedCode
+                //ReloadPortfolioElementList()
+                //#Code
+                ClearCollect(
+                    colPortfolioElementsProjectDropDown,
+                    {PortfolioElementsProjectDropDown: "general"}
+                );
+                ForAll(
+                    colPortfolioElements,
+                    If(
+                        !IsBlank(ThisRecord.PortfolioElementName),
+                        ForAll(
+                            colPortfolioElementsSuffix,
+                            If(
+                                StartsWith(
+                                    PortfolioElementName,
+                                    "Third Party"
+                                ) && Boolean(ThisRecord.SuffixForThirdParty),
+                                Collect(
+                                    colPortfolioElementsProjectDropDown,
+                                    {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                ),
+                                If(
+                                    !StartsWith(
+                                        PortfolioElementName,
+                                        "Third Party"
+                                    ),
+                                    Collect(
+                                        colPortfolioElementsProjectDropDown,
+                                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                //#EndDuplicatedCode
+                
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step14 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step15 As TestStep:
+            Description: ="SetProperty 'drpPortfolioElementQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('drpPortfolioElementQLE'.Selected, {'Value':"Middlew. (Connector) EQ SW"});
+                SetProperty('txtCommentQLE'.Text, "Portfolio Element");
+                SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 1"]);
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step19 As TestStep:
+            Description: ="Select 'btnAddRow'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step20 As TestStep:
+            Description: ="Set Quote Line Item Option"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "9a8b7c6c");
+                SetProperty('txtCommentQLE'.Text, "Invalid ArticleNo");
+                SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 1"]);
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step28 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step29 As TestStep:
+            Description: ="Set Quote Line Item Valid"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('drpPortfolioElementQLE'.Selected, {'Value':"general"});
+                SetProperty('drpOptionsQLE'.Selected, {'Value':"standard offer"});
+                SetProperty('txtArticleNoQLE'.Text, "10745660");
+                SetProperty('txtCommentQLE'.Text, "Valid");
+                SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 1"]);
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step22 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Value: =Select('btnAddRowQLE')
+
+        Step23 As TestStep:
+            Description: ="Set Quote Line Item without Group CRP"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('drpOptionsQLE'.Selected, {'Value':"option six"});
+                SetProperty('txtArticleNoQLE'.Text, "10745324");
+                SetProperty('txtCommentQLE'.Text, "Option");
+                SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 1"]);
+                Select('btnOffCanvasApplyRowQLE');
+
+        Step25 As TestStep:
+            Description: ="Select 'btnTabPortfolio&OptionsEditQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step26 As TestStep:
+            Description: ="Select 'lblPortfolioElementsGalleryName' in row 7 in 'galPortfolioElements'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('galPortfolioElements', 7, 'lblPortfolioElementsGalleryName')
+
+        Step27 As TestStep:
+            Description: ="Select 'icoClearPortfolioElements_1'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =Select('icoClearPortfolioElements_1');
+                Select('btnApplyPortfolioElement');
+
+        Step21 As TestStep:
+            Description: ="Select 'lblOptionsGalleryName' in row 7 in 'galOptions'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('galOptions', 7, 'lblOptionsGalleryName')
+
+        Step24 As TestStep:
+            Description: ="Set 'txtOptionsForDropDown'.Text to ""option 6"""
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =SetProperty('txtOptionsForDropDown'.Text, "option 6");
+                Select('btnApplyOptions');
+
+        Step18 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingPE&Q'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =
+                //#BeginDuplicatedCode
+                //ReloadPortfolioElementList()
+                //#Code
+                ClearCollect(
+                    colPortfolioElementsProjectDropDown,
+                    {PortfolioElementsProjectDropDown: "general"}
+                );
+                ForAll(
+                    colPortfolioElements,
+                    If(
+                        !IsBlank(ThisRecord.PortfolioElementName),
+                        ForAll(
+                            colPortfolioElementsSuffix,
+                            If(
+                                StartsWith(
+                                    PortfolioElementName,
+                                    "Third Party"
+                                ) && Boolean(ThisRecord.SuffixForThirdParty),
+                                Collect(
+                                    colPortfolioElementsProjectDropDown,
+                                    {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                ),
+                                If(
+                                    !StartsWith(
+                                        PortfolioElementName,
+                                        "Third Party"
+                                    ),
+                                    Collect(
+                                        colPortfolioElementsProjectDropDown,
+                                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                //#EndDuplicatedCode
+                
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step17 As TestStep:
+            Description: ="Assert 4 Elements"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert(galQuoteLineItemsQLE.AllItemsCount = 4)
+
+        Step16 As TestStep:
+            Description: ="Verify that the 3 items have invalid flags"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 1).icoEntryInvalidQLE.Visible = true,
+                        "The first item in the quote gallery should have invalid properties."
+                );
+                Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 2).icoEntryInvalidQLE.Visible = true,
+                        "The second item in the quote gallery should have invalid properties."
+                );
+                Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 3).icoEntryInvalidQLE.Visible = false,
+                        "The third item in the quote gallery should have invalid properties."
+                );
+                Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 4).icoEntryInvalidQLE.Visible = true,
+                        "The fourth item in the quote gallery should have invalid properties."
+                )
+
+        Step30 As TestStep:
+            Description: ="Set 'tglShowInvalidBulkAssignQLE'.Value to true"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('tglShowInvalidBulkAssignQLE'.Value, true)
+
+        Step12 As TestStep:
+            Description: ="Assert 3 Invalid Items"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert(galQuoteLineItemsQLE.AllItemsCount = 3)
+
+        Step8 As TestStep:
+            Description: ="Verify that 3 have different invalid message"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 1).icoEntryInvalidQLE.Tooltip = "Portfolio Element no longer exists",
+                        "The first item in the quote gallery should have 'Portfolio Element no longer exists' as a tooltip."
+                );
+                Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 2).icoEntryInvalidQLE.Tooltip = "Article Number cannot be resolved because it does not exist in the price book",
+                        "The second item in the quote gallery should have 'Article Number cannot be resolved because it does not exist in the price book' as a tooltip."
+                );
+                Assert(
+                        Index(galQuoteLineItemsQLE.AllItems, 3).icoEntryInvalidQLE.Tooltip = "Option no longer exists",
+                        "The third item in the quote gallery should have 'Option no longer exists' as a tooltip."
+                )
+
+        Step3 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step4 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step2 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Stauferklinikum_Invalid Config");
+

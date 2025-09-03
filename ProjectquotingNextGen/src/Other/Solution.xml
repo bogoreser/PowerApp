@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.25083.141" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.25083.141" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.25083.00141">
+  <SolutionManifest>
+    <UniqueName>ProjectquotingNextGen</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Projectquoting Next Gen" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>ProjectquotingNextGen</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Projectquoting Next Gen" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>quoteng</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>61365</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="29" id="{00b26ade-90e7-ef11-be20-0022485aed8b}" behavior="0" />
+      <RootComponent type="29" id="{11b5c878-88f0-ef11-be20-6045bd1863c0}" behavior="0" />
+      <RootComponent type="29" id="{1933bd74-a361-f011-bec1-7ced8d02d6bf}" behavior="0" />
+      <RootComponent type="29" id="{296ae764-7368-f011-bec2-002248d8cfc0}" behavior="0" />
+      <RootComponent type="29" id="{2ac78d9d-20d7-ef11-a731-6045bd16503b}" behavior="0" />
+      <RootComponent type="29" id="{51d273fc-497c-f011-b4cb-6045bd15cd24}" behavior="0" />
+      <RootComponent type="29" id="{53672881-1b21-f011-9989-6045bd171924}" behavior="0" />
+      <RootComponent type="29" id="{57401900-a5fa-ef11-bae1-6045bd1665a0}" behavior="0" />
+      <RootComponent type="29" id="{7caaaf92-b561-f011-bec1-7ced8d02d6bf}" behavior="0" />
+      <RootComponent type="29" id="{7ddc2419-c0ee-ef11-be20-6045bd1863c0}" behavior="0" />
+      <RootComponent type="29" id="{810df4cf-ded4-ef11-a731-6045bd16503b}" behavior="0" />
+      <RootComponent type="29" id="{81143d19-b961-f011-bec1-7ced8d02d6bf}" behavior="0" />
+      <RootComponent type="29" id="{a326cae9-ab61-f011-bec1-7ced8d02d6bf}" behavior="0" />
+      <RootComponent type="29" id="{a59c8c1a-d6e2-ef11-9341-002248e48f8b}" behavior="0" />
+      <RootComponent type="29" id="{b3ea0bbc-4620-f011-9989-6045bd189924}" behavior="0" />
+      <RootComponent type="29" id="{bc2e320c-625d-f011-877a-7ced8d03791a}" behavior="0" />
+      <RootComponent type="29" id="{bff6ed63-d8e2-ef11-9341-002248e48f8b}" behavior="0" />
+      <RootComponent type="29" id="{e3f92afd-e1d4-ef11-a731-6045bd16503b}" behavior="0" />
+      <RootComponent type="29" id="{ec18de17-c9ee-ef11-be20-0022485c361f}" behavior="0" />
+      <RootComponent type="29" id="{f6500030-cff2-ef11-be20-6045bd1863c0}" behavior="0" />
+      <RootComponent type="300" schemaName="quoteng_quoting_051d0" behavior="0" />
+      <RootComponent type="300" schemaName="quoteng_quotingcomponents_83125" behavior="0" />
+    </RootComponents>
+    <MissingDependencies />
+  </SolutionManifest>
+</ImportExportXml>

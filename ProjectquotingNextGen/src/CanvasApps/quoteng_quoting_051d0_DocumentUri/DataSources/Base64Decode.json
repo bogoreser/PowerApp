@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "de3151c5-6c60-42c4-b8af-001d03f9dc14",
+    "Name": "Base64Decode",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "51d273fc-497c-f011-b4cb-6045bd15cd24"
+  }
+]

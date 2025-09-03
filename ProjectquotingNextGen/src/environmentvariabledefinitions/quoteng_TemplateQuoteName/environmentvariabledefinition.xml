@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_TemplateQuoteName">
+  <defaultvalue>quote.xlsx</defaultvalue>
+  <description default="The name of the Template Quote in the template Directory">
+    <label description="The name of the Template Quote in the template Directory" languagecode="1033" />
+  </description>
+  <displayname default="TemplateQuoteName">
+    <label description="TemplateQuoteName" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

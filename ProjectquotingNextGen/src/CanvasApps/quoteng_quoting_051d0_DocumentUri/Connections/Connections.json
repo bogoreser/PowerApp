@@ -1,0 +1,542 @@
+{
+  "26350d97-9256-4dd6-9244-d0718ab6e96f": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "GetProjectQuotes"
+        },
+        "workflowEntityId": {
+          "value": "a59c8c1a-d6e2-ef11-9341-002248e48f8b"
+        },
+        "workflowName": {
+          "value": "1f947019-8f66-42bc-9dbd-197ea4cdcfaa"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "GetProjectQuotes"
+        },
+        "workflowEntityId": {
+          "value": "a59c8c1a-d6e2-ef11-9341-002248e48f8b"
+        },
+        "workflowName": {
+          "value": "1f947019-8f66-42bc-9dbd-197ea4cdcfaa"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "GetProjectQuotes"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "26350d97-9256-4dd6-9244-d0718ab6e96f"
+  },
+  "3aed77d4-1763-47fb-bfdf-13985ae93459": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "WriteQuoteData"
+        },
+        "workflowEntityId": {
+          "value": "81143d19-b961-f011-bec1-7ced8d02d6bf"
+        },
+        "workflowName": {
+          "value": "c311fe27-0e0f-4b92-83b0-a27110b5837d"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "WriteQuoteData"
+        },
+        "workflowEntityId": {
+          "value": "81143d19-b961-f011-bec1-7ced8d02d6bf"
+        },
+        "workflowName": {
+          "value": "c311fe27-0e0f-4b92-83b0-a27110b5837d"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "WriteQuoteData"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "3aed77d4-1763-47fb-bfdf-13985ae93459"
+  },
+  "4e40b8b6-3343-43a0-b33c-b6d2e6a251e2": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "Base64Decode"
+        },
+        "workflowEntityId": {
+          "value": "51d273fc-497c-f011-b4cb-6045bd15cd24"
+        },
+        "workflowName": {
+          "value": "1f816c5a-541d-4167-a1e3-6c9c98f02737"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "Base64Decode"
+        },
+        "workflowEntityId": {
+          "value": "51d273fc-497c-f011-b4cb-6045bd15cd24"
+        },
+        "workflowName": {
+          "value": "1f816c5a-541d-4167-a1e3-6c9c98f02737"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "Base64Decode"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "4e40b8b6-3343-43a0-b33c-b6d2e6a251e2"
+  },
+  "58d36516-a175-4975-b398-dcabfca60a02": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "DeleteProject(IsOnlyUsedInTest)"
+        },
+        "workflowEntityId": {
+          "value": "57401900-a5fa-ef11-bae1-6045bd1665a0"
+        },
+        "workflowName": {
+          "value": "deaf42df-7a82-47eb-b42b-981328dee836"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "DeleteProject(IsOnlyUsedInTest)"
+        },
+        "workflowEntityId": {
+          "value": "57401900-a5fa-ef11-bae1-6045bd1665a0"
+        },
+        "workflowName": {
+          "value": "deaf42df-7a82-47eb-b42b-981328dee836"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "DeleteProject(IsOnlyUsedInTest)"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "58d36516-a175-4975-b398-dcabfca60a02"
+  },
+  "6af1ba9d-df77-4070-82c7-d009bf306097": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "UpdateGenericTableV2"
+        },
+        "workflowEntityId": {
+          "value": "ec18de17-c9ee-ef11-be20-0022485c361f"
+        },
+        "workflowName": {
+          "value": "37b9160d-e8f5-4d0d-90d1-c05ae30caea4"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "UpdateGenericTableV2"
+        },
+        "workflowEntityId": {
+          "value": "ec18de17-c9ee-ef11-be20-0022485c361f"
+        },
+        "workflowName": {
+          "value": "37b9160d-e8f5-4d0d-90d1-c05ae30caea4"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "UpdateGenericTableV2"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "6af1ba9d-df77-4070-82c7-d009bf306097"
+  },
+  "71ba8484-c273-47c4-bb0e-b7cd214bda8d": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "GetTableValues"
+        },
+        "workflowEntityId": {
+          "value": "2ac78d9d-20d7-ef11-a731-6045bd16503b"
+        },
+        "workflowName": {
+          "value": "3a0d14d0-d010-4108-a5ee-617b5199e18c"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "GetTableValues"
+        },
+        "workflowEntityId": {
+          "value": "2ac78d9d-20d7-ef11-a731-6045bd16503b"
+        },
+        "workflowName": {
+          "value": "3a0d14d0-d010-4108-a5ee-617b5199e18c"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "GetTableValues"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "71ba8484-c273-47c4-bb0e-b7cd214bda8d"
+  },
+  "9ed47207-1713-408b-bdb9-135c5d79850c": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "GetQuoteData"
+        },
+        "workflowEntityId": {
+          "value": "a326cae9-ab61-f011-bec1-7ced8d02d6bf"
+        },
+        "workflowName": {
+          "value": "9ffdb223-678f-4ff4-a379-a27f2a3e358f"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "GetQuoteData"
+        },
+        "workflowEntityId": {
+          "value": "a326cae9-ab61-f011-bec1-7ced8d02d6bf"
+        },
+        "workflowName": {
+          "value": "9ffdb223-678f-4ff4-a379-a27f2a3e358f"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "GetQuoteData"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "9ed47207-1713-408b-bdb9-135c5d79850c"
+  },
+  "a2c8b84a-a6ae-4d24-9bbf-fddffcef4509": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "GetGroupsObjectId"
+        },
+        "workflowEntityId": {
+          "value": "b3ea0bbc-4620-f011-9989-6045bd189924"
+        },
+        "workflowName": {
+          "value": "d26a33af-15ac-4111-bff7-eae7a2a78315"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "GetGroupsObjectId"
+        },
+        "workflowEntityId": {
+          "value": "b3ea0bbc-4620-f011-9989-6045bd189924"
+        },
+        "workflowName": {
+          "value": "d26a33af-15ac-4111-bff7-eae7a2a78315"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "GetGroupsObjectId"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "a2c8b84a-a6ae-4d24-9bbf-fddffcef4509"
+  },
+  "a400edc9-b61b-4aa8-98a2-4c846e39ae91": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "PriceBook_GetPriceBook"
+        },
+        "workflowEntityId": {
+          "value": "11b5c878-88f0-ef11-be20-6045bd1863c0"
+        },
+        "workflowName": {
+          "value": "06965222-e60d-410d-abf2-7d3ecac147b7"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "PriceBook_GetPriceBook"
+        },
+        "workflowEntityId": {
+          "value": "11b5c878-88f0-ef11-be20-6045bd1863c0"
+        },
+        "workflowName": {
+          "value": "06965222-e60d-410d-abf2-7d3ecac147b7"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "PriceBook_GetPriceBook"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "a400edc9-b61b-4aa8-98a2-4c846e39ae91"
+  },
+  "a95f6780-510b-4dce-a966-81182fa94a74": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "CreateProject(IsOnlyUsedInTest)"
+        },
+        "workflowEntityId": {
+          "value": "bc2e320c-625d-f011-877a-7ced8d03791a"
+        },
+        "workflowName": {
+          "value": "77c7acc6-660f-4441-809d-9a6bd6cd63dd"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "CreateProject(IsOnlyUsedInTest)"
+        },
+        "workflowEntityId": {
+          "value": "bc2e320c-625d-f011-877a-7ced8d03791a"
+        },
+        "workflowName": {
+          "value": "77c7acc6-660f-4441-809d-9a6bd6cd63dd"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "CreateProject(IsOnlyUsedInTest)"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "a95f6780-510b-4dce-a966-81182fa94a74"
+  },
+  "bcfc6607-c487-41fd-8e0d-da4fe61757d8": {
+    "appActions": [
+      "ListGroupMembers"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Office 365 Groups",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/1759/1.0.1759.4274/office365groups/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_office365groups",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {},
+    "dataSources": [
+      "Office365Groups"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "bcfc6607-c487-41fd-8e0d-da4fe61757d8"
+  },
+  "dcdd0bb0-2e6f-4231-bb86-180a44a4dfcb": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "CreateProject"
+        },
+        "workflowEntityId": {
+          "value": "e3f92afd-e1d4-ef11-a731-6045bd16503b"
+        },
+        "workflowName": {
+          "value": "c566cdca-63ce-4c20-9fda-aa0474374632"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "CreateProject"
+        },
+        "workflowEntityId": {
+          "value": "e3f92afd-e1d4-ef11-a731-6045bd16503b"
+        },
+        "workflowName": {
+          "value": "c566cdca-63ce-4c20-9fda-aa0474374632"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "CreateProject"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "dcdd0bb0-2e6f-4231-bb86-180a44a4dfcb"
+  },
+  "f0ac3781-848b-4196-a341-fa7fa7a60545": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "GetProjects"
+        },
+        "workflowEntityId": {
+          "value": "810df4cf-ded4-ef11-a731-6045bd16503b"
+        },
+        "workflowName": {
+          "value": "8da0eb3c-5595-4064-bf2a-fc6a509c6ed2"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "GetProjects"
+        },
+        "workflowEntityId": {
+          "value": "810df4cf-ded4-ef11-a731-6045bd16503b"
+        },
+        "workflowName": {
+          "value": "8da0eb3c-5595-4064-bf2a-fc6a509c6ed2"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "GetProjects"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "f0ac3781-848b-4196-a341-fa7fa7a60545"
+  },
+  "f12361aa-52fc-480b-8f1e-ddaa1e06d820": {
+    "appActions": [
+      "Run"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "workflowDisplayName": {
+          "value": "GetGenericMetaData"
+        },
+        "workflowEntityId": {
+          "value": "7ddc2419-c0ee-ef11-be20-6045bd1863c0"
+        },
+        "workflowName": {
+          "value": "89868685-2d64-440f-8524-1a43cfd71239"
+        }
+      },
+      "parameterHintsV2": {
+        "workflowDisplayName": {
+          "value": "GetGenericMetaData"
+        },
+        "workflowEntityId": {
+          "value": "7ddc2419-c0ee-ef11-be20-6045bd1863c0"
+        },
+        "workflowName": {
+          "value": "89868685-2d64-440f-8524-1a43cfd71239"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "GetGenericMetaData"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "f12361aa-52fc-480b-8f1e-ddaa1e06d820"
+  }
+}

@@ -1,0 +1,4587 @@
+{
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.4.json",
+  "runs": [
+    {
+      "columnKind": "utf16CodeUnits",
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsIcon.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsIcon.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "NavigationToolbar",
+                "type": "NavigationToolbar.galTabsIcon"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsIcon.btnTabIconOnlyBackground.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsIcon.btnTabIconOnlyBackground.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "NavigationToolbar",
+                "type": "NavigationToolbar.galTabsIcon.btnTabIconOnlyBackground"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsIcon.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsIcon.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "NavigationToolbar",
+                "type": "NavigationToolbar.galTabsIcon"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "DragAndDrop.attFile.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "DragAndDrop.attFile.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "DragAndDrop",
+                "type": "DragAndDrop.attFile"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "DragAndDrop.galAttachments.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "DragAndDrop.galAttachments.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "DragAndDrop",
+                "type": "DragAndDrop.galAttachments"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "DragAndDrop.galAttachments.imgFile.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "DragAndDrop.galAttachments.imgFile.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "DragAndDrop",
+                "type": "DragAndDrop.galAttachments.imgFile"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsText.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsText.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "NavigationToolbar",
+                "type": "NavigationToolbar.galTabsText"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsText.btnTabBackground.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsText.btnTabBackground.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "NavigationToolbar",
+                "type": "NavigationToolbar.galTabsText.btnTabBackground"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsText.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "NavigationToolbar.galTabsText.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "NavigationToolbar",
+                "type": "NavigationToolbar.galTabsText"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.icoLogo_3.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.icoLogo_3.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.icoLogo_3"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.icoBack.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.icoBack.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.icoBack"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyCCBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyCCBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyCCBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyPEBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyPEBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyPEBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyOptionsBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyOptionsBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyOptionsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyGroupCRPBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyGroupCRPBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyGroupCRPBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowInvalidBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowInvalidBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowInvalidBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemTableQLE.conQuoteLineItemsTableValuesQLE.galQuoteLineItemsQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemTableQLE.conQuoteLineItemsTableValuesQLE.galQuoteLineItemsQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemTableQLE.conQuoteLineItemsTableValuesQLE.galQuoteLineItemsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemTableQLE.conQuoteLineItemsTableValuesQLE.galQuoteLineItemsQLE.icoEntryInvalidQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemTableQLE.conQuoteLineItemsTableValuesQLE.galQuoteLineItemsQLE.icoEntryInvalidQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemTableQLE.conQuoteLineItemsTableValuesQLE.galQuoteLineItemsQLE.icoEntryInvalidQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conConformationPopUpForDelete.conPopUp.conPopUpText.icoWarning.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conConformationPopUpForDelete.conPopUp.conPopUpText.icoWarning.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conConformationPopUpForDelete.conPopUp.conPopUpText.icoWarning"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpForNotSavedItemsQLE.conPopUpNotSavedItemsQLE.conPopUpTextNotSavedItemsQLE.icoWarningNotSavedItemsQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpForNotSavedItemsQLE.conPopUpNotSavedItemsQLE.conPopUpTextNotSavedItemsQLE.icoWarningNotSavedItemsQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpForNotSavedItemsQLE.conPopUpNotSavedItemsQLE.conPopUpTextNotSavedItemsQLE.icoWarningNotSavedItemsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conConfirmNoApplyQuoteItemChangesQLE.conConfirmNoApplyQuoteItemChangesPopUpQLE.conConfirmNoApplyQuoteItemChangesPopUpTextQLE.icoConfirmNoApplyQuoteItemChangesWarningQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conConfirmNoApplyQuoteItemChangesQLE.conConfirmNoApplyQuoteItemChangesPopUpQLE.conConfirmNoApplyQuoteItemChangesPopUpTextQLE.icoConfirmNoApplyQuoteItemChangesWarningQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conConfirmNoApplyQuoteItemChangesQLE.conConfirmNoApplyQuoteItemChangesPopUpQLE.conConfirmNoApplyQuoteItemChangesPopUpTextQLE.icoConfirmNoApplyQuoteItemChangesWarningQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conConfirmNoApplyQuoteItemChangesQLE.conConfirmNoApplyQuoteItemChangesPopUpQLE.conConfirmNoApplyQuoteItemChangesPopUpButtonsQLE.btnConfirmDiscardQLE.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conConfirmNoApplyQuoteItemChangesQLE.conConfirmNoApplyQuoteItemChangesPopUpQLE.conConfirmNoApplyQuoteItemChangesPopUpButtonsQLE.btnConfirmDiscardQLE.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conConfirmNoApplyQuoteItemChangesQLE.conConfirmNoApplyQuoteItemChangesPopUpQLE.conConfirmNoApplyQuoteItemChangesPopUpButtonsQLE.btnConfirmDiscardQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Low"
+          },
+          "ruleId": "acc-TabOrderShouldBeChecked",
+          "ruleIndex": 2
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpSummaryOverviewSettingsQLE.conPopUpSummaryOverviewItemsQLE.conPopUpTextSummaryQLE.conSummarySettingsQLE.conAggregationLevelQLE.drpAggregationLevelQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpSummaryOverviewSettingsQLE.conPopUpSummaryOverviewItemsQLE.conPopUpTextSummaryQLE.conSummarySettingsQLE.conAggregationLevelQLE.drpAggregationLevelQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpSummaryOverviewSettingsQLE.conPopUpSummaryOverviewItemsQLE.conPopUpTextSummaryQLE.conSummarySettingsQLE.conAggregationLevelQLE.drpAggregationLevelQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpSummaryOverviewSettingsQLE.conPopUpSummaryOverviewItemsQLE.conPopUpTextSummaryQLE.conSummarySettingsQLE.conBuissnesLineQLE.drpBussinesLineQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpSummaryOverviewSettingsQLE.conPopUpSummaryOverviewItemsQLE.conPopUpTextSummaryQLE.conSummarySettingsQLE.conBuissnesLineQLE.drpBussinesLineQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conPopUpSummaryOverviewSettingsQLE.conPopUpSummaryOverviewItemsQLE.conPopUpTextSummaryQLE.conSummarySettingsQLE.conBuissnesLineQLE.drpBussinesLineQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conArticleNoQLE.txtArticleNoQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conArticleNoQLE.txtArticleNoQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conArticleNoQLE.txtArticleNoQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conQTYQLE.txtQTYQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conQTYQLE.txtQTYQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conQTYQLE.txtQTYQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCommentQLE.txtCommentQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCommentQLE.txtCommentQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCommentQLE.txtCommentQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conSingleCostsQLE.txtSingleCostsQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conSingleCostsQLE.txtSingleCostsQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conSingleCostsQLE.txtSingleCostsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conBasePriceQLE.txtBasePriceQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conBasePriceQLE.txtBasePriceQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conBasePriceQLE.txtBasePriceQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conBasePriceTotalQLE.txtBasePriceTotalQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conBasePriceTotalQLE.txtBasePriceTotalQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conBasePriceTotalQLE.txtBasePriceTotalQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conIndividualCRPQLE.txtIndividualCRPQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conIndividualCRPQLE.txtIndividualCRPQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conIndividualCRPQLE.txtIndividualCRPQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCodeManualQLE.conCodeManualQuoteItemQLE.drpCodeManualQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCodeManualQLE.conCodeManualQuoteItemQLE.drpCodeManualQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCodeManualQLE.conCodeManualQuoteItemQLE.drpCodeManualQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCodeManualQLE.conCodeManualQuoteItemQLE.icoClearCodeManualQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCodeManualQLE.conCodeManualQuoteItemQLE.icoClearCodeManualQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCodeManualQLE.conCodeManualQuoteItemQLE.icoClearCodeManualQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conNeededSalesMarginQLE.txtNeededSalesMarginQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conNeededSalesMarginQLE.txtNeededSalesMarginQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conNeededSalesMarginQLE.txtNeededSalesMarginQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conChooseCMOrDiscountQLE.conChooseCMOrDiscountQLE_1.drpChooseCMOrDiscountQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conChooseCMOrDiscountQLE.conChooseCMOrDiscountQLE_1.drpChooseCMOrDiscountQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conChooseCMOrDiscountQLE.conChooseCMOrDiscountQLE_1.drpChooseCMOrDiscountQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conChooseCMOrDiscountQLE.conChooseCMOrDiscountQLE_1.icoClearChooseCMOrDiscountQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conChooseCMOrDiscountQLE.conChooseCMOrDiscountQLE_1.icoClearChooseCMOrDiscountQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conChooseCMOrDiscountQLE.conChooseCMOrDiscountQLE_1.icoClearChooseCMOrDiscountQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCustomCategoriesQLE.cmbCustomerCategoriesQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCustomCategoriesQLE.cmbCustomerCategoriesQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conCustomCategoriesQLE.cmbCustomerCategoriesQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conPortfolioElementsQuoteItemQLE.conPortfolioElementsQLE.drpPortfolioElementQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conPortfolioElementsQuoteItemQLE.conPortfolioElementsQLE.drpPortfolioElementQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conPortfolioElementsQuoteItemQLE.conPortfolioElementsQLE.drpPortfolioElementQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conPortfolioElementsQuoteItemQLE.conPortfolioElementsQLE.icoClearPortfolioElementsQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conPortfolioElementsQuoteItemQLE.conPortfolioElementsQLE.icoClearPortfolioElementsQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conPortfolioElementsQuoteItemQLE.conPortfolioElementsQLE.icoClearPortfolioElementsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.drpOptionsQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.drpOptionsQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.drpOptionsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.icoClearOptionsQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.icoClearOptionsQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.icoClearOptionsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conGroupCRPQLE.cmbGroupCRPQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conGroupCRPQLE.cmbGroupCRPQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conGroupCRPQLE.cmbGroupCRPQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conEditOffCanvasStructure.conItemGroupQLE.cmbItemGroupQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conEditOffCanvasStructure.conItemGroupQLE.cmbItemGroupQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conEditOffCanvasStructure.conItemGroupQLE.cmbItemGroupQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.cmbCustomerCategoriesBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.cmbCustomerCategoriesBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.cmbCustomerCategoriesBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.conClearAndResetCustomerCategoriesBulkAssignQLE.icoResetAssignCustomerCategoriesBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.conClearAndResetCustomerCategoriesBulkAssignQLE.icoResetAssignCustomerCategoriesBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.conClearAndResetCustomerCategoriesBulkAssignQLE.icoResetAssignCustomerCategoriesBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.conClearAndResetCustomerCategoriesBulkAssignQLE.icoClearAssignCustomerCategoriesBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.conClearAndResetCustomerCategoriesBulkAssignQLE.icoClearAssignCustomerCategoriesBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conCustomerCategoriesOffCanvasStructure.conCustomerCategoriesBulkAssignQLE.conClearAndResetCustomerCategoriesBulkAssignQLE.icoClearAssignCustomerCategoriesBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conAssignPortfolioElementAssignBulkAssignQLE.drpAssignPortfolioElementBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conAssignPortfolioElementAssignBulkAssignQLE.drpAssignPortfolioElementBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conAssignPortfolioElementAssignBulkAssignQLE.drpAssignPortfolioElementBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conAssignPortfolioElementAssignBulkAssignQLE.icoClearInputPortfolioElementBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conAssignPortfolioElementAssignBulkAssignQLE.icoClearInputPortfolioElementBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conAssignPortfolioElementAssignBulkAssignQLE.icoClearInputPortfolioElementBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conClearAndResetPortfolioElementBulkAssignQLE.icoResetAssignPortfolioElementBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conClearAndResetPortfolioElementBulkAssignQLE.icoResetAssignPortfolioElementBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conClearAndResetPortfolioElementBulkAssignQLE.icoResetAssignPortfolioElementBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conClearAndResetPortfolioElementBulkAssignQLE.icoClearAssignPortfolioElementBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conClearAndResetPortfolioElementBulkAssignQLE.icoClearAssignPortfolioElementBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conPortfolioElementOffCanvasStructure.conPortfolioElementBulkAssignQLE.conClearAndResetPortfolioElementBulkAssignQLE.icoClearAssignPortfolioElementBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.drpAssignOptionBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.drpAssignOptionBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.drpAssignOptionBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.icoClearInputOptionBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.icoClearInputOptionBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.icoClearInputOptionBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoResetAssignOptionsBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoResetAssignOptionsBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoResetAssignOptionsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoClearAssignOptionsBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoClearAssignOptionsBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoClearAssignOptionsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.cmbGroupCRPBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.cmbGroupCRPBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.cmbGroupCRPBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.conClearAndResetGroupCRPBulkAssignQLE.icoResetAssignGroupCRPBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.conClearAndResetGroupCRPBulkAssignQLE.icoResetAssignGroupCRPBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.conClearAndResetGroupCRPBulkAssignQLE.icoResetAssignGroupCRPBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.conClearAndResetGroupCRPBulkAssignQLE.icoClearAssignGroupCRPBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.conClearAndResetGroupCRPBulkAssignQLE.icoClearAssignGroupCRPBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conGroupCRPOffCanvasStructure.conGroupCRPBulkAssignQLE.conClearAndResetGroupCRPBulkAssignQLE.icoClearAssignGroupCRPBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.cmbItemGroupsBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.cmbItemGroupsBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.cmbItemGroupsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.conClearAndResetItemGroupsBulkAssignQLE.icoResetAssignItemGroupsBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.conClearAndResetItemGroupsBulkAssignQLE.icoResetAssignItemGroupsBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.conClearAndResetItemGroupsBulkAssignQLE.icoResetAssignItemGroupsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.conClearAndResetItemGroupsBulkAssignQLE.icoClearAssignItemGroupsBulkAssignQLE.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.conClearAndResetItemGroupsBulkAssignQLE.icoClearAssignItemGroupsBulkAssignQLE.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conItemGroupOffCanvasStructure.conItemGroupBulkAssignQLE.conClearAndResetItemGroupsBulkAssignQLE.icoClearAssignItemGroupsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.icoLogo_Themed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.icoLogo_Themed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.icoLogo_Themed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.icoBack_Themed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.icoBack_Themed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.icoBack_Themed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.conUserProfileThemed.imgProfilePictureThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.conUserProfileThemed.imgProfilePictureThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conScreenHeaderRoleThemed.conScreenHeaderThemed.conScreenHeaderElementsThemed.conUserProfileThemed.imgProfilePictureThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.galThemedGallery.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.galThemedGallery.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.galThemedGallery"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.cmbThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.cmbThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.cmbThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conThemed.drpThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conThemed.drpThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conThemed.drpThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conThemed.icoClearThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conThemed.icoClearThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conThemed.icoClearThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.txtThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.txtThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.txtThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conSpinnerThemed.spiThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conSpinnerThemed.spiThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conSpinnerThemed.spiThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conCopyPopupThemed.conOverlayThemed.conCenterPopupThemed.conPopupThemed.conPopupTextThemed.icoPopupWarningThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.conCopyPopupThemed.conOverlayThemed.conCenterPopupThemed.conPopupThemed.conPopupTextThemed.icoPopupWarningThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.conCopyPopupThemed.conOverlayThemed.conCenterPopupThemed.conPopupThemed.conPopupTextThemed.icoPopupWarningThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Themed Controls Screen'.dteThemed.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Themed Controls Screen'.dteThemed.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Themed Controls Screen",
+                "type": "'Themed Controls Screen'.dteThemed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.icoLogo_QLELoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.icoLogo_QLELoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Loading Screen",
+                "type": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.icoLogo_QLELoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.icoBackQLELoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.icoBackQLELoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Loading Screen",
+                "type": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.icoBackQLELoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.conUserProfileLoading.imgProfilePictureLoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.conUserProfileLoading.imgProfilePictureLoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Loading Screen",
+                "type": "'Quote Line Edit Loading Screen'.conMainQLELoading.conScreenHeaderRoleLoading.conScreenHeaderQLELoading.conScreenHeaderElementsQLELoading.conUserProfileLoading.imgProfilePictureLoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conBodyQLELoading.conLoadingQLELoading.spiQLELoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Loading Screen'.conMainQLELoading.conBodyQLELoading.conLoadingQLELoading.spiQLELoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Quote Line Edit Loading Screen",
+                "type": "'Quote Line Edit Loading Screen'.conMainQLELoading.conBodyQLELoading.conLoadingQLELoading.spiQLELoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conScreenHeaderRoleAP.conScreenHeaderCPQ.conScreenHeaderElementsCPQ.icoLogoCPQ.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conScreenHeaderRoleAP.conScreenHeaderCPQ.conScreenHeaderElementsCPQ.icoLogoCPQ.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conScreenHeaderRoleAP.conScreenHeaderCPQ.conScreenHeaderElementsCPQ.icoLogoCPQ"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conScreenHeaderRoleAP.conScreenHeaderCPQ.conScreenHeaderElementsCPQ.conUserProfileAP.imgProfilePictureAP.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conScreenHeaderRoleAP.conScreenHeaderCPQ.conScreenHeaderElementsCPQ.conUserProfileAP.imgProfilePictureAP.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conScreenHeaderRoleAP.conScreenHeaderCPQ.conScreenHeaderElementsCPQ.conUserProfileAP.imgProfilePictureAP"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtCustomer.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtCustomer.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtCustomer"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtProject.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtProject.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtProject"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.conCountry.drpCountry.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.conCountry.drpCountry.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.conCountry.drpCountry"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.conCountry.icoClearCountry.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.conCountry.icoClearCountry.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.conCountry.icoClearCountry"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtProjectId.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtProjectId.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtProjectId"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtDurationOfMaintainance.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtDurationOfMaintainance.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtDurationOfMaintainance"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtGenProjectInfo.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtGenProjectInfo.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectScreenMain.txtGenProjectInfo"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtSalesMargin.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtSalesMargin.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtSalesMargin"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtServiceMargin.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtServiceMargin.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtServiceMargin"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtGwl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtGwl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Add Project Screen",
+                "type": "'Add Project Screen'.conAddProjectScreen.conAddProjectScreenMainWrapper.conAddProjectMargin.txtGwl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.conScreenHeaderRoleC.conScreenHeaderC.'conScreenHeaderElementsPE&O'.icoLogo_2.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.conScreenHeaderRoleC.conScreenHeaderC.'conScreenHeaderElementsPE&O'.icoLogo_2.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.conScreenHeaderRoleC.conScreenHeaderC.'conScreenHeaderElementsPE&O'.icoLogo_2"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.conScreenHeaderRoleC.conScreenHeaderC.'conScreenHeaderElementsPE&O'.'icoBack_PE&O'.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.conScreenHeaderRoleC.conScreenHeaderC.'conScreenHeaderElementsPE&O'.'icoBack_PE&O'.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.conScreenHeaderRoleC.conScreenHeaderC.'conScreenHeaderElementsPE&O'.'icoBack_PE&O'"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsGallery.galPortfolioElements.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsGallery.galPortfolioElements.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsGallery.galPortfolioElements"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsControls.conPortfolioElements.drpPortfolioElements.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsControls.conPortfolioElements.drpPortfolioElements.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsControls.conPortfolioElements.drpPortfolioElements"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsControls.conPortfolioElements.icoClearPortfolioElements_1.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsControls.conPortfolioElements.icoClearPortfolioElements_1.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conPortfolioElement.conPortfolioElementsControls.conPortfolioElements.icoClearPortfolioElements_1"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conOptions.conOptionsGallery.galOptions.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conOptions.conOptionsGallery.galOptions.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conOptions.conOptionsGallery.galOptions"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conOptions.conOptionsButton.txtOptionsForDropDown.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conOptions.conOptionsButton.txtOptionsForDropDown.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conOptions.conOptionsButton.txtOptionsForDropDown"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conItemGroup.galItemGroups.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conItemGroup.galItemGroups.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conItemGroup.galItemGroups"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conItemGroup.conItemGroupButton.txtItemGroup.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conItemGroup.conItemGroupButton.txtItemGroup.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conMainPE&O'.'conDataPE&O'.conItemGroup.conItemGroupButton.txtItemGroup"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conOverlayPE&O'.'conPopUpConfirmDeletePE&O'.'conPopUpTextConfirmDeletePE&O'.'icoWarningConfirmDeletePE&O'.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Portfolio & Options Edit Screen'.'conOverlayPE&O'.'conPopUpConfirmDeletePE&O'.'conPopUpTextConfirmDeletePE&O'.'icoWarningConfirmDeletePE&O'.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Portfolio & Options Edit Screen",
+                "type": "'Portfolio & Options Edit Screen'.'conOverlayPE&O'.'conPopUpConfirmDeletePE&O'.'conPopUpTextConfirmDeletePE&O'.'icoWarningConfirmDeletePE&O'"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conScreenHeaderRolePOS.conScreenHeaderPOS.conScreenHeaderElementsPOS.icoLogoPOS.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conScreenHeaderRolePOS.conScreenHeaderPOS.conScreenHeaderElementsPOS.icoLogoPOS.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conScreenHeaderRolePOS.conScreenHeaderPOS.conScreenHeaderElementsPOS.icoLogoPOS"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conScreenHeaderRolePOS.conScreenHeaderPOS.conScreenHeaderElementsPOS.conUserProfilePOS.imgProfilePicturePOS.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conScreenHeaderRolePOS.conScreenHeaderPOS.conScreenHeaderElementsPOS.conUserProfilePOS.imgProfilePicturePOS.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conScreenHeaderRolePOS.conScreenHeaderPOS.conScreenHeaderElementsPOS.conUserProfilePOS.imgProfilePicturePOS"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterRegion.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterRegion.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterRegion"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterZone.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterZone.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterZone"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterCountry.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterCountry.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterCountry"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterCustomers.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterCustomers.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conFilterPOS.cmbFilterCustomers"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galRegion.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galRegion.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galRegion"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galZone.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galZone.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galZone"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galCountry.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galCountry.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galCountry"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.conProjects.galProject.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.conProjects.galProject.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.conProjects.galProject"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galQuote.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galQuote.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.conCountryList.galQuote"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.lblNoCountryWarning.FocusedBorderThickness"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.lblNoCountryWarning.FocusedBorderThickness",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "FocusedBorderThickness",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.lblNoCountryWarning"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-FocusBorderShouldBeVisible",
+          "ruleIndex": 3
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.lblNoCountryWarning.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.lblNoCountryWarning.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conScreenPOS.conMainPOS.conCountryWrapper.lblNoCountryWarning"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportStep1.drpImportCPQServer.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportStep1.drpImportCPQServer.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportStep1.drpImportCPQServer"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportStep1.txtImportCPQNr.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportStep1.txtImportCPQNr.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportStep1.txtImportCPQNr"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportShowAdvancedSettings.icoImportCPQShowAdvancedSettings.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportShowAdvancedSettings.icoImportCPQShowAdvancedSettings.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conCPQImportShowAdvancedSettings.icoImportCPQShowAdvancedSettings"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conImportCPQAdvancedSettings.txtImportCPQDurationOfMaintainance.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conImportCPQAdvancedSettings.txtImportCPQDurationOfMaintainance.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conImportCPQAdvancedSettings.txtImportCPQDurationOfMaintainance"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conImportCPQAdvancedSettings.txtImportCPQGenProjectInfo.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conImportCPQAdvancedSettings.txtImportCPQGenProjectInfo.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Project Overview Screen",
+                "type": "'Project Overview Screen'.conOverlayImportCPQ.conCenterPopupImportCPQ.conPopupImportCPQ.conCPQImportBody.conImportCPQAdvancedSettings.txtImportCPQGenProjectInfo"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.icoLogo_CustomerCategories.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.icoLogo_CustomerCategories.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.icoLogo_CustomerCategories"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.icoBack_CustomerCategories.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.icoBack_CustomerCategories.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.icoBack_CustomerCategories"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCustomerGroupingCC.icoSortCustomerGroupingCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCustomerGroupingCC.icoSortCustomerGroupingCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCustomerGroupingCC.icoSortCustomerGroupingCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconBPTotalCC.icoSortBPTotalCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconBPTotalCC.icoSortBPTotalCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconBPTotalCC.icoSortBPTotalCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconSpecialTPCC.icoSortSpecialTPCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconSpecialTPCC.icoSortSpecialTPCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconSpecialTPCC.icoSortSpecialTPCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCRPCC.icoSortCRPCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCRPCC.icoSortCRPCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCRPCC.icoSortCRPCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCRPLocalCurrencyCC.icoSortCRPLocalCurrencyCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCRPLocalCurrencyCC.icoSortCRPLocalCurrencyCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conTableHeaderAreaCC.conTableHeaderAndSortIconCRPLocalCurrencyCC.icoSortCRPLocalCurrencyCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conCustomerCategoriesTableValuesCC.galCustomerCategoriesCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conCustomerCategoriesTableValuesCC.galCustomerCategoriesCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conCustomerCategoriesArea.conCustomerCategoriesInteractionAreaCC.conCustomerCategoriesTableCC.conCustomerCategoriesTableValuesCC.galCustomerCategoriesCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conSpinnerCustomerCategoriesCC.spiCalculationCC.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conSpinnerCustomerCategoriesCC.spiCalculationCC.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conSpinnerCustomerCategoriesCC.spiCalculationCC"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conScreenHeaderRoleSummary.conScreenHeaderS.conScreenHeaderElementsS.icoLogo_Summary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conScreenHeaderRoleSummary.conScreenHeaderS.conScreenHeaderElementsS.icoLogo_Summary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conScreenHeaderRoleSummary.conScreenHeaderS.conScreenHeaderElementsS.icoLogo_Summary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conScreenHeaderRoleSummary.conScreenHeaderS.conScreenHeaderElementsS.icoBack_Summary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conScreenHeaderRoleSummary.conScreenHeaderS.conScreenHeaderElementsS.icoBack_Summary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conScreenHeaderRoleSummary.conScreenHeaderS.conScreenHeaderElementsS.icoBack_Summary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnCountrySummary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnCountrySummary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnCountrySummary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumn3rdPartyLocalSummary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumn3rdPartyLocalSummary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumn3rdPartyLocalSummary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnHQSummary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnHQSummary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnHQSummary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnWorldSummary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnWorldSummary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conFilterSummary.tglShowColumnWorldSummary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conSummaryTableS.conSummaryTableValuesS.galSummaryS.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conSummaryTableS.conSummaryTableValuesS.galSummaryS.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Screen",
+                "type": "'Summary Screen'.conMainSummary.conSummaryArea.conSummaryInteractionAreaS.conSummaryTableS.conSummaryTableValuesS.galSummaryS"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conScreenHeaderRoleLoadingSummary.conScreenHeaderSummaryLoading.conScreenHeaderElementsSummaryLoading.icoLogo_SummaryLoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conScreenHeaderRoleLoadingSummary.conScreenHeaderSummaryLoading.conScreenHeaderElementsSummaryLoading.icoLogo_SummaryLoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Loading Screen",
+                "type": "'Summary Loading Screen'.conMainSummaryLoading.conScreenHeaderRoleLoadingSummary.conScreenHeaderSummaryLoading.conScreenHeaderElementsSummaryLoading.icoLogo_SummaryLoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conScreenHeaderRoleLoadingSummary.conScreenHeaderSummaryLoading.conScreenHeaderElementsSummaryLoading.icoBackSummaryLoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conScreenHeaderRoleLoadingSummary.conScreenHeaderSummaryLoading.conScreenHeaderElementsSummaryLoading.icoBackSummaryLoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Loading Screen",
+                "type": "'Summary Loading Screen'.conMainSummaryLoading.conScreenHeaderRoleLoadingSummary.conScreenHeaderSummaryLoading.conScreenHeaderElementsSummaryLoading.icoBackSummaryLoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conBodySummaryLoading.conLoadingSummary.spiSummaryLoading.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conBodySummaryLoading.conLoadingSummary.spiSummaryLoading.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "Summary Loading Screen",
+                "type": "'Summary Loading Screen'.conMainSummaryLoading.conBodySummaryLoading.conLoadingSummary.spiSummaryLoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-ScreenHasManyControls",
+          "ruleIndex": 4
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.conScreenHeaderElementsRight_1.btnSaveAllChanges.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.conScreenHeaderElementsRight_1.btnSaveAllChanges.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conScreenHeaderRoleQLE.conScreenHeaderQLE.conScreenHeaderElementsQLE.conScreenHeaderElementsRight_1.btnSaveAllChanges"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemsQLE.conQuoteLineSearchQLE.txtSearchInputQLE.DelayOutput"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemsQLE.conQuoteLineSearchQLE.txtSearchInputQLE.DelayOutput",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DelayOutput",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conQuoteLineItemsQLE.conQuoteLineSearchQLE.txtSearchInputQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-TextInputIsNotDelayOutput",
+          "ruleIndex": 6
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyOptionsBulkAssignQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyOptionsBulkAssignQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conMainQuoteLineEditScreen.conQuoteLineItemsAreaQLE.conQuoteLineItemsInteractionAreaQLE.conFilterBulkAssignQLE.tglShowEmptyOptionsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.lblOptionsQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.lblOptionsQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.lblOptionsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.drpOptionsQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.drpOptionsQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.drpOptionsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.icoClearOptionsQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.icoClearOptionsQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conEditQuoteItemsOffCanvasQLE.conQuoteLineItemInputFieldsQLE.conOptionsQLE.conOptionsQuoteItemQLE.icoClearOptionsQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.lblOptionBulkAssignQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.lblOptionBulkAssignQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.lblOptionBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.drpAssignOptionBulkAssignQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.drpAssignOptionBulkAssignQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.drpAssignOptionBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.icoClearInputOptionBulkAssignQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.icoClearInputOptionBulkAssignQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conAssignOptionAssignBulkAssignQLE.icoClearInputOptionBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoResetAssignOptionsBulkAssignQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoResetAssignOptionsBulkAssignQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoResetAssignOptionsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoClearAssignOptionsBulkAssignQLE.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoClearAssignOptionsBulkAssignQLE.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Quote Line Edit Screen",
+                "type": "'Quote Line Edit Screen'.conOverlayQLE.conBulkAssignOffCanvasQLE.conBulkAssignStructurOffCanvasQLE.conOptionOffCanvasStructure.conOptionBulkAssignQLE.conClearAndResetOptionsBulkAssignQLE.icoClearAssignOptionsBulkAssignQLE"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.conScreenHeaderElementsRightCustomerCategories.btnSaveAllChangesCustomerCategories.DisplayMode"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.conScreenHeaderElementsRightCustomerCategories.btnSaveAllChangesCustomerCategories.DisplayMode",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "DisplayMode",
+                "module": "Customer Categories Screen",
+                "type": "'Customer Categories Screen'.conMainCustomerCategories.conScreenHeaderRoleCustomerCategories.conScreenHeaderCustomerCategories.conScreenHeaderElementsCustomerCategories.conScreenHeaderElementsRightCustomerCategories.btnSaveAllChangesCustomerCategories"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conBodySummaryLoading.lblLoadingMessageSummaryLoading.Text"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "'Summary Loading Screen'.conMainSummaryLoading.conBodySummaryLoading.lblLoadingMessageSummaryLoading.Text",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "Text",
+                "module": "Summary Loading Screen",
+                "type": "'Summary Loading Screen'.conMainSummaryLoading.conBodySummaryLoading.lblLoadingMessageSummaryLoading"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-InefficientDelayLoading",
+          "ruleIndex": 5
+        }
+      ],
+      "tool": {
+        "driver": {
+          "fullName": "PowerApps app checker",
+          "name": "PowerApps app checker",
+          "rules": [
+            {
+              "id": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+              "messageStrings": {
+                "issue": {
+                  "text": "Missing tab stop"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Set TabIndex to 0 or greater to ensure that interactive elements have a tab stop."
+                ],
+                "level": "Medium",
+                "primaryCategory": "accessibility",
+                "whyFix": "People who use the keyboard with your app will not be able to access this element without a tab stop."
+              }
+            },
+            {
+              "id": "acc-AccessibleLabelNeeded",
+              "messageStrings": {
+                "issue": {
+                  "text": "Missing accessible label"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Edit the accessible label property to describe the item."
+                ],
+                "level": "Medium",
+                "primaryCategory": "accessibility",
+                "whyFix": "If there's no accessible text, people who can’t see the screen won't understand what’s in images and controls."
+              }
+            },
+            {
+              "id": "acc-TabOrderShouldBeChecked",
+              "messageStrings": {
+                "issue": {
+                  "text": "Check the order of the screen items"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Make sure that your screen elements match the order in which you'd want to tab through them."
+                ],
+                "level": "Low",
+                "primaryCategory": "accessibility",
+                "whyFix": "When a screen reader reads the elements of a slide, it's important that they appear in the order that a user would see them, instead of the order they were added to the slide."
+              }
+            },
+            {
+              "id": "acc-FocusBorderShouldBeVisible",
+              "messageStrings": {
+                "issue": {
+                  "text": "Focus isn't showing"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Change the FocusedBorderThickness property to be more than 0."
+                ],
+                "level": "Medium",
+                "primaryCategory": "accessibility",
+                "whyFix": "If the focus isn't visible, people who don't use a mouse won't be able to see it when they're interacting with the app."
+              }
+            },
+            {
+              "id": "app-ScreenHasManyControls",
+              "messageStrings": {
+                "issue": {
+                  "text": "Too many controls on a screen"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Reduce the number of controls on the screen.",
+                  "Break the app into more screens to reduce the per-screen complexity.",
+                  "Use components to unify grouped controls that are identical across screens, reducing duplication.",
+                  "Use galleries to represent a series of repeated similar controls.",
+                  "Break the app into multiple apps so that each app is small and performant."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "Each control consumes resources, and an app may become slow or unresponsive if a screen has too many controls. The estimated complexity of \"Quote Line Edit Screen\" is 365, which exceeds the maximum threshold recommended (300)."
+              }
+            },
+            {
+              "id": "app-InefficientDelayLoading",
+              "messageStrings": {
+                "issue": {
+                  "text": "Inefficient delay loading"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Use variables, collections, and navigation context to share state across screens instead."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "Controls that reference controls on other screens can slow down app loading and navigation. Doing this may force the app to load the other screens immediately, rather than waiting until the user navigates to that screen."
+              }
+            },
+            {
+              "id": "app-TextInputIsNotDelayOutput",
+              "messageStrings": {
+                "issue": {
+                  "text": "Inefficient text input"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Enable the DelayOutput property of the text input control."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "When a text input control has many controls that depend on its value, typing into that input can slow down the app. Setting DelayOutput to true prevents this problem by only updating dependent controls when typing stops."
+              }
+            }
+          ],
+          "version": "1.346"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

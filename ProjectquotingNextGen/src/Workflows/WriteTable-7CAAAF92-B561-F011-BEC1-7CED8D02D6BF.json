@@ -1,0 +1,499 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedexcelonlinebusiness_ede6f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePointDriveId (quoteng_SharePointDriveId)": {
+          "defaultValue": "b!XcJT3K11ykWsR3C-NtJd8yqRzspAXltKrA6C0hNmbjviB2vtkAX4R7YNEpPTbSo0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointDriveId",
+            "description": "DriveId of the SharePoint that contains the RootFolder"
+          }
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/DEV/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "{  \"table\": \"tableName\",  \"keyField\": \"InternalItemId\",  \"body\": [    {      \"type\": \"add\",      \"data\" : {        \"InternalItemId\": \"a8096bc7-edeb-46ff-ab99-0a9fb200edb0\",        \"Art_x002e_-No_x002e_\": \"12345\",        \"QTY\": \"3\"       }    },    {      \"type\": \"delete\",      \"key\": \"23b5969e-fd80-4daf-a5c2-8f8e529e4013\"    },    {      \"type\": \"modify\",      \"key\": \"cda26785-15d7-4a80-9714-80a25c4b0cef\",      \"data\": {        \"Art_x002e_-No_x002e_\": \"999\",        \"QTY\": \"2\"      }    }  ]}",
+                  "title": "data",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "Project1",
+                  "title": "projectname",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "quote.xlsx",
+                  "title": "quotename",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_3": {
+                  "description": "[\"Column1\"]",
+                  "title": "denyList",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "boolean": {
+                  "description": "Please select yes or no",
+                  "title": "mustWaitForDataToPersist",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3",
+                "boolean"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "c72866da-2f14-45de-bb7b-035f5f1b8ef2"
+          }
+        }
+      },
+      "actions": {
+        "Parse_JSON": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@triggerBody()?['text']",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "table": {
+                  "type": "string"
+                },
+                "keyField": {
+                  "type": "string"
+                },
+                "operations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "key": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a2b073b9-8b36-4460-ad57-460932d4712d"
+          }
+        },
+        "Initialize_variable": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Operations",
+                "type": "array",
+                "value": "@body('Parse_JSON')?['operations']"
+              }
+            ]
+          },
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Apply_to_each_-_Filter_DenyList_Columns": {
+          "type": "Foreach",
+          "foreach": "@json(coalesce(triggerBody()?['text_3'], '[]'))",
+          "actions": {
+            "Select_-_Remove_Property_from_DenyList_in_subproperty": {
+              "type": "Select",
+              "inputs": {
+                "from": "@variables('Operations')",
+                "select": "@setProperty(item(),\r\n  'data',\r\n  if(not(equals(item()?['data'], null)),\r\n    removeProperty(item()?['data'],\r\n      items('Apply_to_each_-_Filter_DenyList_Columns')\r\n    ),\r\n    null\r\n  )\r\n)"
+              }
+            },
+            "Set_variable": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Operations",
+                "value": "@body('Select_-_Remove_Property_from_DenyList_in_subproperty')"
+              },
+              "runAfter": {
+                "Select_-_Remove_Property_from_DenyList_in_subproperty": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Parse_JSON_Timestamp_Data": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Apply_to_each": {
+          "type": "Foreach",
+          "foreach": "@variables('Operations')",
+          "actions": {
+            "Switch": {
+              "type": "Switch",
+              "expression": "@item()?['type']",
+              "default": {
+                "actions": {}
+              },
+              "cases": {
+                "Add": {
+                  "actions": {
+                    "Add_a_row_into_a_table": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                          "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                          "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text_1'], '/', triggerBody()['text_2'])",
+                          "table": "@body('Parse_JSON')?['table']",
+                          "item": "@item()?['data']"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                          "operationId": "AddRowV2",
+                          "connectionName": "shared_excelonlinebusiness"
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "110013c2-40a4-45a3-9d9d-6aabd107f89a",
+                        "tableId": "@body('Parse_JSON')?['table']"
+                      }
+                    }
+                  },
+                  "case": "add"
+                },
+                "Modify": {
+                  "actions": {
+                    "Update_a_row": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                          "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                          "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text_1'], '/', triggerBody()['text_2'])",
+                          "table": "@body('Parse_JSON')?['table']",
+                          "idColumn": "@body('Parse_JSON')?['keyField']",
+                          "id": "@items('Apply_to_each')?['key']",
+                          "item": "@item()?['data']"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                          "operationId": "PatchItem",
+                          "connectionName": "shared_excelonlinebusiness"
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "f9d8a1bc-4fd7-4b5f-8fa8-52e0345db7e2",
+                        "tableId": "@body('Parse_JSON')?['table']"
+                      }
+                    }
+                  },
+                  "case": "modify"
+                },
+                "Delete": {
+                  "actions": {
+                    "Delete_a_row": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                          "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                          "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text_1'], '/', triggerBody()['text_2'])",
+                          "table": "@body('Parse_JSON')?['table']",
+                          "idColumn": "@body('Parse_JSON')?['keyField']",
+                          "id": "@item()['key']"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                          "operationId": "DeleteItem",
+                          "connectionName": "shared_excelonlinebusiness"
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "ad157008-62f5-4999-952a-8bbe4aa83591",
+                        "tableId": "@body('Parse_JSON')?['table']"
+                      }
+                    }
+                  },
+                  "case": "delete"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "56ae413c-998d-4007-b965-6dd77f77a2d7"
+              }
+            }
+          },
+          "runAfter": {
+            "Apply_to_each_-_Filter_DenyList_Columns": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 20
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "2d500ef7-2d87-40ea-8f10-ed2303f21206"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "title": "success",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "success": "@{true}"
+            }
+          },
+          "runAfter": {
+            "Respond_to_a_Power_App_or_flow_1": [
+              "Skipped"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "26481cdc-849f-496b-8b1f-6b0d01d3bb03"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow_1": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "title": "success",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "success": "@false"
+            }
+          },
+          "runAfter": {
+            "Update_Timestamp": [
+              "Failed",
+              "SKIPPED"
+            ],
+            "Condition": [
+              "Failed",
+              "SKIPPED"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f519ed92-4ced-440c-a0e3-4774063bebf0"
+          }
+        },
+        "Initialize_Timestamp_Data": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "TimestampData",
+                "type": "object",
+                "value": {
+                  "table": "TimestampTable",
+                  "keyfield": "Tables",
+                  "data": {
+                    "key": "@{body('Parse_JSON')?['table']}",
+                    "Timestamp": "@{utcNow()}"
+                  }
+                }
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Parse_JSON_Timestamp_Data": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@variables('TimestampData')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "table": {
+                  "type": "string"
+                },
+                "keyfield": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "Timestamp": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_Timestamp_Data": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Update_Timestamp": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+              "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text_1'], '/', triggerBody()['text_2'])",
+              "table": "@body('Parse_JSON_Timestamp_Data')?['table']",
+              "idColumn": "@body('Parse_JSON_Timestamp_Data')?['keyfield']",
+              "id": "@body('Parse_JSON_Timestamp_Data')?['data']?['key']",
+              "item": "@body('Parse_JSON_Timestamp_Data')?['data']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "PatchItem",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f9d8a1bc-4fd7-4b5f-8fa8-52e0345db7e2",
+            "tableId": "@body('Parse_JSON_Timestamp_Data')?['table']"
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerBody()?['boolean']",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Run_a_Child_Flow": {
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "296ae764-7368-f011-bec2-002248d8cfc0"
+                },
+                "body": {
+                  "text": "@body('Parse_JSON_Timestamp_Data')?['data']?['Timestamp']",
+                  "text_1": "@body('Parse_JSON')?['table']",
+                  "text_2": "@triggerBody()?['text_1']",
+                  "text_3": "@triggerBody()?['text_2']"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "Update_Timestamp": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

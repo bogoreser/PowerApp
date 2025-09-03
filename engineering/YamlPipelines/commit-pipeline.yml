@@ -1,0 +1,121 @@
+trigger: none
+pr: none
+name: "$(Date:yyyyMMdd).$(Rev:r) - '${{ replace(replace(parameters.GitCommitMessage, ':', ' '), '\"', '') }}' from '${{ parameters.EnvironmentExportFrom }}'"
+appendCommitMessageToRunName: false
+
+parameters:
+- name: EnvironmentExportFrom
+  type: string
+  values:
+  - 'dev-ayman'
+  - 'dev-lorenz'
+  - 'dev-felix'
+  - 'dev-tim'
+  - 'dev'
+  - 'test-ayman'
+  - 'test-lorenz'
+  - 'test-tim'
+  - 'test'
+  default: 'dev'
+- name: GitCommitMessage
+  type: string
+  default: ''
+
+jobs:
+- job: Export
+  displayName: 'Export Data'
+  variables:
+  - template: 'pipeline.shared.vars.yaml'
+  - template: 'environments/environment.${{ parameters.EnvironmentExportFrom }}.vars.yaml'
+  - group: PipelineSecrets
+  pool:
+    vmImage: windows-latest
+  steps:
+
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        $newBranch = "$(Build.SourceBranch)" -replace "refs/heads/", ""  
+        Write-Host "##vso[task.setvariable variable=BranchName;]$newBranch"
+    displayName: 'Fix ref path'
+
+  - task: PowerPlatformToolInstaller@2
+    inputs:
+      DefaultVersion: true
+
+  - task: PowerPlatformWhoAmi@2
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ variables.ServiceConnection }}
+
+  - task: PowerPlatformExportSolution@2
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ variables.ServiceConnection }}
+      SolutionName: '$(SolutionName)'
+      SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(SolutionName)_Unmanaged.zip'
+      AsyncOperation: true
+      MaxAsyncWaitTime: '60'
+
+  - task: PowerPlatformUnpackSolution@2
+    inputs:
+      SolutionInputFile: '$(Build.ArtifactStagingDirectory)/$(SolutionName)_Unmanaged.zip'
+      SolutionTargetFolder: '$(Build.SourcesDirectory)/$(SolutionName)/$(SourceDirectoryName)'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: '$(Build.SourcesDirectory)/$(SolutionName)/$(SourceDirectoryName)'
+      ArtifactName: 'drop'
+      publishLocation: 'Container'
+
+  - task: CmdLine@2
+    inputs:
+      script: |
+        call engineering/scripts/UnpackMsApp.cmd "$(SolutionName)/$(SourceDirectoryName)" Tools/PASopa/PASopa.exe
+    displayName: 'Unpack .msapp files'
+
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        cd "$(Build.SourcesDirectory)"
+        git config user.email "$(Build.RequestedForEmail)"
+        git config user.name "$(Build.QueuedBy)"
+
+        $DevOpsProjectNameEscaped = [uri]::EscapeDataString("$(DevOpsProjectName)")
+        $DevOpsGitRepositoryNameEscaped = [uri]::EscapeDataString("$(DevOpsGitRepositoryName)")
+
+        git remote set-url origin "https://$(AZURE_DEVOPS_PAT)@dev.azure.com/$(DevOpsOrgName)/$DevOpsProjectNameEscaped/_git/$DevOpsGitRepositoryNameEscaped"
+
+        git checkout -b $(BranchName)
+        git add .
+        git commit -m "${{ parameters.GitCommitMessage }}"
+    displayName: 'Commit code changes'
+
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        cd "$(Build.SourcesDirectory)/engineering/scripts/"
+        $changedFiles = .\CleanConnectionDeploymentFiles.ps1 -projectSourceFolder "$(Build.SourcesDirectory)/$(SolutionName)/$(SourceDirectoryName)" -deploymentFilesFolder "$(Build.SourcesDirectory)/engineering/deployment-settings"
+        Write-Host "##vso[task.setvariable variable=changedFiles;]$changedFiles"
+    displayName: 'Execute PowerShell Script to validate if connections are synced with deployment files'
+
+  - task: PowerShell@2
+    condition: and(succeeded(), ne(variables['changedFiles'], ''))
+    inputs:
+      targetType: 'inline'
+      script: |
+        cd "$(Build.SourcesDirectory)"
+        git add .
+        git commit -m "Update connection references (pipeline)"
+    displayName: 'Commit connection reference changes'
+
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        cd "$(Build.SourcesDirectory)"
+        git push origin $(BranchName)
+    displayName: 'Git Push'

@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_QuoteProjectTableName">
+  <defaultvalue>Projekttabelle</defaultvalue>
+  <description default="The excel table name of the quote line items">
+    <label description="The excel table name of the quote line items" languagecode="1033" />
+  </description>
+  <displayname default="QuoteProjectTableName">
+    <label description="QuoteProjectTableName" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

@@ -1,0 +1,255 @@
+﻿Country,ISO,Region,Region long,Zone,Zone ID,Zone long,Zone Text
+Adj. Zone India,C7,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Adjustment Zone BEL,BEL,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Afghanistan,AF,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+ÅLAND ISLANDS,AX,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Albania,AL,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Algeria,DZ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+American Samoa,AS,AM,America,NAM,ZO_NAM,North America,North America
+Andorra,AD,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Angola,AO,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Anguilla,AI,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Antarctica,AQ,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Antigua and Barbuda,AG,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Argentina,AR,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Armenia,AM,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Aruba,AW,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Australia,AU,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Austria,AT,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Azerbaijan,AZ,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Bahamas,BS,AM,America,NAM,ZO_NAM,North America,North America
+Bahrain,BH,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Bangladesh,BD,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Barbados,BB,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Belarus,BY,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Belgium,BE,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Belize,BZ,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Benin,BJ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Bermuda,BM,AM,America,NAM,ZO_NAM,North America,North America
+Bhutan,BT,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Bolivia,BO,AM,America,LAM,ZO_LAM,Latin America,Latin America
+"Bonaire, Saint Eustatius und Saba",BQ,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Bosnia and Herzegovina,BA,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Botswana,BW,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Bouvet Island,BV,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Brazil,BR,AM,America,LAM,ZO_LAM,Latin America,Latin America
+British Indian Ocean Territory,IO,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Brunei Darussalam,BN,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Bulgaria,BG,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Burkina Faso,BF,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Burundi,BI,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Cambodia,KH,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Cameroon,CM,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Canada,CA,AM,America,NAM,ZO_NAM,North America,North America
+Cape Verde,CV,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Cayman Islands,KY,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Central African Rep.,CF,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Chad,TD,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Chile,CL,AM,America,LAM,ZO_LAM,Latin America,Latin America
+China,CN,CN,China,CHN,ZO_CHN,China,China
+Christmas Island,CX,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Cocos (Keeling) Islands,CC,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Colombia,CO,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Comoros,KM,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+"Congo, Republic",CG,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+"Congo, the Democratic Republic of the",CD,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Cook Islands,CK,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Costa Rica,CR,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Côte dIvoire,CI,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Croatia,HR,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Cuba,CU,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Curaçao,CW,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Cyprus,CY,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Czech Republic,CZ,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Denmark,DK,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Djibouti,DJ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Dominica,DM,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Dominican Republic,DO,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Ecuador,EC,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Egypt,EG,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+El Salvador,SV,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Equatorial Guinea,GQ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Eritrea,ER,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Estonia,EE,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Ethiopia,ET,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Falkland Islands (Malvinas),FK,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Faroe Islands,FO,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Fiji,FJ,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Finland,FI,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+France,FR,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+French Guinea,GF,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+French Polynesia,PF,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+French Southern Territories,TF,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Gabon,GA,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Gambia,GM,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Georgia,GE,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Germany,DE,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Ghana,GH,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Gibraltar,GI,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Greece,GR,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Greenland,GL,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Grenada,GD,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Guadeloupe,GP,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Guam,GU,AM,America,NAM,ZO_NAM,North America,North America
+Guatemala,GT,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Guernsey,GG,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Guinea,GN,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Guinea-Bissau,GW,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Guyana,GY,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Haiti,HT,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Heard Island and McDonald Islands,HM,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Honduras,HN,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Hong Kong,HK,CN,China,CHN,ZO_CHN,China,China
+Hungary,HU,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Iceland,IS,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+India,IN,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Indonesia,ID,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+"Iran, Islamic Republic of",IR,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Iraq,IQ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Ireland,IE,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Isle of Man,IM,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Israel,IL,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Italy,IT,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Jamaica,JM,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Japan,JP,APJ,Asia Pacific Japan,JPN,ZO_JPN,Japan,Japan
+Jersey,JE,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Jordan,JO,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Kazakhstan,KZ,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Kenya,KE,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Kiribati,KI,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+"Korea, Democratic Peoples Republic of",KP,CN,China,CHN,ZO_CHN,China,China
+Kosovo,XK,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Kuwait,KW,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Kyrgyzstan,KG,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Lao Peoples Democratic Republic,LA,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Latvia,LV,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Lebanon,LB,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Lesotho,LS,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Liberia,LR,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Libya,LY,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Liechtenstein LI B,LI,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Lithuania,LT,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Luxembourg,LU,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Macau,MO,CN,China,CHN,ZO_CHN,China,China
+"Macedonia, former Yugoslav Rep. of",MK,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Madagascar,MG,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Malawi,MW,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Malaysia,MY,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Maldives,MV,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Mali,ML,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Malta,MT,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Marshall Islands,MH,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Martinique,MQ,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Mauritania,MR,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Mauritius,MU,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Mayotte,YT,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Mexico,MX,AM,America,LAM,ZO_LAM,Latin America,Latin America
+"Micronesia, Federated States of",FM,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+"Moldova, Rep. of",MD,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Monaco,MC,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Mongolia,MN,APJ,Asia Pacific Japan,KOR,ZO_KOR,Korea,Korea
+Montenegro,ME,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Montserrat,MS,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Morocco,MA,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Mozambique,MZ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Myanmar,MM,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Namibia,NA,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Nauru,NR,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Nepal,NP,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Netherlands,NL,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Netherlands Antilles,AN,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+New Caledonia,NC,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+New Zealand,NZ,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Nicaragua,NI,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Niger,NE,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Nigeria,NG,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Niue,NU,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Norfolk Island,NF,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Northern Mariana Islands,MP,AM,America,NAM,ZO_NAM,North America,North America
+Norway,NO,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Not attribut. Inter.,Z1,OTHER,Other,Z_OTHER_CRM,ZO_OTH,Other,Other
+Oman,OM,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Pakistan,PK,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Palau,PW,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+"Palestinian Territory, Occupied",PS,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Panama,PA,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Papua New Guinea,PG,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Paraguay,PY,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Peru,PE,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Philippines,PH,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Pitcairn,PN,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Poland,PL,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Portugal,PT,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Puerto Rico,PR,AM,America,NAM,ZO_NAM,North America,North America
+Qatar,QA,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Republic Korea,KR,APJ,Asia Pacific Japan,KOR,ZO_KOR,Korea,Korea
+Reunion,RE,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Romania,RO,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Russian Federation,RU,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Rwanda,RW,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+S.Vincent and the Grenadines,VC,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Saint Barthelemy,BL,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Saint Helena,SH,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+Saint Kitts and Nevis,KN,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Saint Lucia,LC,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Saint Martin,MF,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Saint Pierre and Miquelon,PM,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Samoa (-West),WS,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+San Marino,SM,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Sao Tome and Principe,ST,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Saudi Arabia,SA,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Senegal,SN,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Serbia,RS,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Seychelles,SC,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Sierra Leone,SL,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Singapore,SG,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Sint Maarten,SX,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Slovakia,SK,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Slovenia,SI,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Solomon Islands,SB,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Somalia,SO,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+South Africa,ZA,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+South Georgia/S.Sandwich Isla.,GS,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+South Sudan,SS,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Spain,ES,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Sri Lanka,LK,APJ,Asia Pacific Japan,IND,ZO_IND,India,India
+Sudan,SD,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Suriname,SR,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Svalbard and Jan Mayen,SJ,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Swaziland,SZ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Sweden,SE,EMEA,"Europe, Middle East",NRB,ZO_NRB,Nordics and Baltics,Nordics & Baltics
+Switzerland,CH,EMEA,"Europe, Middle East",CWE,ZO_CWE,Central Western Europe,CWE
+Syrian Arab Republic,SY,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+"Taiwan, Province of China",TW,CN,China,CHN,ZO_CHN,China,China
+Tajikistan,TJ,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+"Tanzania, United Republic of",TZ,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Thailand,TH,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Timor-Leste,TL,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+Togo,TG,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Tokelau,TK,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Tonga,TO,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Trinidad and Tobago,TT,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Tunisia,TN,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Turkey,TR,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Turkmenistan,TM,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Turks and Caicos Islands,TC,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Tuvalu,TV,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Uganda,UG,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Ukraine,UA,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+United Arab Emirates,AE,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+United Kingdom Great Britain,GB,EMEA,"Europe, Middle East",GBI,ZO_GBI,Great Britain and Ireland,United Kingdom Great
+United States Minor Outlying Islands,UM,AM,America,NAM,ZO_NAM,North America,North America
+United States of America,US,AM,America,NAM,ZO_NAM,North America,North America
+Uruguay,UY,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Uzbekistan,UZ,EMEA,"Europe, Middle East",CEECA,CEECA,Central Eastern Europe and Central Asia,CEECA
+Vanuatu,VU,APJ,Asia Pacific Japan,AUS,ZO_AUS,Australia,Australia
+Vatikancity,VA,EMEA,"Europe, Middle East",SEU,ZO_SEU,Southern Europe,SEU
+Venezuela,VE,AM,America,LAM,ZO_LAM,Latin America,Latin America
+Vietnam,VN,APJ,Asia Pacific Japan,ASE,ZO_ASE,ASEAN,Asean
+"Virgin Islands, British",VG,AM,America,LAM,ZO_LAM,Latin America,Latin America
+"Virgin Islands, U.S.",VI,AM,America,NAM,ZO_NAM,North America,North America
+Wallis and Futuna,WF,EMEA,"Europe, Middle East",FBL,ZO_FBL,"France, Belgium, Luxembourg",FBL
+Western Sahara,EH,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Yemen,YE,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Zambia,ZM,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA
+Zimbabwe,ZW,EMEA,"Europe, Middle East",MEA,ZO_MEA,Middle East and Africa,MEA

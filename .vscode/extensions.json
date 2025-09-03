@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "microsoft-IsvExpTools.powerplatform-vscode",
+    "ms-azure-devops.azure-pipelines",
+    "davidanson.vscode-markdownlint"
+  ]
+}

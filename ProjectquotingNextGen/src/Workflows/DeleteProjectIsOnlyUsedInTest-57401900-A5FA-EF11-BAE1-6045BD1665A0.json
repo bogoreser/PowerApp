@@ -1,0 +1,151 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline-1": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedsharepointonline_bddd2"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/TEST/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "SharePointListId (quoteng_SharePointListId)": {
+          "defaultValue": "ed6b07e2-0590-47f8-b60d-1293d36d2a34",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointListId",
+            "description": "The tableId/listId that contains the RootFolder."
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "ProjectName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_files_(properties_only)": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "table": "@parameters('SharePointListId (quoteng_SharePointListId)')",
+              "$filter": "FileLeafRef eq '@{triggerBody()?['text']}'",
+              "folderPath": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetFileItems",
+              "connectionName": "shared_sharepointonline-1"
+            }
+          },
+          "runAfter": {}
+        },
+        "For_each": {
+          "type": "Foreach",
+          "foreach": "@outputs('Get_files_(properties_only)')?['body/value']",
+          "actions": {
+            "Send_an_HTTP_request_to_SharePoint": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+                  "parameters/method": "DELETE",
+                  "parameters/uri": "_api/web/Lists('@{parameters('SharePointListId (quoteng_SharePointListId)')}')/GetItemById(@{item()?['ID']})/recycle",
+                  "parameters/headers": {
+                    "Prefer": "bypass-shared-lock"
+                  }
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "HttpRequest",
+                  "connectionName": "shared_sharepointonline-1"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Get_files_(properties_only)": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "files": {
+                  "title": "files",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "files": "@length(outputs('Get_files_(properties_only)')?['body/value'])"
+            }
+          },
+          "runAfter": {
+            "For_each": [
+              "SUCCEEDED"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

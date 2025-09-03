@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "6b979ca6-91d3-4770-8eda-af232a173f4e",
+    "Name": "GetProjects",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "810df4cf-ded4-ef11-a731-6045bd16503b"
+  }
+]

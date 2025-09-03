@@ -1,0 +1,29 @@
+{
+  "ClientPerFileChecksums": {
+    ".gitignore": "C8_VaC8EcEG56Ufcy1DFyC8Ky19iV9xSsXMDIAcmF2GTj8=",
+    "AppCheckerResult.sarif": "C8_L7UUm0tzugXMDgYSTfM2XQUeA7vOgMQNgAk74H0ke1g=",
+    "Components\\10.json": "C8_cZWi/i1L3Dmu9EoRtMHwy3TxW+tovdQc03xGPe8/vXk=",
+    "Components\\4.json": "C8_FGbW/9VP2/JELhY8kiGDDswgzDcjK3EdlON+sXK2lro=",
+    "ComponentsMetadata.json": "C8_ti2L5R1pngifgI7rHEkEqpBsvRZT8mhtz8+ZcqIglMI=",
+    "Controls\\1.json": "C8_/PwNEU6dV00x9Xr4Yt93zX1EmsxAh36PVgOdFy9WD8g=",
+    "Controls\\21.json": "C8_8lLQ8rGw1ZgswDPZE8BoC0OYLISahw+l7k05D88OKOM=",
+    "Controls\\23.json": "C8_vEW34AYyaoJQtsZnU6bAIKGWqdzUlLmEPLdNqhj8goA=",
+    "Controls\\25.json": "C8_4Djf508bnzXDp9hiypL0/uZz572xfxjbGulhwRoOJyI=",
+    "Header.json": "C8_XwGreW577vYBYsAijYBcge3QMOGYsauWB3DijrxLR3Q=",
+    "Properties.json": "C8_3kjvoN4TD5Exey6r/Xj+T+whQu4RXjohf26t4wdCvIw=",
+    "References\\DataSources.json": "C8_bSi7CkSh6KfufXvbOlZaORyh3OOl6Cloq0BniqsHfY0=",
+    "References\\ModernThemes.json": "C8_KDQJ/3t27vgKx25iCQB/PGqxkWE34ZB7Eyb+RxNxY0k=",
+    "References\\Resources.json": "C8_s+se9qfOYnCKwfIt6gbv1FGBHW47JCt5d/CkUpqbcjk=",
+    "References\\Templates.json": "C8_ZvX93XopzY+UMW7QZx/oxwHf+TnCld7Rh8J4HxyvmBk=",
+    "References\\Themes.json": "C8_DwkkMNV1j+tD94nbLPmC4Lq2wvPVfUT0BRPDe6aP2rM=",
+    "Resources\\PublishInfo.json": "C8_QaWtxec75bIcTleKB/B7Di90SmlmglrY/1DPTC6CSo0=",
+    "Src\\_EditorState.pa.yaml": "C8_SNo/YPl2LC1wRmhZGmAymWrt8SnWr3TKnLrWwgxg9vo=",
+    "Src\\App.pa.yaml": "C8_bmbmTKFFAjAI8CAsH2E6mJG2/qnE2+FYQ86J3ymWT+8=",
+    "Src\\Components\\DragAndDrop.pa.yaml": "C8_HnqblDmL+UDtIOHSo9lIqRC8mMrerDBlR3mv2I0aMic=",
+    "Src\\Components\\NavigationToolbar.pa.yaml": "C8_n9Fo8T/DPIn3BEvuXneVS7jtpQL2ZJ+RutoXdOYN7nE=",
+    "Src\\Screen1.pa.yaml": "C8_B9EowKVplstcgYVzuQggBK9SAFZnYz2hvgsQXGDtOU0=",
+    "Src\\Screen2.pa.yaml": "C8_Skd44FHQVl447YdJYchHSRA3bAIey3lutxdrivFKDjU=",
+    "Src\\Screen3.pa.yaml": "C8_T2Wf3pBXRzPYFukABfTHzCzX2Q06UoqrM82XJmt8Dm8="
+  },
+  "ClientStampedChecksum": "C8_YcjiaA5gTpOxddm7C3KJ5OCTtDi8NQvAqgKj9ajvJk8="
+}

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>quoteng_quotingcomponents_83125</Name>
+  <AppVersion>2025-09-01T07:10:09Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.25083.8.0</CreatedByClientVersion>
+  <MinClientVersion>3.25083.8.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1200","primaryDeviceHeight":"35","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.25083.8","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"true","isUnifiedRootApp":"false","sienaVersion":"20250829T200256Z-3.25083.8.0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(251,101,60,1)</BackgroundColor>
+  <DisplayName>QuotingComponents</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[{"appComponentName":"10db0dcda19c43af9f6de226a68066eb","displayName":"DragAndDrop","appName":"97ff239d-1120-4b3e-8407-71939e3c356d","appVersion":"2025-09-01T07:10:09Z","appComponentLibraryLogicalName":"quoteng_quotingcomponents_83125","appDisplayName":"QuotingComponents","environmentName":"4e1d161a-e5dd-e9c5-ac4a-3b980a0ec15b","owner":{"id":"3c2a48f8-6f07-47d0-8eec-853ff4bd30db","displayName":"Maile, Tim Patrick (ADV TECH ACS)","email":"tim.maile@siemens.com","type":"User","tenantId":"38ae3bcd-9579-4fd4-adda-b42e1495d55a","userPrincipalName":"tim.maile@siemens.com"},"allowCustomization":true,"createdOn":"2025-08-18T09:28:04.337Z","lastModifiedOn":"2025-09-01T06:52:54.085Z","connectionReferences":{},"databaseReferences":{}},{"appComponentName":"f3e352262cbc452b9b5374ed661f92aa","displayName":"NavigationToolbar","appName":"97ff239d-1120-4b3e-8407-71939e3c356d","appVersion":"2025-09-01T07:10:09Z","appComponentLibraryLogicalName":"quoteng_quotingcomponents_83125","appDisplayName":"QuotingComponents","environmentName":"4e1d161a-e5dd-e9c5-ac4a-3b980a0ec15b","owner":{"id":"3c2a48f8-6f07-47d0-8eec-853ff4bd30db","displayName":"Maile, Tim Patrick (ADV TECH ACS)","email":"tim.maile@siemens.com","type":"User","tenantId":"38ae3bcd-9579-4fd4-adda-b42e1495d55a","userPrincipalName":"tim.maile@siemens.com"},"allowCustomization":true,"createdOn":"2025-08-18T09:28:04.337Z","lastModifiedOn":"2025-09-01T06:52:54.085Z","connectionReferences":{},"databaseReferences":{}}]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>1</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/quoteng_quotingcomponents_83125_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/quoteng_quotingcomponents_83125_DocumentUri.msapp</DocumentUri>
+  <AdditionalUris>
+    <AdditionalUri>/CanvasApps/quoteng_quotingcomponents_83125_AdditionalUris0_identity.json</AdditionalUri>
+  </AdditionalUris>
+</CanvasApp>

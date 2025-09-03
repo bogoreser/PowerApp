@@ -1,0 +1,725 @@
+"'Summary Loading Screen' As screen":
+    OnVisible: |
+        =UpdateContext(
+            {
+                locLoadingSummaryAttemptFinished: false,
+                locLoadingSummaryFinished: false,
+                locLoadedSummary: "loading"
+            }
+        );
+        If(
+            CountRows(colCUD) > 0,
+            UpdateContext({locSavingSummaryQuoteItem: "saving"})
+        );
+        If(
+            CountRows(colUpdateOptions) > 0,
+            UpdateContext({locSavingSummaryOptions: "saving"})
+        );
+        If(
+            CountRows(colUpdatePortfolioElements) > 0,
+            UpdateContext({locSavingSummaryPortfolioElements: "saving"})
+        );
+        If(
+            gblEnableOptions <> chkEnableOptions.Value,
+            UpdateContext({locSavingSummaryEnableOptions: "saving"})
+        );
+        If(
+            CountRows(colItemGroupsCUD) > 0,
+            UpdateContext({locSavingSummaryItemGroupData: "saving"})
+        );
+        If(
+            (IsFI || IsTSS) && (gblSelectedAggregationLevelSummary <> gblCurrentAggregationLevel || gblSelectedBusinessLineSummary <> gblCurrentBusinessLine),
+            UpdateContext({locSavingSummaryProperties: "saving"})
+        );
+        Select(btnLoadSummaryLoading);
+
+    conMainSummaryLoading As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =Max(App.Height, App.DesignHeight)
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conScreenHeaderRoleLoadingSummary As groupContainer.horizontalAutoLayoutContainer:
+            Fill: |-
+                =If(
+                    IsBID,
+                    gblAppTheming.headerColor_BID,
+                    If(
+                        IsTSS,
+                        gblAppTheming.headerColor_TSS,
+                        If(
+                            IsFI,
+                            gblAppTheming.headerColor_FI,
+                            gblAppTheming.headerColor_Default
+                        )
+                    )
+                )
+            FillPortions: =0
+            Height: =gblAppTheming.headerScreenHeight + gblAppTheming.headerScreenRoleHeight
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            X: =40
+            Y: =40
+            ZIndex: =1
+
+            conScreenHeaderSummaryLoading As groupContainer.manualLayoutContainer:
+                AlignInContainer: =AlignInContainer.SetByContainer
+                DropShadow: =DropShadow.None
+                Fill: =gblAppTheming.headerColor_Default
+                FillPortions: =0
+                Height: =gblAppTheming.headerScreenHeight
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                Width: =Parent.Width
+                X: =40
+                Y: =40
+                ZIndex: =1
+
+                lblScreenCaptionSummaryLoading As label:
+                    Align: =Align.Center
+                    BorderColor: =App.Theme.Colors.Darker40
+                    Color: =gblAppTheming.Caption_FontColor
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Font: =gblAppTheming.Caption_Font
+                    FontWeight: =gblAppTheming.Caption_FontWeight
+                    Height: =Parent.Height
+                    Italic: =gblAppTheming.Caption_Italic
+                    PaddingBottom: =0
+                    PaddingLeft: =0   
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =gblAppTheming.Caption_FontSize
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: ="Loading Summary " & If(!locLoadingSummaryAttemptFinished, "...", If(locLoadingSummaryFailed, "failed", "finished"))
+                    Underline: =gblAppTheming.Caption_Underline
+                    Width: =Parent.Width
+                    ZIndex: =1
+
+                conScreenHeaderElementsSummaryLoading As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    Fill: =RGBA(0,0,0,0)
+                    Height: =Parent.Height
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =1
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =15
+                    PaddingRight: =15
+                    Width: =Parent.Width
+                    ZIndex: =2
+
+                    icoLogo_SummaryLoading As image:
+                        BorderColor: =gblAppTheming.img_FocusColor
+                        Height: =80
+                        Image: =logo_rgb
+                        OnSelect: =
+                        PaddingRight: =0.00
+                        PaddingTop: =0.00
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Width: =141.50
+                        X: =14.82
+                        ZIndex: =1
+
+                    icoBackSummaryLoading As icon:
+                        Color: =gblAppTheming.ico1_Color
+                        Height: =32
+                        Icon: =Icon.BackArrow
+                        OnSelect: =Navigate('Quote Line Edit Screen')
+                        TabIndex: =0
+                        Visible: =locLoadingSummaryFailed
+                        Width: =32
+                        X: =59
+                        Y: =23
+                        ZIndex: =2
+
+        conBodySummaryLoading As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.None
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =5
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            LayoutMinHeight: =100
+            LayoutMinWidth: =0
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =80
+            ZIndex: =2
+
+            conLoadingSummary As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutJustifyContent: =LayoutJustifyContent.End
+                LayoutMinHeight: =40
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                ZIndex: =1
+
+                spiSummaryLoading As Spinner:
+                    AccessibleLabel: =""
+                    Appearance: ="Primary"
+                    ContentLanguage: =""
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =""
+                    FontItalic: =false
+                    FontSize: =0
+                    FontStrikethrough: =false
+                    FontUnderline: =false
+                    FontWeight: =""
+                    Height: =40
+                    Label: =""
+                    LabelPosition: ="After"
+                    LayoutMinHeight: =200
+                    LayoutMinWidth: =200
+                    OnChange: =false
+                    SpinnerColor: =gblAppTheming.spinner_ColorBold
+                    SpinnerSize: ="Medium"
+                    TabIndex: =0
+                    Tooltip: =""
+                    TrackColor: =gblAppTheming.spinner_ColorTrack
+                    Visible: =!locLoadingSummaryFinished && !locLoadingSummaryFailed
+                    Width: =40
+                    X: =0
+                    Y: =0
+                    ZIndex: =1
+
+            lblLoadingMessageSummaryLoading As label:
+                Align: =Align.Center
+                AlignInContainer: =AlignInContainer.Stretch
+                BorderColor: =gblAppTheming.lbl_BorderColor
+                Color: =gblAppTheming.lbl_FontColor
+                DisabledColor: =gblAppTheming.lbl_DisabledFontColor
+                FillPortions: =1
+                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                Font: =gblAppTheming.Font
+                FontWeight: =gblAppTheming.lbl_FontWeight
+                Height: =gblAppTheming.lbl_Height
+                LineHeight: =gblAppTheming.lbl_LineHeight
+                PaddingTop: =20
+                Size: =gblAppTheming.lbl_FontSize
+                TabIndex: =gblAppTheming.NoTabIndex
+                Text: |-
+                    =If(!IsBlank(locSavingSummaryQuoteItem) && CountRows(colCUD) > 0, "Quote Line Items: " & locSavingSummaryQuoteItem & Char(13)) &
+                    If(!IsBlank(locSavingSummaryOptions) && CountRows(colUpdateOptions) > 0, "Options: " & locSavingSummaryOptions & Char(13)) &
+                    If(!IsBlank(locSavingSummaryPortfolioElements) && CountRows(colUpdatePortfolioElements) > 0, "Portfolio Elements: " & locSavingSummaryPortfolioElements & Char(13)) &
+                    If(!IsBlank(locSavingSummaryEnableOptions) && gblEnableOptions <> chkEnableOptions.Value, "Enable Options: " & locSavingSummaryEnableOptions & Char(13)) &
+                    If(!IsBlank(locSavingSummaryItemGroupData) && CountRows(colItemGroupsCUD) > 0, "Item Group Data: " & locSavingSummaryItemGroupData & Char(13)) &
+                    If(!IsBlank(locSavingSummaryProperties) && (IsFI || IsTSS) && (gblSelectedAggregationLevelSummary <> gblCurrentAggregationLevel || gblSelectedBusinessLineSummary <> gblCurrentBusinessLine), "Summary Properties: " & locSavingSummaryProperties & Char(13)) &
+                    If(!IsBlank(locLoadedSummary), "Get summary data: " & locLoadedSummary)
+                VerticalAlign: =VerticalAlign.Top
+                Width: =440
+                X: =794
+                Y: =134
+                ZIndex: =2
+
+            btnLoadSummaryLoading As button:
+                BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                BorderThickness: =gblAppTheming.btn_BorderThickness
+                Color: =gblAppTheming.btnPrimary_FontColor
+                DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                DisplayMode: =If(!locLoadingSummaryAttemptFinished && locLoadingSummaryFinished, DisplayMode.Disabled, DisplayMode.Edit)
+                Fill: =gblAppTheming.btnPrimary_Fill
+                FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                Font: =gblAppTheming.btn_Font
+                FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                Height: =gblAppTheming.btn_Height
+                HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                OnSelect: |
+                    =UpdateContext(
+                        {
+                            locLoadingSummaryFailed: false,
+                            locLoadingSummaryAttemptFinished: false,
+                            locSavingSummaryQuoteItem: Blank(),
+                            locSavingSummaryOptions: Blank(),
+                            locSavingSummaryPortfolioElements: Blank(),
+                            locSavingSummaryEnableOptions: Blank(),
+                            locSavingSummaryItemGroupData: Blank(),
+                            locSavingSummaryProperties: Blank(),
+                            locMustWaitForDataToPersist: true
+                        }
+                    );
+                    If(
+                        btnSaveAllChanges.DisplayMode = DisplayMode.Edit,
+                        Set(
+                            gblSaving,
+                            true
+                        );
+                        With(
+                            {
+                                varQuoteData: JSON(
+                                    {
+                                        table: "Projekttabelle",
+                                        keyField: "GUID",
+                                        operations: colCUD
+                                    }
+                                ),
+                                varOptionsData: JSON(
+                                    {
+                                        table: "OptionsTable",
+                                        keyField: "GUID",
+                                        operations: colUpdateOptions
+                                    },
+                                    JSONFormat.IncludeBinaryData
+                                ),
+                                varPortfolioElementData: JSON(
+                                    {
+                                        table: "PortfolioElementTable",
+                                        keyField: "Portfolio Element Nr_x002e_",
+                                        operations: colUpdatePortfolioElements
+                                    },
+                                    JSONFormat.IncludeBinaryData
+                                ),
+                                varUpdateOptionsEnabled: JSON(
+                                    {
+                                        table: "OptionToggle",
+                                        keyField: "Property",
+                                        operations: [
+                                            {
+                                                type: "modify",
+                                                key: "OPTION ON - OPTION OFF",
+                                                data: {
+                                                    State: If(
+                                                        chkEnableOptions.Value,
+                                                        "yes",
+                                                        "no"
+                                                    )
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ),
+                                varItemGroupData: JSON(
+                                    {
+                                        table: "ItemGroups",
+                                        keyField: "GUID",
+                                        operations: colItemGroupsCUD
+                                    }
+                                ),
+                                varCalculationDateTimeStamp: JSON(
+                                    {
+                                        table: "MenuTable",
+                                        keyField: "Property",
+                                        operations: [
+                                            {
+                                                type: "modify",
+                                                key: "Calculation Date:",
+                                                data: {
+                                                    Value: Text(
+                                                        Now(),
+                                                        DateTimeFormat.ShortDate
+                                                    )
+                                                }
+                                            }
+                                        ]
+                                    }
+                                )
+                            },
+                            Concurrent(
+                                If(
+                                    CountRows(colCUD) > 0,
+                                    With(
+                                        {
+                                            varCUDRespond: WriteQuoteData.Run(
+                                                gblSelectedProjectDetail.ProjectFolder,
+                                                gblSelectedProjectDetail.QuoteFileName,
+                                                varQuoteData,
+                                                locMustWaitForDataToPersist
+                                            ).success
+                                        },
+                                        If(
+                                            varCUDRespond,
+                                            Notify(
+                                                "Save was successful",
+                                                NotificationType.Success,
+                                                3000
+                                            );
+                                            Clear(colCUD),
+                                            UpdateContext({locSavingSummaryQuoteItem: "Error while saving: Quote Line Items"});
+                                            Notify(
+                                                "Save failed. Please try again.",
+                                                NotificationType.Error,
+                                                3000
+                                            )
+                                        )
+                                    )
+                                ),
+                                If(
+                                    CountRows(colUpdateOptions) > 0,
+                                    With(
+                                        {
+                                            varUpdateOptionsRespond: UpdateGenericTableV2.Run(
+                                                varOptionsData,
+                                                gblSelectedProjectDetail.ProjectFolder,
+                                                gblSelectedProjectDetail.QuoteFileName,
+                                                locMustWaitForDataToPersist
+                                            ).success
+                                        },
+                                        If(
+                                            varUpdateOptionsRespond,
+                                            Notify(
+                                                "Options save was successful",
+                                                NotificationType.Success,
+                                                3000
+                                            );
+                                            Clear(colUpdateOptions),
+                                            UpdateContext({locSavingSummaryOptions: "Error while saving: Options"});
+                                            Notify(
+                                                "Saving the 'Options' failed. Please check your inputs and try again.",
+                                                NotificationType.Error,
+                                                3000
+                                            )
+                                        )
+                                    )
+                                ),
+                                If(
+                                    CountRows(colUpdatePortfolioElements) > 0,
+                                    With(
+                                        {
+                                            varUpdatePortfolioElementRespond: UpdateGenericTableV2.Run(
+                                                varPortfolioElementData,
+                                                gblSelectedProjectDetail.ProjectFolder,
+                                                gblSelectedProjectDetail.QuoteFileName,
+                                                locMustWaitForDataToPersist
+                                            ).success
+                                        },
+                                        If(
+                                            varUpdatePortfolioElementRespond,
+                                            Notify(
+                                                "Portfolio Element save was successful",
+                                                NotificationType.Success,
+                                                3000
+                                            );
+                                            Clear(colUpdatePortfolioElements),
+                                            UpdateContext({locSavingSummaryPortfolioElements: "Error while saving: Portfolio Elements"});
+                                            Notify(
+                                                "Saving the 'Portfolio Elements' failed. Please check your inputs and try again.",
+                                                NotificationType.Error,
+                                                3000
+                                            )
+                                        )
+                                    )
+                                ),
+                                If(
+                                    gblEnableOptions <> chkEnableOptions.Value,
+                                    With(
+                                        {
+                                            varUpdateOptionsEnabledRespond: UpdateGenericTableV2.Run(
+                                                varUpdateOptionsEnabled,
+                                                gblSelectedProjectDetail.ProjectFolder,
+                                                gblSelectedProjectDetail.QuoteFileName,
+                                                locMustWaitForDataToPersist
+                                            ).success
+                                        },
+                                        If(
+                                            varUpdateOptionsEnabledRespond,
+                                            Notify(
+                                                "Changing 'Enable Options'-State save was successful",
+                                                NotificationType.Success,
+                                                3000
+                                            );
+                                            Set(
+                                                gblEnableOptions,
+                                                chkEnableOptions.Value
+                                            ),
+                                            UpdateContext({locSavingSummaryEnableOptions: "Error while saving: Enable Options"});
+                                            Notify(
+                                                "Saving the 'Enable Options'-State failed. Please check your inputs and try again.",
+                                                NotificationType.Error,
+                                                3000
+                                            )
+                                        )
+                                    )
+                                ),
+                                If(
+                                    CountRows(colItemGroupsCUD) > 0,
+                                    With(
+                                        {
+                                            varItemGroupDataRespond: UpdateGenericTableV2.Run(
+                                                varItemGroupData,
+                                                gblSelectedProjectDetail.ProjectFolder,
+                                                gblSelectedProjectDetail.QuoteFileName,
+                                                locMustWaitForDataToPersist
+                                            ).success
+                                        },
+                                        If(
+                                            varItemGroupDataRespond,
+                                            Notify(
+                                                "Saving Item Groups was successful",
+                                                NotificationType.Success,
+                                                3000
+                                            );
+                                            Clear(colItemGroupsCUD),
+                                            UpdateContext({locSavingSummaryItemGroupData: "Error while saving: Item Group Data"});
+                                            Notify(
+                                                "Saving Item Groups failed. Please try again.",
+                                                NotificationType.Error,
+                                                3000
+                                            )
+                                        )
+                                    )
+                                ),
+                                With(
+                                    {
+                                        varCalculationDateRespond: UpdateGenericTableV2.Run(
+                                            varCalculationDateTimeStamp,
+                                            gblSelectedProjectDetail.ProjectFolder,
+                                            gblSelectedProjectDetail.QuoteFileName,
+                                            locMustWaitForDataToPersist
+                                        ).success
+                                    },
+                                    If(
+                                        !varCalculationDateRespond,
+                                        Notify(
+                                            "Saving the current timestamp failed. Please check your connection and try again.",
+                                            NotificationType.Error,
+                                            3000
+                                        )
+                                    )
+                                )
+                            )
+                        );
+                        Set(
+                            gblSaving,
+                            false
+                        );
+                        Clear(colAssignedQuoteLines);
+                    );
+                    If(
+                        (IsFI || IsTSS) && (gblSelectedAggregationLevelSummary <> gblCurrentAggregationLevel || gblSelectedBusinessLineSummary <> gblCurrentBusinessLine),
+                        Patch(
+                            colSummaryProperty,
+                            Defaults(colSummaryProperty),
+                            {
+                                type: "modify",
+                                key: "2",
+                                data: {
+                                    'Summary Property': If(
+                                        gblSelectedAggregationLevelSummary = "HQ",
+                                        "aggregation level HQ",
+                                        "aggregation level group"
+                                    )
+                                }
+                            }
+                        );
+                        Patch(
+                            colSummaryProperty,
+                            Defaults(colSummaryProperty),
+                            {
+                                type: "modify",
+                                key: "3",
+                                data: {
+                                    'Summary Property': If(
+                                        gblSelectedBusinessLineSummary = "without other Business Line",
+                                        "without other BL",
+                                        "including other BL"
+                                    )
+                                }
+                            }
+                        );
+                        UpdateContext(
+                            {
+                                locSummaryProperty: JSON(
+                                    {
+                                        table: "SummaryPropertyTable",
+                                        keyField: "GUID",
+                                        operations: colSummaryProperty
+                                    }
+                                )
+                            }
+                        );
+                        With(
+                            {
+                                varSummaryProperties: UpdateGenericTableV2.Run(
+                                    locSummaryProperty,
+                                    gblSelectedProjectDetail.ProjectFolder,
+                                    gblSelectedProjectDetail.QuoteFileName,
+                                    locMustWaitForDataToPersist
+                                ).success
+                            },
+                            If(
+                                varSummaryProperties,
+                                Notify(
+                                    "Saving Summary Properties was successful",
+                                    NotificationType.Success,
+                                    3000
+                                ),
+                                UpdateContext({locSavingSummaryProperties: "Error while saving: Summary Properties"});
+                                Notify(
+                                    "Saving Summary Properties failed. Please try again.",
+                                    NotificationType.Error,
+                                    3000
+                                )
+                            )
+                        );
+                        Set(
+                            gblCurrentAggregationLevel,
+                            gblSelectedAggregationLevelSummary
+                        );
+                        Set(
+                            gblCurrentBusinessLine,
+                            gblSelectedBusinessLineSummary
+                        );
+                    );
+                    If(
+                        Not(IsBlank(locLoadedSummary)),
+                        With(
+                            {
+                                Table: "Summary",
+                                DisplayName: "Summary"
+                            },
+                            UpdateContext(
+                                {
+                                    locLoadedSummary: IfError(
+                                        With(
+                                            {
+                                                Flow: GetTableValues.Run(
+                                                    gblSelectedProjectDetail.ProjectFolder,
+                                                    gblSelectedProjectDetail.QuoteFileName,
+                                                    Table
+                                                )
+                                            },
+                                            If(
+                                                Flow.success,
+                                                IfError(
+                                                    ClearCollect(
+                                                        colSummary,
+                                                        ForAll(
+                                                            Table(ParseJSON(Flow.result)),
+                                                            {
+                                                                SummaryCategories: Text(Value.'Summary Categories'),
+                                                                Attribute: Text(Value.Attribute),
+                                                                Country: If(
+                                                                    !IsNumeric(Value.Country),
+                                                                    0,
+                                                                    Value(
+                                                                        Value.Country,
+                                                                        "en-US"
+                                                                    )
+                                                                ),
+                                                                ThirdPartyLocal: If(
+                                                                    !IsNumeric(Value.'3rd party local'),
+                                                                    0,
+                                                                    Value(
+                                                                        Value.'3rd party local',
+                                                                        "en-US"
+                                                                    )
+                                                                ),
+                                                                HQ: If(
+                                                                    !IsNumeric(Value.HQ),
+                                                                    0,
+                                                                    Value(
+                                                                        Value.HQ,
+                                                                        "en-US"
+                                                                    )
+                                                                ),
+                                                                World: If(
+                                                                    !IsNumeric(Value.World),
+                                                                    0,
+                                                                    Value(
+                                                                        Value.World,
+                                                                        "en-US"
+                                                                    )
+                                                                )
+                                                            }
+                                                        )
+                                                    ),
+                                                    "Parsing Error",
+                                                    Blank()
+                                                ),
+                                                Flow.message
+                                            )
+                                        ),
+                                        "Unexpected error/Network error"
+                                    )
+                                }
+                            );
+                            If(
+                                Not(IsBlank(locLoadedSummary)),
+                                Notify(
+                                    "Error while loading " & DisplayName & ": " & locLoadedSummary,
+                                    NotificationType.Error
+                                )
+                            )
+                        )
+                    );
+                    Remove(
+                        colSummary,
+                        First(colSummary)
+                    );
+                    UpdateContext(
+                        {
+                            locLoadingSummaryAttemptFinished: true,
+                            locLoadingSummaryFinished: IsBlank(locLoadedSummary) && IsBlank(locSavingSummaryQuoteItem) && IsBlank(locSavingSummaryOptions) && IsBlank(locSavingSummaryPortfolioElements) && IsBlank(locSavingSummaryEnableOptions) && IsBlank(locSavingSummaryItemGroupData) && IsBlank(locSavingSummaryProperties),
+                            locLoadingSummaryFailed: Not(IsBlank(locLoadedSummary)) || Not(IsBlank(locSavingSummaryQuoteItem)) || Not(IsBlank(locSavingSummaryOptions)) || Not(IsBlank(locSavingSummaryPortfolioElements)) || Not(IsBlank(locSavingSummaryEnableOptions)) || Not(IsBlank(locSavingSummaryItemGroupData)) || Not(IsBlank(locSavingSummaryProperties))
+                        }
+                    );
+                    If(
+                        locLoadingSummaryFinished,
+                        If(
+                            !gblEnableDeveloperMode,
+                            Select(btnContinueSummaryLoading);
+                        );
+                    );
+                PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                PaddingRight: =gblAppTheming.btn_PaddingRight
+                PaddingTop: =gblAppTheming.btn_PaddingTop
+                PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                Size: =gblAppTheming.btn_FontSize
+                Text: ="Attempt Reload"
+                Visible: =locLoadingSummaryFailed || gblEnableDeveloperMode
+                Width: =gblAppTheming.btn_Width
+                X: =794
+                Y: =380
+                ZIndex: =3
+
+            btnContinueSummaryLoading As button:
+                BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                BorderThickness: =gblAppTheming.btn_BorderThickness
+                Color: =gblAppTheming.btnPrimary_FontColor
+                DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                Fill: =gblAppTheming.btnPrimary_Fill
+                FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                Font: =gblAppTheming.btn_Font
+                FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                Height: =gblAppTheming.btn_Height
+                HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                OnSelect: |
+                    =Navigate('Summary Screen', ScreenTransition.None);
+                PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                PaddingRight: =gblAppTheming.btn_PaddingRight
+                PaddingTop: =gblAppTheming.btn_PaddingTop
+                PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                Size: =gblAppTheming.btn_FontSize
+                Text: ="Continue"
+                Visible: =gblEnableDeveloperMode || locLoadingSummaryFinished
+                Width: =gblAppTheming.btn_Width
+                X: =794
+                Y: =380
+                ZIndex: =4
+

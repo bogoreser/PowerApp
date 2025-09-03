@@ -1,0 +1,445 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedexcelonlinebusiness_ede6f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePointDriveId (quoteng_SharePointDriveId)": {
+          "defaultValue": "b!XcJT3K11ykWsR3C-NtJd8yqRzspAXltKrA6C0hNmbjviB2vtkAX4R7YNEpPTbSo0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointDriveId",
+            "description": "DriveId of the SharePoint that contains the RootFolder"
+          }
+        },
+        "QuoteMenuTable (quoteng_QuoteMenuTable)": {
+          "defaultValue": "MenuTable",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuoteMenuTable",
+            "description": "The table name of the meta data on the Menu worksheet."
+          }
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "QuoteProjectTableName (quoteng_QuoteProjectTableName)": {
+          "defaultValue": "Projekttabelle",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuoteProjectTableName",
+            "description": "The excel table name of the quote line items"
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/TEST/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Project1",
+                  "title": "projectName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "quote.xlsx",
+                  "title": "quoteName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "f79fb254-fa04-4ee4-ac15-fb34c79f7716"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Validate_Path')?['success']",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Condition_2": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "contains": [
+                      "@body('Select')",
+                      "@body('Parse_JSON')?['Value']"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "List_rows_present_in_a_table": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                      "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                      "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                      "table": "@parameters('QuoteProjectTableName (quoteng_QuoteProjectTableName)')"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                      "operationId": "GetItems",
+                      "connectionName": "shared_excelonlinebusiness"
+                    }
+                  }
+                },
+                "Set_variable_-_ExcelTable": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "ExcelTable",
+                    "value": "@outputs('List_rows_present_in_a_table')?['body/value']"
+                  },
+                  "runAfter": {
+                    "List_rows_present_in_a_table": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Apply_to_each_-_Deny_List_Entry": {
+                  "type": "Foreach",
+                  "foreach": "@variables('DenyList')",
+                  "actions": {
+                    "Set_variable_-_Update_ExcelTable": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "ExcelTable",
+                        "value": "@body('Select_-_Remove_Deny_List_Entry')"
+                      },
+                      "runAfter": {
+                        "Select_-_Remove_Deny_List_Entry": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Select_-_Remove_Deny_List_Entry": {
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@variables('ExcelTable')",
+                        "select": "@removeProperty(item(), items('Apply_to_each_-_Deny_List_Entry'))"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Set_variable_-_ExcelTable": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Respond_to_a_Power_App_or_flow": {
+                  "type": "Response",
+                  "kind": "PowerApp",
+                  "inputs": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "title": "result",
+                          "x-ms-dynamically-added": true,
+                          "type": "string"
+                        },
+                        "success": {
+                          "title": "success",
+                          "x-ms-dynamically-added": true,
+                          "type": "boolean"
+                        },
+                        "message": {
+                          "title": "message",
+                          "x-ms-dynamically-added": true,
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    },
+                    "statusCode": 200,
+                    "body": {
+                      "result": "@{variables('ExcelTable')}",
+                      "success": "@true"
+                    }
+                  },
+                  "runAfter": {
+                    "Apply_to_each_-_Deny_List_Entry": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f06db647-e0f9-4cd3-918a-b50a9e620942"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Parse_JSON": [
+                  "Succeeded"
+                ],
+                "Select": [
+                  "Succeeded"
+                ],
+                "Set_variable_-_DenyList": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3ac2d1ad-9564-48ce-8dd8-de15b1e80fcc"
+              }
+            },
+            "Get_a_row_-_Country": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                  "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                  "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()['text_1'])",
+                  "table": "@parameters('QuoteMenuTable (quoteng_QuoteMenuTable)')",
+                  "idColumn": "Property",
+                  "id": "Country (ISO-Code):"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                  "operationId": "GetItem",
+                  "connectionName": "shared_excelonlinebusiness"
+                }
+              }
+            },
+            "Run_a_Child_Flow_-_Regions_of_User": {
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "1933bd74-a361-f011-bec1-7ced8d02d6bf"
+                },
+                "body": {
+                  "email": "@triggerOutputs()['headers']['x-ms-user-email']",
+                  "text": "@triggerOutputs()['headers']['x-ms-user-id']"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "423a4469-97dc-4a11-87d8-44567a20bb03"
+              }
+            },
+            "Select": {
+              "type": "Select",
+              "inputs": {
+                "from": "@json(body('Run_a_Child_Flow_-_Regions_of_User')?['result'])",
+                "select": "@item()['Country']"
+              },
+              "runAfter": {
+                "Run_a_Child_Flow_-_Regions_of_User": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Parse_JSON": {
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@body('Get_a_row_-_Country')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "@@odata.context": {
+                      "type": "string"
+                    },
+                    "@@odata.etag": {
+                      "type": "string"
+                    },
+                    "ItemInternalId": {
+                      "type": "string"
+                    },
+                    "Property": {
+                      "type": "string"
+                    },
+                    "Value": {
+                      "type": "string"
+                    },
+                    "Abbrev_x002e_": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_a_row_-_Country": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Run_a_Child_Flow_-_DenyList": {
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "53672881-1b21-f011-9989-6045bd171924"
+                },
+                "body": {
+                  "text": "@triggerOutputs()['headers']['x-ms-user-email']",
+                  "text_1": "@parameters('QuoteProjectTableName (quoteng_QuoteProjectTableName)')"
+                }
+              }
+            },
+            "Set_variable_-_DenyList": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "DenyList",
+                "value": "@array(json(body('Run_a_Child_Flow_-_DenyList')?['denylist']))"
+              },
+              "runAfter": {
+                "Run_a_Child_Flow_-_DenyList": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Respond_to_a_Power_App_or_flow_1": {
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "result": {
+                        "title": "result",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      },
+                      "success": {
+                        "title": "success",
+                        "x-ms-dynamically-added": true,
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "title": "message",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": {}
+                  },
+                  "statusCode": 200,
+                  "body": {
+                    "success": "@false",
+                    "message": "Invalid path"
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "f06db647-e0f9-4cd3-918a-b50a9e620942"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_-_Column_Deny_List": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8753e5d8-c7a2-4acd-8246-4413504658cd"
+          }
+        },
+        "Run_a_Child_Flow_-_Validate_Path": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "f6500030-cff2-ef11-be20-6045bd1863c0"
+            },
+            "body": {
+              "text": "@createArray(triggerBody()?['text'], triggerBody()?['text_1'])"
+            }
+          },
+          "runAfter": {}
+        },
+        "Initialize_variable_-_Excel_Table": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ExcelTable",
+                "type": "array"
+              }
+            ]
+          },
+          "runAfter": {
+            "Run_a_Child_Flow_-_Validate_Path": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_-_Column_Deny_List": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "DenyList",
+                "type": "array",
+                "value": []
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_variable_-_Excel_Table": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

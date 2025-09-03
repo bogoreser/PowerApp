@@ -1,0 +1,205 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  DragAndDrop:
+    DefinitionType: CanvasComponent
+    AllowCustomization: true
+    CustomProperties:
+      AllowedFiletypes:
+        PropertyKind: Input
+        DisplayName: Allowed filetypes
+        Description: Allowed file extension collection
+        DataType: Text
+        Default: =".json"
+      Attachments:
+        PropertyKind: Output
+        DisplayName: Attachments
+        Description: A custom property
+        DataType: Table
+      ClearAttachments:
+        PropertyKind: Action
+        DisplayName: ClearAttachments
+        Description: This action clears all the attachments
+        ReturnType: None
+      ComputeAttachments:
+        PropertyKind: Action
+        DisplayName: ComputeAttachments
+        Description: A custom property
+        ReturnType: None
+      DisplayMode:
+        PropertyKind: Input
+        DisplayName: DisplayMode
+        Description: Display Mode of the Attachment
+        DataType: Text
+        Default: =DisplayMode.Edit
+      cmpTheming:
+        PropertyKind: Input
+        DisplayName: cmpTheming
+        Description: Component Theming
+        DataType: Record
+        Default: |-
+          ={
+              NoTabIndex: -1,
+              NoFocusedBorderThickness: 0,
+              Font: Font.'Open Sans',
+              attachment_ThemeColor: ColorValue("#FDDDCB"),
+              attachment_MaxAttachmentsColor: ColorValue("#D9001D"),
+              attachment_NoAttachmentsColor: ColorValue("#B3B3B3")
+          }
+    Properties:
+      Attachments: =colFiles
+      ClearAttachments: |
+        =Clear(colFiles);
+        Clear(colAttachments);
+      ComputeAttachments: |
+        =ClearCollect(
+            colFiles,
+            ShowColumns(
+                AddColumns(
+                    galAttachments.AllItems,
+                    base64,
+                    With(
+                        {
+                            varJSON: JSON(
+                                imgFile.Image,
+                                JSONFormat.IncludeBinaryData
+                            )
+                        },
+                        Mid(
+                            varJSON,
+                            Find(
+                                ",",
+                                varJSON
+                            ) + 1,
+                            Len(varJSON) - Find(
+                                ",",
+                                varJSON
+                            ) - 1
+                        )
+                    )
+                ),
+                Name,
+                base64
+            )
+        );
+      Height: =200
+      OnReset: =Set(varProcessingAttachment, false)
+      Width: =400
+    Children:
+      - attFile:
+          Control: Attachments@2.3.0
+          Properties:
+            AddAttachmentColor: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            AddAttachmentText: ="Select your files or Drag and Drop here"
+            AddedItemColor: =RGBA(0, 0, 0, 1)
+            AddedItemFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =BorderStyle.Dashed
+            DisplayMode: =DragAndDrop.DisplayMode
+            DropTargetBackgroundColor: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =RGBA(0,0,0,1)
+            FocusedBorderThickness: =2
+            Font: =DragAndDrop.cmpTheming.Font
+            Height: =Parent.Height
+            HoverBorderColor: =
+            HoverFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            ItemColor: =RGBA(0, 0, 0, 1)
+            ItemFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            ItemHoverFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            ItemPressedColor: =RGBA(0,0,0,1)
+            ItemPressedFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            ItemSpacing: =2
+            Items: =colAttachments
+            Items.Name: =Name
+            Items.Value: =Value
+            MaxAttachmentsColor: =DragAndDrop.cmpTheming.attachment_MaxAttachmentsColor
+            NoAttachmentsColor: =DragAndDrop.cmpTheming.attachment_NoAttachmentsColor
+            NoAttachmentsText: ="No files are attached."
+            OnAddFile: |
+              =ClearCollect(
+                  colAttachments,
+                  Self.Attachments
+              );
+              With(
+                  {varLatestAddedFile: Last(colAttachments)},
+                  If(
+                      !EndsWith(
+                          varLatestAddedFile.Name,
+                          DragAndDrop.AllowedFiletypes
+                      ),
+                      Notify(
+                          "Only " & DragAndDrop.AllowedFiletypes & " file types are allowed. Please enter only " & DragAndDrop.AllowedFiletypes & " file(s).",
+                          NotificationType.Error
+                      );
+                      Remove(
+                          colAttachments,
+                          varLatestAddedFile
+                      );
+                  );
+              );
+            PaddingBottom: =5
+            PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+            PaddingRight: =5
+            PaddingTop: =5
+            PressedBorderColor: =RGBA(0,0,0,0)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            RemovedItemColor: =DragAndDrop.cmpTheming.attachment_ThemeColor
+            Size: =13
+            TabIndex: =If(varProcessingAttachment, -1, 0)
+            Tooltip: ="Import Files"
+            Width: =Parent.Width
+      - galAttachments:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DragAndDrop.DisplayMode
+            Height: =39
+            Items: =attFile.Attachments
+            TabIndex: =DragAndDrop.cmpTheming.NoTabIndex
+            TemplateSize: =39
+            Visible: =false
+            Width: =100
+            X: =40
+            Y: =40
+          Children:
+            - imgFile:
+                Control: Image@2.2.3
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Height: =23
+                  Image: =ThisItem.Value
+                  OnSelect: =Select(Parent)
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  TabIndex: =DragAndDrop.cmpTheming.NoTabIndex
+                  Width: =36
+            - lblFile:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  FocusedBorderThickness: =DragAndDrop.cmpTheming.NoFocusedBorderThickness
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =23
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  TabIndex: =DragAndDrop.cmpTheming.NoTabIndex
+                  Text: =ThisItem.Name
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =385

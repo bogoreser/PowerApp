@@ -1,0 +1,429 @@
+"'3e3a805e-88c4-43a4-bf75-73ffa5e9e977' As TestSuite":
+    Description: =""
+    DisplayName: ="10. Test Customer Categories Screen"
+
+    "'dbcdc040-5c73-4293-a9d5-01d9a3cf11e7' As TestCase":
+        Description: |-
+            ="Hint: Discount, Sales Margin and GWL are currently hard coded!"
+        DisplayName: ="Check Calculation"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Aalen_Valid CC Calculation");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Aalen_Valid CC Calculation");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Aalen_Valid CC Calculation",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Valid CC Calculation",
+                        CustomerName: "Klinikum Aalen"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: ="Create SW-Custom Category Item of qty 5"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["sw"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745658");
+                SetProperty('txtQTYQLE'.Text, "5");
+
+        Step10 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step11 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step12 As TestStep:
+            Description: ="Create SW-Custom Category Item of qty 10"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["sw"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745659");
+                SetProperty('txtQTYQLE'.Text, "10");
+
+        Step16 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step17 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step18 As TestStep:
+            Description: ="Create EW-Custom Category Item of qty 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["ew"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745668");
+
+        Step20 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step21 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step22 As TestStep:
+            Description: ="Create SW-Custom Category Item of qty 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["sw"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745662");
+
+        Step24 As TestStep:
+            Description: ="Select 'cmbCustomerCategoriesQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('cmbCustomerCategoriesQLE')
+
+        Step25 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step26 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step27 As TestStep:
+            Description: ="Create another EW-Custom Category Item of qty 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["ew"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745681");
+
+        Step29 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step28 As TestStep:
+            Description: ="Select 'btnTabCustomerCategoriesQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Customer Categories Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Customer Categories Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step3 As TestStep:
+            Description: ="Verify that only 2 items are in the gallery"
+            Screen: =Customer Categories Screen
+            Value: =Assert(galCustomerCategoriesCC.AllItemsCount = 2)
+
+        Step13 As TestStep:
+            Description: ="Verify Total Price is correct"
+            Screen: =Customer Categories Screen
+            Value: |-
+                =Assert(lblSumBPTotalCC.Text = "155,022.02 €", "BPTotal -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+                Assert(lblSumSpecialTPCC.Text = "52,707.48 €", "SpecialTP -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+                Assert(lblSumCRPCC.Text = "65,884.36 €", "CRP -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+                Assert(lblSumCRPLocalCurrencyCC.Text = "65,884.36", "CRPLocalCurrency -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+
+        Step23 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingCC'"
+            Screen: =Customer Categories Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step19 As TestStep:
+            Description: ="Select 'icoQuoteLineItemEdit' in row 5 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 5, 'icoQuoteLineItemEdit')
+
+        Step15 As TestStep:
+            Description: ="Set 'cmbCustomerCategoriesQLE'.SelectedItems to Table()"
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, Table())
+
+        Step14 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step9 As TestStep:
+            Description: ="Select 'btnTabCustomerCategoriesQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Customer Categories Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Customer Categories Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step4 As TestStep:
+            Description: ="Verify that the Total Price is still correct"
+            Value: |-
+                =Assert(lblSumBPTotalCC.Text = "155,022.02 €", "BPTotal -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+                Assert(lblSumSpecialTPCC.Text = "52,707.49 €", "SpecialTP -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+                Assert(lblSumCRPCC.Text = "65,884.36 €", "CRP -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+                Assert(lblSumCRPLocalCurrencyCC.Text = "65,884.36", "CRPLocalCurrency -> Discount = 66%, Sales Margin = 20%, GWL = 0%");
+
+        Step8 As TestStep:
+            Description: ="Verify that a row with ""No Customer Categories"""
+            Screen: =Customer Categories Screen
+            Value: =Assert(galCustomerCategoriesCC.AllItemsCount = 3)
+
+        Step2 As TestStep:
+            Description: ="Select 'icoBack_CustomerCategories'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack_CustomerCategories')
+
+        Step7 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step30 As TestStep:
+            Description: ="Delete Project"
+            Screen: =Project Overview Screen
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Aalen_Valid CC Calculation");
+
+    "'f52ca67f-d099-41b9-821a-39cfa8662385' As TestCase":
+        Description: =""
+        DisplayName: ="Customer Sort "
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Aalen_CC Sorting");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Aalen_CC Sorting");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Aalen_CC Sorting",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "CC Sorting",
+                        CustomerName: "Klinikum Aalen"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: ="Create SW Item"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["sw"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745658")
+
+        Step8 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step9 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step10 As TestStep:
+            Description: ="Create another SW Item"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["sw"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745659");
+
+        Step12 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step13 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step14 As TestStep:
+            Description: ="Create AW Item"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["aw"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745668");
+
+        Step16 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step17 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step18 As TestStep:
+            Description: ="Create EW item"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('cmbCustomerCategoriesQLE'.SelectedItems, ["ew"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745681");
+
+        Step20 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step11 As TestStep:
+            Description: ="Select 'btnTabCustomerCategoriesQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Customer Categories Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Customer Categories Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step21 As TestStep:
+            Description: ="Verify that all items are sorted alphabetically desc"
+            Screen: =Customer Categories Screen
+            Value: |-
+                =Assert(First(galCustomerCategoriesCC.AllItems).lblTableValueCustomerGroupingCC.Text = "aw");
+                Assert(Index(galCustomerCategoriesCC.AllItems, 2).lblTableValueCustomerGroupingCC.Text = "ew");
+                Assert(Last(galCustomerCategoriesCC.AllItems).lblTableValueCustomerGroupingCC.Text = "sw")
+
+        Step19 As TestStep:
+            Description: ="Select 'icoSortCustomerGroupingCC'"
+            Screen: =Customer Categories Screen
+            Value: =Select('icoSortCustomerGroupingCC')
+
+        Step7 As TestStep:
+            Description: ="Verify that all items are sorted alphabetically acs"
+            Value: |-
+                =Assert(First(galCustomerCategoriesCC.AllItems).lblTableValueCustomerGroupingCC.Text = "sw");
+                Assert(Index(galCustomerCategoriesCC.AllItems,2).lblTableValueCustomerGroupingCC.Text = "ew");
+                Assert(Last(galCustomerCategoriesCC.AllItems).lblTableValueCustomerGroupingCC.Text = "aw")
+
+        Step15 As TestStep:
+            Description: ="Select 'icoSortBPTotalCC'"
+            Screen: =Customer Categories Screen
+            Value: =Select('icoSortBPTotalCC')
+
+        Step4 As TestStep:
+            Description: ="Verify that all items are sorted numeric desc"
+            Screen: =Customer Categories Screen
+            Value: |-
+                =Assert(First(galCustomerCategoriesCC.AllItems).lblTableValueCustomerGroupingCC.Text = "ew");
+                Assert(Index(galCustomerCategoriesCC.AllItems, 2).lblTableValueCustomerGroupingCC.Text = "aw");
+                Assert(Last(galCustomerCategoriesCC.AllItems).lblTableValueCustomerGroupingCC.Text = "sw")
+
+        Step3 As TestStep:
+            Description: ="Select 'icoBack_CustomerCategories'"
+            Value: =Select('icoBack_CustomerCategories')
+
+        Step2 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step22 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Aalen_CC Sorting");
+

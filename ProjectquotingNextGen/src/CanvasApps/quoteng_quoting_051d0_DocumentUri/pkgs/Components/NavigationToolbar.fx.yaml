@@ -1,0 +1,265 @@
+NavigationToolbar As CanvasComponent:
+    OnTabClicked(TabClicked As String):
+        TabClicked:
+            Default: ="Text"
+        ThisProperty:
+            Default: =
+    ActiveScreen: =App.ActiveScreen
+    cmpTheming: |-
+        ={
+            NoTabIndex: -1,
+            NoFocusedBorderThickness: 0,
+            Font: Font.'Open Sans',
+        
+            btnTab_Font: Font.'Open Sans',
+            btnTab_LayoutGap: 1,
+            btnTab_LayoutPaddingLeft: 2,
+            btnTab_LayoutPaddingRight: 15,
+            btnTab_BorderColor: ColorValue("#02787D"),
+            btnTab_Fill: ColorValue("#009999"),
+            btnTab_FontColor: ColorValue("#FFFFFF"),
+            btnTab_HoverBorderColor: ColorValue("#009999"),
+            btnTab_HoverFill: ColorValue("#FFFFFF60"),
+            btnTab_HoverFontColor: ColorValue("#000000"),
+            btnTab_PressedBorderColor: ColorValue("#009999"),
+            btnTab_PressedFill: ColorValue("#02787D"),
+            btnTab_PressedFontColor: ColorValue("#FFFFFF"),
+            btnTab_FocusedBorderColor: ColorValue("#02787D"),
+            btnTab_DisabledFill: ColorValue("#C8E6E6"),
+            btnTab_DisabledFontColor: ColorValue("#000000"),
+            btnTab_DisabledBorderColor: ColorValue("#02787D"),
+            btnTab_IconColor: ColorValue("#FFFFFF"),
+            btnTab_LoadingSpinnerColor: ColorValue("#EC6602"),
+            btnTab_FontWeight: FontWeight.Normal,
+            btnTab_BorderThickness: 1,
+            btnTab_FocusedBorderThickness: 4,
+            btnTab_Height: 35,
+            btnTab_Width: 180,
+            btnTab_IconWidth: 35,
+            btnTab_PaddingBottom: 5,
+            btnTab_PaddingLeft: 5,
+            btnTab_PaddingRight: 5,
+            btnTab_PaddingTop: 5,
+            btnTab_BorderRadiusBottom: 20,
+            btnTab_BorderRadiusTop: 0,
+            btnTab_FontSize: 12
+        }
+    Fill: =RGBA(0, 0, 0, 0)
+    Focusable: =true
+    Height: |
+        =35
+    OnReset: =
+    Screens: |-
+        =[{ScreenName: "Sample Screen", DisplayName: "Sample", Icon: Blank()}, {ScreenName: "Other Screen", DisplayName: "Other", Icon: Icon.Document}, {ScreenName: "Settings Screen", DisplayName: "", Icon: Icon.Settings}]
+    Width: =1200
+    X: =0
+    Y: =0
+    ZIndex: =1
+
+    "galTabsIcon As gallery.'BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0'":
+        '#CopilotOverlayLabel': ="Filtered"
+        BorderColor: =NavigationToolbar.cmpTheming.btnTab_BorderColor
+        DelayItemLoading: =true
+        Height: =Parent.Height + 1
+        Items: =Filter(NavigationToolbar.Screens, IsBlank(ThisRecord.DisplayName) && Not(IsBlank(ThisRecord.Icon)))
+        LoadingSpinnerColor: =NavigationToolbar.cmpTheming.btnTab_LoadingSpinnerColor
+        TemplatePadding: =NavigationToolbar.cmpTheming.btnTab_LayoutGap
+        TemplateSize: =NavigationToolbar.cmpTheming.btnTab_IconWidth
+        Width: =(NavigationToolbar.cmpTheming.btnTab_IconWidth + NavigationToolbar.cmpTheming.btnTab_LayoutGap) * CountRows(Filter(NavigationToolbar.Screens, IsBlank(ThisRecord.DisplayName) && Not(IsBlank(ThisRecord.Icon)))) + NavigationToolbar.cmpTheming.btnTab_LayoutPaddingRight
+        X: =Parent.Width - Self.Width
+        Y: =0-1
+        ZIndex: =1
+
+        btnTabIconOnlyBackground As button:
+            BorderColor: =NavigationToolbar.cmpTheming.btnTab_BorderColor
+            BorderThickness: =NavigationToolbar.cmpTheming.btnTab_BorderThickness
+            Color: =NavigationToolbar.cmpTheming.btnTab_FontColor
+            DisabledBorderColor: =NavigationToolbar.cmpTheming.btnTab_DisabledBorderColor
+            DisabledColor: =NavigationToolbar.cmpTheming.btnTab_DisabledFontColor
+            DisabledFill: =NavigationToolbar.cmpTheming.btnTab_DisabledFill
+            DisplayMode: =If(NavigationToolbar.ActiveScreen.Name = ThisItem.ScreenName, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =NavigationToolbar.cmpTheming.btnTab_Fill
+            FocusedBorderColor: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderColor
+            FocusedBorderThickness: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderThickness
+            Font: =NavigationToolbar.cmpTheming.btnTab_Font
+            FontWeight: =NavigationToolbar.cmpTheming.btnTab_FontWeight
+            Height: =NavigationToolbar.cmpTheming.btnTab_Height
+            HoverBorderColor: =NavigationToolbar.cmpTheming.btnTab_HoverBorderColor
+            HoverColor: =NavigationToolbar.cmpTheming.btnTab_HoverFontColor
+            HoverFill: =NavigationToolbar.cmpTheming.btnTab_HoverFill
+            OnSelect: =
+            PaddingBottom: =NavigationToolbar.cmpTheming.btnTab_PaddingBottom
+            PaddingLeft: =If(IsBlank(ThisItem.Icon), NavigationToolbar.cmpTheming.btnTab_PaddingLeft, NavigationToolbar.cmpTheming.btnTab_PaddingLeft + NavigationToolbar.cmpTheming.btnTab_IconWidth)
+            PaddingRight: =NavigationToolbar.cmpTheming.btnTab_PaddingRight
+            PaddingTop: =NavigationToolbar.cmpTheming.btnTab_PaddingTop
+            PressedBorderColor: =NavigationToolbar.cmpTheming.btnTab_PressedBorderColor
+            PressedColor: =NavigationToolbar.cmpTheming.btnTab_PressedFontColor
+            PressedFill: =NavigationToolbar.cmpTheming.btnTab_PressedFill
+            RadiusBottomLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusBottomRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusTopLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            RadiusTopRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            Size: =NavigationToolbar.cmpTheming.btnTab_FontSize
+            TabIndex: =-1
+            Text: =
+            Width: =Parent.TemplateWidth
+            ZIndex: =1
+
+        icoTabIconOnly As icon:
+            BorderColor: =
+            Color: =NavigationToolbar.cmpTheming.btnTab_IconColor
+            DisabledColor: =RGBA(122, 138, 143, 1)
+            DisplayMode: =If(NavigationToolbar.ActiveScreen.Name = ThisItem.ScreenName, DisplayMode.Disabled, DisplayMode.Edit)
+            Height: =NavigationToolbar.cmpTheming.btnTab_Height
+            HoverBorderColor: =NavigationToolbar.cmpTheming.btnTab_IconColor
+            HoverColor: =Self.Color
+            HoverFill: =
+            Icon: =ThisItem.Icon
+            OnSelect: =
+            PaddingBottom: =NavigationToolbar.cmpTheming.btnTab_PaddingBottom
+            PaddingLeft: =NavigationToolbar.cmpTheming.btnTab_PaddingLeft
+            PaddingRight: =NavigationToolbar.cmpTheming.btnTab_PaddingRight
+            PaddingTop: =NavigationToolbar.cmpTheming.btnTab_PaddingTop
+            PressedColor: =NavigationToolbar.cmpTheming.btnTab_IconColor
+            PressedFill: =
+            Width: =NavigationToolbar.cmpTheming.btnTab_IconWidth
+            ZIndex: =2
+
+        btnTabIconOnly_Hover As button:
+            BorderColor: =NavigationToolbar.cmpTheming.btnTab_BorderColor
+            BorderThickness: =NavigationToolbar.cmpTheming.btnTab_BorderThickness
+            Color: =NavigationToolbar.cmpTheming.btnTab_FontColor
+            DisabledBorderColor: =NavigationToolbar.cmpTheming.btnTab_DisabledBorderColor
+            DisabledColor: =NavigationToolbar.cmpTheming.btnTab_DisabledFontColor
+            DisabledFill: =Color.Transparent
+            DisplayMode: =If(NavigationToolbar.ActiveScreen.Name = ThisItem.ScreenName, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.Transparent
+            FocusedBorderColor: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderColor
+            FocusedBorderThickness: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderThickness
+            Font: =NavigationToolbar.cmpTheming.btnTab_Font
+            FontWeight: =NavigationToolbar.cmpTheming.btnTab_FontWeight
+            Height: =NavigationToolbar.cmpTheming.btnTab_Height
+            HoverBorderColor: =NavigationToolbar.cmpTheming.btnTab_HoverBorderColor
+            HoverColor: =NavigationToolbar.cmpTheming.btnTab_HoverFontColor
+            HoverFill: =NavigationToolbar.cmpTheming.btnTab_HoverFill
+            OnSelect: =NavigationToolbar.OnTabClicked(ThisItem.ScreenName)
+            PaddingBottom: =NavigationToolbar.cmpTheming.btnTab_PaddingBottom
+            PaddingLeft: =If(IsBlank(ThisItem.Icon), NavigationToolbar.cmpTheming.btnTab_PaddingLeft, NavigationToolbar.cmpTheming.btnTab_PaddingLeft + NavigationToolbar.cmpTheming.btnTab_IconWidth)
+            PaddingRight: =NavigationToolbar.cmpTheming.btnTab_PaddingRight
+            PaddingTop: =NavigationToolbar.cmpTheming.btnTab_PaddingTop
+            PressedBorderColor: =NavigationToolbar.cmpTheming.btnTab_PressedBorderColor
+            PressedColor: =NavigationToolbar.cmpTheming.btnTab_PressedFontColor
+            PressedFill: =NavigationToolbar.cmpTheming.btnTab_PressedFill
+            RadiusBottomLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusBottomRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusTopLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            RadiusTopRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            Size: =NavigationToolbar.cmpTheming.btnTab_FontSize
+            TabIndex: =If(NavigationToolbar.Focusable, 0, -1)
+            Text: =ThisItem.DisplayName
+            Width: =Parent.TemplateWidth
+            ZIndex: =3
+
+    "galTabsText As gallery.'BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0'":
+        BorderColor: =NavigationToolbar.cmpTheming.btnTab_BorderColor
+        DelayItemLoading: =true
+        Height: =Parent.Height + 1
+        Items: =Filter(NavigationToolbar.Screens, Not(IsBlank(ThisRecord.DisplayName)))
+        LoadingSpinnerColor: =NavigationToolbar.cmpTheming.btnTab_LoadingSpinnerColor
+        TemplatePadding: =NavigationToolbar.cmpTheming.btnTab_LayoutGap
+        TemplateSize: =NavigationToolbar.cmpTheming.btnTab_Width
+        Width: =(NavigationToolbar.cmpTheming.btnTab_Width + NavigationToolbar.cmpTheming.btnTab_LayoutGap + 2) * CountRows(Filter(NavigationToolbar.Screens, Not(IsBlank(ThisRecord.DisplayName)))) + NavigationToolbar.cmpTheming.btnTab_LayoutPaddingLeft
+        X: =NavigationToolbar.cmpTheming.btnTab_LayoutPaddingLeft
+        Y: =0-1
+        ZIndex: =2
+
+        btnTabBackground As button:
+            BorderColor: =NavigationToolbar.cmpTheming.btnTab_BorderColor
+            BorderThickness: =NavigationToolbar.cmpTheming.btnTab_BorderThickness
+            Color: =NavigationToolbar.cmpTheming.btnTab_FontColor
+            DisabledBorderColor: =NavigationToolbar.cmpTheming.btnTab_DisabledBorderColor
+            DisabledColor: =NavigationToolbar.cmpTheming.btnTab_DisabledFontColor
+            DisabledFill: =NavigationToolbar.cmpTheming.btnTab_DisabledFill
+            DisplayMode: =If(NavigationToolbar.ActiveScreen.Name = ThisItem.ScreenName, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =NavigationToolbar.cmpTheming.btnTab_Fill
+            FocusedBorderColor: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderColor
+            FocusedBorderThickness: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderThickness
+            Font: =NavigationToolbar.cmpTheming.btnTab_Font
+            FontWeight: =NavigationToolbar.cmpTheming.btnTab_FontWeight
+            Height: =NavigationToolbar.cmpTheming.btnTab_Height
+            HoverBorderColor: =NavigationToolbar.cmpTheming.btnTab_HoverBorderColor
+            HoverColor: =NavigationToolbar.cmpTheming.btnTab_HoverFontColor
+            HoverFill: =NavigationToolbar.cmpTheming.btnTab_HoverFill
+            OnSelect: =
+            PaddingBottom: =NavigationToolbar.cmpTheming.btnTab_PaddingBottom
+            PaddingLeft: =If(IsBlank(ThisItem.Icon), NavigationToolbar.cmpTheming.btnTab_PaddingLeft, NavigationToolbar.cmpTheming.btnTab_PaddingLeft + NavigationToolbar.cmpTheming.btnTab_IconWidth)
+            PaddingRight: =NavigationToolbar.cmpTheming.btnTab_PaddingRight
+            PaddingTop: =NavigationToolbar.cmpTheming.btnTab_PaddingTop
+            PressedBorderColor: =NavigationToolbar.cmpTheming.btnTab_PressedBorderColor
+            PressedColor: =NavigationToolbar.cmpTheming.btnTab_PressedFontColor
+            PressedFill: =NavigationToolbar.cmpTheming.btnTab_PressedFill
+            RadiusBottomLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusBottomRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusTopLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            RadiusTopRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            Size: =NavigationToolbar.cmpTheming.btnTab_FontSize
+            TabIndex: =-1
+            Text: =
+            Width: =Parent.TemplateWidth
+            ZIndex: =4
+
+        icoTab As icon:
+            BorderColor: =
+            Color: =NavigationToolbar.cmpTheming.btnTab_IconColor
+            DisabledColor: =RGBA(122, 138, 143, 1)
+            DisplayMode: =If(NavigationToolbar.ActiveScreen.Name = ThisItem.ScreenName, DisplayMode.Disabled, DisplayMode.Edit)
+            Height: =NavigationToolbar.cmpTheming.btnTab_Height
+            HoverBorderColor: =NavigationToolbar.cmpTheming.btnTab_IconColor
+            HoverColor: =Self.Color
+            HoverFill: =
+            Icon: =ThisItem.Icon
+            OnSelect: =
+            PaddingBottom: =NavigationToolbar.cmpTheming.btnTab_PaddingBottom
+            PaddingLeft: =NavigationToolbar.cmpTheming.btnTab_PaddingLeft
+            PaddingRight: =NavigationToolbar.cmpTheming.btnTab_PaddingRight
+            PaddingTop: =NavigationToolbar.cmpTheming.btnTab_PaddingTop
+            PressedColor: =NavigationToolbar.cmpTheming.btnTab_IconColor
+            PressedFill: =
+            Width: =NavigationToolbar.cmpTheming.btnTab_IconWidth
+            ZIndex: =5
+
+        btnTab_Hover As button:
+            BorderColor: =NavigationToolbar.cmpTheming.btnTab_BorderColor
+            BorderThickness: =NavigationToolbar.cmpTheming.btnTab_BorderThickness
+            Color: =NavigationToolbar.cmpTheming.btnTab_FontColor
+            DisabledBorderColor: =NavigationToolbar.cmpTheming.btnTab_DisabledBorderColor
+            DisabledColor: =NavigationToolbar.cmpTheming.btnTab_DisabledFontColor
+            DisabledFill: =Color.Transparent
+            DisplayMode: =If(NavigationToolbar.ActiveScreen.Name = ThisItem.ScreenName, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.Transparent
+            FocusedBorderColor: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderColor
+            FocusedBorderThickness: =NavigationToolbar.cmpTheming.btnTab_FocusedBorderThickness
+            Font: =NavigationToolbar.cmpTheming.btnTab_Font
+            FontWeight: =NavigationToolbar.cmpTheming.btnTab_FontWeight
+            Height: =NavigationToolbar.cmpTheming.btnTab_Height
+            HoverBorderColor: =NavigationToolbar.cmpTheming.btnTab_HoverBorderColor
+            HoverColor: =NavigationToolbar.cmpTheming.btnTab_HoverFontColor
+            HoverFill: =NavigationToolbar.cmpTheming.btnTab_HoverFill
+            OnSelect: =NavigationToolbar.OnTabClicked(ThisItem.ScreenName)
+            PaddingBottom: =NavigationToolbar.cmpTheming.btnTab_PaddingBottom
+            PaddingLeft: =If(IsBlank(ThisItem.Icon), NavigationToolbar.cmpTheming.btnTab_PaddingLeft, NavigationToolbar.cmpTheming.btnTab_PaddingLeft + NavigationToolbar.cmpTheming.btnTab_IconWidth)
+            PaddingRight: =NavigationToolbar.cmpTheming.btnTab_PaddingRight
+            PaddingTop: =NavigationToolbar.cmpTheming.btnTab_PaddingTop
+            PressedBorderColor: =NavigationToolbar.cmpTheming.btnTab_PressedBorderColor
+            PressedColor: =NavigationToolbar.cmpTheming.btnTab_PressedFontColor
+            PressedFill: =NavigationToolbar.cmpTheming.btnTab_PressedFill
+            RadiusBottomLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusBottomRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusBottom
+            RadiusTopLeft: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            RadiusTopRight: =NavigationToolbar.cmpTheming.btnTab_BorderRadiusTop
+            Size: =NavigationToolbar.cmpTheming.btnTab_FontSize
+            TabIndex: =If(NavigationToolbar.Focusable, 0, -1)
+            Text: =ThisItem.DisplayName
+            Width: =Parent.TemplateWidth
+            ZIndex: =6
+

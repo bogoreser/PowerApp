@@ -1,0 +1,66 @@
+"'13bbe3d0-e57b-43fc-9bde-eac7e6fdb0b8' As TestSuite":
+    Description: =""
+    DisplayName: ="3. Loading Screen"
+
+    "'e779180b-95b7-406c-aef3-333918f86ebc' As TestCase":
+        Description: =""
+        DisplayName: ="Test Reloading"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Stuttgart_Reload");
+                Navigate('Project Overview Screen', ScreenTransition.None);
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Stuttgart_Reload");
+                Navigate('Project Overview Screen', ScreenTransition.None);
+
+        Step2 As TestStep:
+            Description: ="Navigate to non existing Project"
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Customer_NonExistantProject",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "NonExistantProject",
+                        CustomerName: "Customer"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step3 As TestStep:
+            Description: ="Assert loading error"
+            Value: =Assert(lblScreenCaptionQLELoading.Text = "Loading Customer - NonExistantProject failed")
+
+        Step4 As TestStep:
+            Description: ="Prepare to navigate to existing Project"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Stuttgart_Reload",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Reload",
+                        CustomerName: "Klinikum Stuttgart"
+                    }
+                );
+
+        Step5 As TestStep:
+            Description: ="Select(btnLoadQLELoading)"
+            Screen: =Project Overview Screen
+            Value: =Select(btnLoadQLELoading)
+
+        Step6 As TestStep:
+            Description: ="Assert(App.ActiveScreen = 'Quote Line Edit Screen')"
+            Value: =Assert(App.ActiveScreen = 'Quote Line Edit Screen')
+
+        Step7 As TestStep:
+            Description: ="Select(icoBack)"
+            Value: =Select(icoBack)
+
+        Step8 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Stuttgart_Reload");
+

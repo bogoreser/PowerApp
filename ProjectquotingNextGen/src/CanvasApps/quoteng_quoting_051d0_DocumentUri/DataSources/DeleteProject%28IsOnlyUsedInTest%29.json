@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "fe82d17c-7796-42ee-861c-02c910f543cd",
+    "Name": "DeleteProject(IsOnlyUsedInTest)",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "57401900-a5fa-ef11-bae1-6045bd1665a0"
+  }
+]

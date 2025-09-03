@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_QuoteMetaRegionSpecificMaterialPricingGroupTable">
+  <defaultvalue>MetaRegionSpecificMaterialPricingGroup</defaultvalue>
+  <description default="Some products have region specific prices. This table contains information that is relevant to determine if this product is one of them.">
+    <label description="Some products have region specific prices. This table contains information that is relevant to determine if this product is one of them." languagecode="1033" />
+  </description>
+  <displayname default="QuoteMetaRegionSpecificMaterialPricingGroupTable">
+    <label description="QuoteMetaRegionSpecificMaterialPricingGroupTable" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

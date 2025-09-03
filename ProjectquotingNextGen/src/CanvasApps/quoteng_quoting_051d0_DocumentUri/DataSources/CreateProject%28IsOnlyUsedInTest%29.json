@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "79be8240-cb8a-4efc-aba4-83499c7a2aa5",
+    "Name": "CreateProject(IsOnlyUsedInTest)",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "bc2e320c-625d-f011-877a-7ced8d03791a"
+  }
+]

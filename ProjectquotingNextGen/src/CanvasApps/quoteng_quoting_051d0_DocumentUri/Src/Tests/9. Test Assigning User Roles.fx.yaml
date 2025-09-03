@@ -1,0 +1,208 @@
+"'f75e374f-f67c-4178-9197-65f89650376d' As TestSuite":
+    Description: =""
+    DisplayName: ="9. Test Assigning User Roles"
+
+    "'cb49d6e0-9292-446e-ae9e-f71f0eb29771' As TestCase":
+        Description: =""
+        DisplayName: ="View FI, TSS and BID in Correct Color"
+
+        Step1 As TestStep:
+            Description: ="Clear All Set Roles"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(IsFI, false);
+                Set(IsTSS, false);
+                Set(IsBID, false);
+                
+                Clear(colActiveRoles);
+
+        Step14 As TestStep:
+            Description: ="Set FI Flag on true"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(IsFI, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step2 As TestStep:
+            Description: ="Verify that FI color is correct"
+            Screen: =Project Overview Screen
+            Value: =Assert(conScreenHeaderRolePOS.Fill = gblAppTheming.headerColor_FI);
+
+        Step3 As TestStep:
+            Description: ="Verfiy that the Role is correct"
+            Value: |-
+                =Assert(lblUserRolePOS.Text = "Role: FI")
+
+        Step5 As TestStep:
+            Description: ="Set FI Flag on false & Set TSS Flag on true"
+            Value: |-
+                =Set(IsFI, false);
+                Set(IsTSS, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step6 As TestStep:
+            Description: ="Verify that TSS color is correct"
+            Value: =Assert(conScreenHeaderRolePOS.Fill = gblAppTheming.headerColor_TSS);
+
+        Step7 As TestStep:
+            Description: ="Verfiy that the Role is correct"
+            Value: |-
+                =Assert(lblUserRolePOS.Text = "Role: TSS")
+
+        Step9 As TestStep:
+            Description: ="Set TSS Flag on false & Set BID Flag on true"
+            Value: |-
+                =Set(IsTSS, false);
+                Set(IsBID, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step10 As TestStep:
+            Description: ="Verify that BID color is correct"
+            Value: =Assert(conScreenHeaderRolePOS.Fill = gblAppTheming.headerColor_BID);
+
+        Step11 As TestStep:
+            Description: ="Verfiy that the Role is correct"
+            Value: |-
+                =Assert(lblUserRolePOS.Text = "Role: BID")
+
+        Step12 As TestStep:
+            Description: ="Set BID Flag on false"
+            Value: |-
+                =Set(IsBID, false);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step13 As TestStep:
+            Description: ="Verfiy that the Default color is shown when no flag is on true"
+            Value: =Assert(conScreenHeaderRolePOS.Fill = gblAppTheming.headerColor_Default);
+
+        Step15 As TestStep:
+            Description: ="Set TSS Flag on true & Set FI Flag on true"
+            Value: |-
+                =Set(IsTSS, true);
+                Set(IsFI, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step8 As TestStep:
+            Description: ="Verfiy that the lowest privilege the user takes"
+            Screen: =Project Overview Screen
+            Value: =Assert(conScreenHeaderRolePOS.Fill = gblAppTheming.headerColor_TSS);
+
+        Step4 As TestStep:
+            Description: ="Set TSS Flag on false & Set FI Flag on false"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(IsTSS, false);
+                Set(IsFI, false);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+    "'35fa43aa-9e38-404f-93f0-55c8951599d1' As TestCase":
+        Description: =""
+        DisplayName: ="FI only fields are only visible to FI"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Hannover_FI Fields");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Hannover_FI Fields");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Hannover_FI Fields",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "FI Fields",
+                        CustomerName: "Klinikum Hannover"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step8 As TestStep:
+            Description: ="Set Role to FI"
+            Value: |-
+                =Clear(colActiveRoles);
+                Set(IsFI, true);
+                Set(IsTSS, false);
+                Set(IsBID, false);
+                
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: ="FI Fields are Visisble"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert('conNeededSalesMarginQLE'.Visible, "NeededSalesMarginQLE is Visisble");
+                Assert('conChooseCMOrDiscountQLE'.Visible, "ChooseCMOrDiscountQLE is Visible");
+
+        Step9 As TestStep:
+            Description: ="Select 'btnOffCanvasCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasCancelQLE')
+
+        Step4 As TestStep:
+            Description: ="Set Role to BID"
+            Value: |-
+                =Clear(colActiveRoles);
+                Set(IsFI, false);
+                Set(IsTSS, false);
+                Set(IsBID, true);
+                
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step10 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step3 As TestStep:
+            Description: ="FI Fields are hidden"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(Not('conNeededSalesMarginQLE'.Visible), "NeededSalesMarginQLE is hidden");
+                Assert(Not('conChooseCMOrDiscountQLE'.Visible), "ChooseCMOrDiscountQLE is hidden");
+
+        Step2 As TestStep:
+            Description: ="Select 'btnOffCanvasCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasCancelQLE')
+
+        Step7 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step11 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Hannover_FI Fields");
+

@@ -1,0 +1,5 @@
+variables:
+- name: ServiceConnection
+  value: 'Lorenz-DevConnection'
+- name: EnvironmentUrl
+  value: 'https://orgbd607307.crm4.dynamics.com'

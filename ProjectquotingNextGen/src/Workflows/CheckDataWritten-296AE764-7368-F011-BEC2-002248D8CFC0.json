@@ -1,0 +1,277 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedexcelonlinebusiness_ede6f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "SharePointDriveId (quoteng_SharePointDriveId)": {
+          "defaultValue": "b!XcJT3K11ykWsR3C-NtJd8yqRzspAXltKrA6C0hNmbjviB2vtkAX4R7YNEpPTbSo0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointDriveId",
+            "description": "DriveId of the SharePoint that contains the RootFolder"
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/DEV2/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "timestampData",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "description": "Is only TimestampTable",
+                  "title": "tableName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "Project1",
+                  "title": "projectname",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_3": {
+                  "description": "quote.xlsx",
+                  "title": "quotename",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "34464260-edd5-49fc-bd8d-3fa81baf268d"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_variable_isDataChangesSaved": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "isDataChangesSaved",
+                "type": "boolean",
+                "value": false
+              }
+            ]
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "0c2cc124-297f-4aca-8065-d66d5dffef6c"
+          }
+        },
+        "Do_until": {
+          "type": "Until",
+          "expression": "@equals(variables('isDataChangesSaved'),true)",
+          "limit": {
+            "count": 5,
+            "timeout": "PT1H"
+          },
+          "actions": {
+            "Condition": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "greaterOrEquals": [
+                      "@ticks(body('Get_a_Timestemp')?['Timestamp'])",
+                      "@ticks(triggerBody()?['text'])"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Set_variable_isDataChangesSaved": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "IsDataChangesSaved",
+                    "value": true
+                  },
+                  "metadata": {
+                    "operationMetadataId": "cc484fa4-42df-42a7-9cd4-8ae2f584ffd0"
+                  }
+                },
+                "Set_variable_message": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "message",
+                    "value": "\"Data has been written\""
+                  },
+                  "runAfter": {
+                    "Set_variable_isDataChangesSaved": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a915be69-0ef5-43fe-b626-cafb038f2289"
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Delay": {
+                    "type": "Wait",
+                    "inputs": {
+                      "interval": {
+                        "count": 12,
+                        "unit": "Second"
+                      }
+                    },
+                    "metadata": {
+                      "operationMetadataId": "32c42aab-6b74-4b65-9923-a403575f979c"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_a_Timestemp": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8e8b7cda-4b04-47e4-98d0-f0afb9b59582"
+              }
+            },
+            "Get_a_Timestemp": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                  "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                  "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()?['text_2'], '/', triggerBody()?['text_3'])",
+                  "table": "TimestampTable",
+                  "idColumn": "Tables",
+                  "id": "@triggerBody()?['text_1']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                  "operationId": "GetItem",
+                  "connectionName": "shared_excelonlinebusiness"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_return_message": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "06b8e23c-5297-4ca6-b213-24c2bc9056b4"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "title": "success",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "message": {
+                  "title": "message",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "success": "@variables('IsDataChangesSaved')",
+              "message": "@{variables('message')}"
+            }
+          },
+          "runAfter": {
+            "Do_until": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "54cd4a0c-8d65-48af-b643-cda182df1236"
+          }
+        },
+        "Initialize_variable_return_message": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "message",
+                "type": "string",
+                "value": "Could not save changes"
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_variable_isDataChangesSaved": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1c7181e7-aee2-49be-81ac-fa3031ffcc63"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

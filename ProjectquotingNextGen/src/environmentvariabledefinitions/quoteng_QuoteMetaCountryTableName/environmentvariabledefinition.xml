@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_QuoteMetaCountryTableName">
+  <defaultvalue>MetaCountry</defaultvalue>
+  <description default="The Name of the Country Table inside the Template Quote">
+    <label description="The Name of the Country Table inside the Template Quote" languagecode="1033" />
+  </description>
+  <displayname default="QuoteMetaCountryTableName">
+    <label description="QuoteMetaCountryTableName" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

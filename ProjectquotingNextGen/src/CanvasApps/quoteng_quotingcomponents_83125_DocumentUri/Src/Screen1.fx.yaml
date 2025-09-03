@@ -1,0 +1,20 @@
+Screen1 As screen:
+    OnHidden: =
+    OnVisible: |-
+        =ClearCollect(colScreens, [
+            {ScreenName: Screen1.Name, DisplayName: "Screen1", Icon: Icon.Add, Screen: Screen1},
+            {ScreenName: Screen2.Name, DisplayName: "Screen2", Icon: Blank(), Screen: Screen2},
+            {ScreenName: Screen3.Name, DisplayName: "", Icon: Icon.Settings, Screen: Screen3}
+        ])
+
+    NavigationToolbar_1 As NavigationToolbar:
+        OnTabClicked: |-
+            =With({Entry: LookUp(colScreens, ScreenName = TabClicked)},
+                If(Not(IsBlank(Entry.Screen)),
+                    Navigate(Entry.Screen),
+                    Notify(Entry.ScreenName)
+                )
+            )
+        Screens: =colScreens
+        Width: =Parent.Width
+

@@ -1,0 +1,184 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedsharepointonline_bddd2"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/TEST/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        },
+        "RootFolderPrefix (quoteng_RootFolderPrefix)": {
+          "defaultValue": "/Shared Documents",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolderPrefix",
+            "description": "The folder path that is required by some modules (i.e. usually \"/Shared Documents\" in MS Teams based SharePoint folders)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "1ba5042d-4492-4eb7-bb91-675f497f9a8a"
+          }
+        }
+      },
+      "actions": {
+        "List_folder": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "id": "@outputs('Folder_Name_-_List_Folder_Bug')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "ListFolder",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {
+            "Folder_Name_-_List_Folder_Bug": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7fb66197-57ee-4b3d-a6e8-72f45aaa0d57",
+            "%252fShared%2bDocuments%252fTest%252fSHS": "/Shared Documents/Test/SHS"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "title": "result",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "countrypermission": {
+                  "title": "countryPermission",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "result": "@{body('Filter_array')}",
+              "countrypermission": "@{body('Run_a_Child_Flow_-_Regions_of_User')?['result']}"
+            }
+          },
+          "runAfter": {
+            "Filter_array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "feead42d-cd43-4373-b8a2-9314383a6bf7"
+          }
+        },
+        "Folder_Name_-_List_Folder_Bug": {
+          "type": "Compose",
+          "inputs": "@uriComponent(replace(concat(parameters('RootFolderPrefix (quoteng_RootFolderPrefix)'), parameters('RootFolder (quoteng_RootFolder)'), '/Projects'), ' ', '+'))",
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b22c6d66-95a8-4f97-a500-92fcb1248be0"
+          }
+        },
+        "Run_a_Child_Flow_-_Regions_of_User": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "1933bd74-a361-f011-bec1-7ced8d02d6bf"
+            },
+            "body": {
+              "email": "@triggerOutputs()['headers']['x-ms-user-email']",
+              "text": "@triggerOutputs()['headers']['x-ms-user-id']"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4ca0fa6e-ab65-46d0-871d-3e5afeb0890e"
+          }
+        },
+        "Select_-_List_of_Countries": {
+          "type": "Select",
+          "inputs": {
+            "from": "@json(body('Run_a_Child_Flow_-_Regions_of_User')?['result'])",
+            "select": "@item()?['Country']"
+          },
+          "runAfter": {
+            "Run_a_Child_Flow_-_Regions_of_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e23dc130-1d33-4d4e-ab9f-a07a4a18766f"
+          }
+        },
+        "Filter_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('List_folder')",
+            "where": "@contains(body('Select_-_List_of_Countries'),if(\r\n  greater(nthIndexOf(item()['Name'], '_', 1), 0),\r\n  replace(\r\n    slice(\r\n      item()['Name'],\r\n      0, \r\n      nthIndexOf(item()['Name'], '_', 1)\r\n    ),\r\n    '/',\r\n    ''\r\n  ),\r\n  ''\r\n))"
+          },
+          "runAfter": {
+            "List_folder": [
+              "Succeeded"
+            ],
+            "Select_-_List_of_Countries": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

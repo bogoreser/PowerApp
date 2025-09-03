@@ -1,0 +1,1310 @@
+"'Add Project Screen' As screen.'autoLayout_HeaderFooter_ver1.0'":
+    OnVisible: |-
+        =Reset(txtProject);
+        Reset(txtCustomer);
+        Reset(txtProjectId);
+        Reset(drpCountry);
+        Reset(txtGenProjectInfo);
+        Reset(txtDurationOfMaintainance);
+        Reset(txtSalesMargin);
+        Reset(txtServiceMargin);
+        Reset(txtGwl);
+        UpdateContext({locIsProjectMetaTouched: false});
+        
+        If(locCreateMode, 
+            UpdateContext({locGWL: gblMetaData.defaultMenuTable.'Warranty (GWL)', locSalesMargin: gblMetaData.defaultMenuTable.'Sales Margin (VSP)', locServiceMargin: gblMetaData.defaultMenuTable.'Service Margin in %'}),
+            //else
+            UpdateContext({
+                locGWL: Value(LookUp(colMenuProperties, "Warranty (GWL)" = Property).Value), 
+                locServiceMargin: Value(LookUp(colMenuProperties, "Service Margin in %" = Property).Value), 
+                locSalesMargin: Value(LookUp(colMenuProperties, "Sales Margin (VSP)" = Property).Value), 
+                locProjectName: LookUp(colMenuProperties, "Project Name:" = Property).Value, 
+                locCustomerName: LookUp(colMenuProperties, "Customer Name:" = Property).Value,
+                locCountry: LookUp(colMenuProperties, "Country (ISO-Code):" = Property).Value,
+                locProjectId: LookUp(colMenuProperties, "Project ID / Share ID" = Property).Value,
+                locDurationOfMaintainance: LookUp(colMenuProperties, "duration of Maintenance (years)" = Property).Value,
+                locGenProjectInfo: LookUp(colMenuProperties, "Gen. Project Info:" = Property).Value
+                })
+        )
+
+    conAddProjectScreen As groupContainer.verticalAutoLayoutContainer:
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =16
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conScreenHeaderRoleAP As groupContainer.horizontalAutoLayoutContainer:
+            Fill: |-
+                =If(
+                    IsBID,
+                    gblAppTheming.headerColor_BID,
+                    If(
+                        IsTSS,
+                        gblAppTheming.headerColor_TSS,
+                        If(
+                            IsFI,
+                            gblAppTheming.headerColor_FI,
+                            gblAppTheming.headerColor_Default
+                        )
+                    )
+                )
+            FillPortions: =0
+            Height: =gblAppTheming.headerScreenHeight + gblAppTheming.headerScreenRoleHeight
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            X: =40
+            Y: =40
+            ZIndex: =1
+
+            conScreenHeaderCPQ As groupContainer.manualLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =gblAppTheming.headerColor_Default
+                FillPortions: =0
+                Height: =gblAppTheming.headerScreenHeight
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                Width: =Parent.Width
+                X: =40
+                Y: =40
+                ZIndex: =1
+
+                lblScreenCaptionCPQ As label:
+                    Align: =Align.Center
+                    BorderColor: =App.Theme.Colors.Darker40
+                    Color: =gblAppTheming.Caption_FontColor
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Font: =gblAppTheming.Caption_Font
+                    FontWeight: =gblAppTheming.Caption_FontWeight
+                    Height: =Parent.Height
+                    Italic: =gblAppTheming.Caption_Italic
+                    PaddingBottom: =0
+                    PaddingLeft: =0   
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =gblAppTheming.Caption_FontSize
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: =If(locCreateMode, "Create New Project", "Update " & If(Not(IsBlank(gblSelectedProjectDetail)), gblSelectedProjectDetail.CustomerName & " - " & gblSelectedProjectDetail.ProjectName, "Project"))
+                    Underline: =gblAppTheming.Caption_Underline
+                    Width: =Parent.Width
+                    ZIndex: =1
+
+                conScreenHeaderElementsCPQ As groupContainer.horizontalAutoLayoutContainer:
+                    Fill: =RGBA(0,0,0,0)
+                    Height: =Parent.Height
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =15
+                    PaddingRight: =15
+                    Width: =Parent.Width
+                    ZIndex: =2
+
+                    icoLogoCPQ As image:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =App.Theme.Colors.Darker40
+                        Height: =80
+                        Image: =logo_rgb
+                        OnSelect: =
+                        PaddingRight: =0.00
+                        PaddingTop: =0.00
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Width: =141.50
+                        X: =14.82
+                        ZIndex: =1
+
+                    conUserProfileAP As groupContainer.horizontalAutoLayoutContainer:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.Height
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =500
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingTop: =15
+                        Width: =Parent.Width
+                        ZIndex: =2
+
+                        conUserInformationAP As groupContainer.horizontalAutoLayoutContainer:
+                            AlignInContainer: =AlignInContainer.Start
+                            DropShadow: =DropShadow.None
+                            FillPortions: =0
+                            Height: =lblUsernameAP.Height + lblUserRoleAP.Height + 5
+                            LayoutAlignItems: =LayoutAlignItems.End
+                            LayoutDirection: =LayoutDirection.Vertical
+                            LayoutMinHeight: =100
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            PaddingRight: =5
+                            PaddingTop: =5
+                            Width: =250
+                            ZIndex: =1
+
+                            lblUsernameAP As label:
+                                Align: =Align.Right
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Height: =25
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =11
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: =User().FullName
+                                Width: =Parent.Width
+                                ZIndex: =1
+
+                            lblUserRoleAP As label:
+                                Align: =Align.Right
+                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                Height: =25
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =11
+                                TabIndex: =gblAppTheming.NoTabIndex
+                                Text: |-
+                                    ="Role: " & Concat(colActiveRoles, Value, " & ")
+                                Width: =Parent.Width
+                                ZIndex: =2
+
+                        imgProfilePictureAP As image:
+                            Height: =50
+                            Image: =User().Image
+                            RadiusBottomLeft: =100
+                            RadiusBottomRight: =100
+                            RadiusTopLeft: =100
+                            RadiusTopRight: =100
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Width: =50
+                            ZIndex: =2
+
+        conAddProjectScreenMainWrapper As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.None
+            LayoutGap: =16
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingLeft: =16
+            PaddingRight: =16
+            X: =40
+            Y: =40
+            ZIndex: =2
+
+            conAddProjectScreenMain As groupContainer.verticalAutoLayoutContainer:
+                Fill: =RGBA(255, 255, 255, 1)
+                FillPortions: =2
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                LayoutOverflowY: =LayoutOverflow.Scroll
+                PaddingBottom: =10
+                PaddingLeft: =10
+                PaddingRight: =10
+                PaddingTop: =10
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
+                X: =40
+                Y: =40
+                ZIndex: =1
+
+                conAddProjectScreenCustomer As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    ZIndex: =1
+
+                    lblCustomerRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="*"
+                        Width: =16
+                        ZIndex: =1
+
+                    lblCustomer As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Customer"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =2
+
+                    lblCustomerWarning As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="* entry is required"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Visible: =IsBlank(txtCustomer.Text)
+                        Width: =160
+                        ZIndex: =3
+
+                txtCustomer As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locCustomerName
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving || !locCreateMode, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="Customer Name"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: |
+                        =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =40
+                    Y: =40
+                    ZIndex: =3
+
+                lblCustomerWarningInvalidPattern As label:
+                    Color: =RGBA(184, 0, 0, 1)
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Height: =gblAppTheming.lbl_Height_InlineErrorMessage
+                    PaddingBottom: =0
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =gblAppTheming.lbl_FontSize_InlineErrorMessage
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: |-
+                        ="Value should not contain the following symbol: ""_"""
+                    VerticalAlign: =VerticalAlign.Bottom
+                    Visible: =Not(IsBlank(txtCustomer.Text)) && IsMatch(txtCustomer.Text, "_", MatchOptions.Contains)
+                    Width: =160
+                    X: =40
+                    Y: =40
+                    ZIndex: =4
+
+                conAddProjectScreenProject As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    ZIndex: =5
+
+                    lblProjectRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="*"
+                        Width: =16
+                        ZIndex: =4
+
+                    lblProject As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Project"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =5
+
+                    lblProjectWarning As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="* entry is required"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Visible: =IsBlank(txtProject.Text)
+                        Width: =160
+                        ZIndex: =6
+
+                txtProject As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locProjectName
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving || !locCreateMode, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="Project Name"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =794
+                    Y: =301
+                    ZIndex: =6
+
+                lblProjectWarningInvalidPattern As label:
+                    Color: =RGBA(184, 0, 0, 1)
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Height: =gblAppTheming.lbl_Height_InlineErrorMessage
+                    PaddingBottom: =0
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =gblAppTheming.lbl_FontSize_InlineErrorMessage
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: |-
+                        ="Value should not contain the following symbol: ""_"""
+                    VerticalAlign: =VerticalAlign.Bottom
+                    Visible: =Not(IsBlank(txtProject.Text)) && IsMatch(txtProject.Text, "_", MatchOptions.Contains)
+                    Width: =160
+                    X: =40
+                    Y: =40
+                    ZIndex: =7
+
+                conAddProjectScreenCountry As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    ZIndex: =8
+
+                    lblCountryRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="*"
+                        Width: =16
+                        ZIndex: =4
+
+                    lblCountry As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Country"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =5
+
+                    lblLCountryWarning As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="* entry is required"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Visible: =IsBlank(drpCountry.Selected.Country)
+                        Width: =160
+                        ZIndex: =6
+
+                conCountry As groupContainer.manualLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =gblAppTheming.txt_Height
+                    LayoutMinHeight: =gblAppTheming.drp_Height
+                    LayoutMinWidth: =250
+                    RadiusBottomLeft: =0
+                    RadiusBottomRight: =0
+                    RadiusTopLeft: =0
+                    RadiusTopRight: =0
+                    Width: =320
+                    X: =794
+                    Y: =247
+                    ZIndex: =9
+
+                    drpCountry As dropdown:
+                        AllowEmptySelection: =true
+                        BorderColor: =gblAppTheming.drp_BorderColor
+                        BorderThickness: =gblAppTheming.drp_BorderThickness
+                        ChevronBackground: =gblAppTheming.drp_ChevronBg
+                        ChevronDisabledBackground: =gblAppTheming.drp_DisabledChevronBg
+                        ChevronDisabledFill: =gblAppTheming.drp_DisabledChevronFg
+                        ChevronFill: =gblAppTheming.drp_ChevronFg
+                        ChevronHoverBackground: =gblAppTheming.drp_HoverChevronBg
+                        ChevronHoverFill: =gblAppTheming.drp_HoverChevronFg
+                        Color: =gblAppTheming.drp_FontColor
+                        Default: =locCountry
+                        DisabledBorderColor: =gblAppTheming.drp_DisabledBorderColor
+                        DisabledColor: =gblAppTheming.drp_DisabledFontColor
+                        DisabledFill: =gblAppTheming.drp_DisabledFill
+                        DisplayMode: =If(locSaving || !locCreateMode, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =gblAppTheming.drp_Fill
+                        FocusedBorderColor: =gblAppTheming.drp_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.drp_FocusedBorderThickness
+                        Font: =gblAppTheming.drp_Font
+                        FontWeight: =gblAppTheming.drp_FontWeight
+                        Height: =Parent.Height - Parent.PaddingTop - Parent.PaddingBottom - 2
+                        HoverBorderColor: =gblAppTheming.drp_HoverBorderColor
+                        HoverColor: =gblAppTheming.drp_HoverFontColor
+                        HoverFill: =gblAppTheming.drp_HoverFill
+                        Items: =Filter(gblMetaData.countries, Country in colCountryPermission.Country)
+                        PaddingBottom: =gblAppTheming.drp_PaddingBottom
+                        PaddingLeft: =gblAppTheming.drp_PaddingLeft
+                        PaddingRight: =gblAppTheming.drp_PaddingRight
+                        PaddingTop: =gblAppTheming.drp_PaddingTop
+                        PressedBorderColor: =gblAppTheming.drp_PressedBorderColor
+                        PressedColor: =gblAppTheming.drp_PressedFontColor
+                        PressedFill: =gblAppTheming.drp_PressedFill
+                        Reset: =true
+                        SelectionColor: =gblAppTheming.drp_SelectionFontColor
+                        SelectionFill: =gblAppTheming.drp_SelectionFill
+                        Size: =gblAppTheming.drp_FontSize
+                        Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight - 2
+                        X: =1
+                        Y: =1
+                        ZIndex: =1
+
+                    icoClearCountry As icon:
+                        BorderColor: =gblAppTheming.drp_ChevronBg
+                        Color: =gblAppTheming.drp_ChevronBg
+                        DisplayMode: =If(locSaving || !locCreateMode, DisplayMode.Disabled, DisplayMode.Edit)
+                        Height: =20
+                        Icon: =Icon.CancelBadge
+                        OnSelect: =Reset(drpCountry);
+                        TabIndex: =0
+                        Width: =20
+                        X: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight - 60
+                        Y: =(Parent.Height - Self.Height) / 2
+                        ZIndex: =2
+
+                lblCountryWarningInvalidPattern As label:
+                    Color: =RGBA(184, 0, 0, 1)
+                    FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                    Height: =gblAppTheming.lbl_Height_InlineErrorMessage
+                    PaddingBottom: =0
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =gblAppTheming.lbl_FontSize_InlineErrorMessage
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Text: |-
+                        ="Value should not contain the following symbol: ""_"""
+                    VerticalAlign: =VerticalAlign.Bottom
+                    Visible: =Not(IsBlank(drpCountry.SelectedText.'data-ADB4D7A662F548B49FAC2B986E348A1BCountry')) && IsMatch(drpCountry.SelectedText.'data-ADB4D7A662F548B49FAC2B986E348A1BCountry', "_", MatchOptions.Contains)
+                    Width: =160
+                    X: =40
+                    Y: =40
+                    ZIndex: =10
+
+                conAddProjectScreenProjectId As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    ZIndex: =11
+
+                    lblProjectIdRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="*"
+                        Width: =16
+                        ZIndex: =4
+
+                    lblProjectId As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Project Id"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =5
+
+                    lblProjectIdWarning As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="* entry is required"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Visible: =IsBlank(txtProjectId.Text)
+                        Width: =160
+                        ZIndex: =6
+
+                txtProjectId As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locProjectId
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving || !locCreateMode, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="Project Id"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =794
+                    Y: =301
+                    ZIndex: =12
+
+                conAddProjectScreenDurationOfMaintainance As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    ZIndex: =13
+
+                    lblDurationOfMaintainanceRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="*"
+                        Width: =16
+                        ZIndex: =4
+
+                    lblDurationOfMaintainance As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Duration of maintainance"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =5
+
+                    lblDurationOfMaintainanceWarning As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="* entry is required"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Visible: =IsBlank(txtDurationOfMaintainance.Text)
+                        Width: =160
+                        ZIndex: =6
+
+                txtDurationOfMaintainance As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locDurationOfMaintainance
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Format: =TextFormat.Number
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="Duration of maintainance"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =794
+                    Y: =301
+                    ZIndex: =14
+
+                conAddProjectScreenGenProjectInfo As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    ZIndex: =15
+
+                    lblGenProjectInfoRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: =
+                        Width: =16
+                        ZIndex: =3
+
+                    lblGenProjectInfo As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Gen. Project Info"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =4
+
+                txtGenProjectInfo As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locGenProjectInfo
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FillPortions: =1
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Height: =gblAppTheming.txt_Height
+                    HintText: =""
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    LayoutMinHeight: =80
+                    Mode: =TextMode.MultiLine
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =794
+                    Y: =301
+                    ZIndex: =16
+
+            conAddProjectMargin As groupContainer.verticalAutoLayoutContainer:
+                Fill: =RGBA(255, 255, 255, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =10
+                PaddingLeft: =10
+                PaddingRight: =10
+                PaddingTop: =10
+                ZIndex: =3
+
+                conAddProjectScreenSalesMargin As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    X: =40
+                    Y: =40
+                    ZIndex: =1
+
+                    lbSalesMarginRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: =
+                        Width: =16
+                        ZIndex: =1
+
+                    lblSal As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Sales Margin in %"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =2
+
+                txtSalesMargin As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locSalesMargin
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Format: =TextFormat.Number
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="Sales Margin in %"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    OnChange: |-
+                        =UpdateContext({locIsProjectMetaTouched: true})
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: |
+                        =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =40
+                    Y: =40
+                    ZIndex: =2
+
+                conAddProjectScreenServiceMargin As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    X: =40
+                    Y: =40
+                    ZIndex: =3
+
+                    lbServiceMarginRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: =
+                        Width: =16
+                        ZIndex: =1
+
+                    lblServiceMargin As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Service Margin in %"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =2
+
+                txtServiceMargin As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locServiceMargin
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Format: =TextFormat.Number
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="Service Margin in %"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    OnChange: |-
+                        =UpdateContext({locIsProjectMetaTouched: true})
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: |
+                        =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =40
+                    Y: =40
+                    ZIndex: =4
+
+                conAddProjectScreenGwl As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    BorderStyle: =BorderStyle.None
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =32
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
+                    X: =40
+                    Y: =40
+                    ZIndex: =5
+
+                    lbGwlRequired As label:
+                        Color: =RGBA(184, 0, 0, 1)
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: =
+                        Width: =16
+                        ZIndex: =1
+
+                    lblGwl As label:
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Height: =Parent.Height
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="GWL in %"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width-140
+                        ZIndex: =2
+
+                txtGwl As text:
+                    BorderColor: =gblAppTheming.txt_BorderColor
+                    BorderThickness: =gblAppTheming.txt_BorderThickness
+                    Color: =gblAppTheming.txt_FontColor
+                    Default: =locGWL
+                    DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+                    DisabledColor: =gblAppTheming.txt_DisabledFontColor
+                    DisabledFill: =gblAppTheming.txt_DisabledFill
+                    DisplayMode: =If(locSaving, DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =gblAppTheming.txt_Fill
+                    FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+                    FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+                    Font: =gblAppTheming.txt_Font
+                    FontWeight: =gblAppTheming.txt_FontWeight
+                    Format: =TextFormat.Number
+                    Height: =gblAppTheming.txt_Height
+                    HintText: ="GWL in %"
+                    HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+                    HoverColor: =gblAppTheming.txt_HoverFontColor
+                    HoverFill: =gblAppTheming.txt_HoverFill
+                    OnChange: |-
+                        =UpdateContext({locIsProjectMetaTouched: true})
+                    PaddingBottom: =gblAppTheming.txt_PaddingBottom
+                    PaddingLeft: =gblAppTheming.txt_PaddingLeft
+                    PaddingRight: |
+                        =gblAppTheming.txt_PaddingRight
+                    PaddingTop: =gblAppTheming.txt_PaddingTop
+                    PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+                    PressedColor: =gblAppTheming.txt_PressedFontColor
+                    PressedFill: =gblAppTheming.txt_PressedFill
+                    RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+                    RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+                    RadiusTopRight: =gblAppTheming.txt_BorderRadius
+                    Size: =gblAppTheming.txt_FontSize
+                    X: =40
+                    Y: =40
+                    ZIndex: =6
+
+        conAddProjectScreenFooter As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.None
+            FillPortions: =0
+            Height: =75
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =10
+            LayoutJustifyContent: =LayoutJustifyContent.End
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingLeft: =10
+            PaddingRight: =10
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            X: =40
+            Y: =40
+            ZIndex: =3
+
+            btnAddProjectSave As button:
+                BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                BorderThickness: =gblAppTheming.btn_BorderThickness
+                Color: =gblAppTheming.btnPrimary_FontColor
+                DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                DisplayMode: |-
+                    =If(IsBlank(txtCustomer.Text)
+                    || IsMatch(txtCustomer.Text, "_", MatchOptions.Contains)
+                    || IsBlank(txtProject.Text)
+                    || IsMatch(txtProject.Text, "_", MatchOptions.Contains)
+                    || IsBlank(drpCountry.SelectedText)
+                    || IsMatch(drpCountry.SelectedText.'data-ADB4D7A662F548B49FAC2B986E348A1BCountry', "_", MatchOptions.Contains)
+                    || IsBlank(txtProjectId.Text)
+                    || IsBlank(txtDurationOfMaintainance.Text)
+                    || !locCreateMode && !locIsProjectMetaTouched,
+                    DisplayMode.Disabled,
+                    If(locSaving,DisplayMode.Disabled,DisplayMode.Edit))
+                Fill: =gblAppTheming.btnPrimary_Fill
+                FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                Font: =gblAppTheming.btn_Font
+                FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                Height: =gblAppTheming.btn_Height
+                HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                OnSelect: |-
+                    =UpdateContext({locSaving: true});
+                    
+                    With({createProject: 
+                            //#BeginDuplicatedCode
+                            //CreateProject(locCreateMode, drpCountry.Selected.Country, txtCustomer.Text, txtProject.Text, txtProjectId.Text, txtGenProjectInfo.Text, txtDurationOfMaintainance.Text,
+                            //  txtGwl.Text, txtSalesMargin.Text, txtServiceMargin.Text, gblMetaData.defaultMenuTable.Currency,
+                            //  Blank()
+                            //)
+                            //#Code
+                            With({
+                                    varCreateProject: locCreateMode,
+                                    varCountry: drpCountry.Selected.Country,
+                                    varCustomerName: txtCustomer.Text,
+                                    varProjectName: txtProject.Text,
+                                    varProjectId: txtProjectId.Text,
+                                    varProjectInfo: txtGenProjectInfo.Text,
+                                    varMaintenance: txtDurationOfMaintainance.Text,
+                                    varGwl: txtGwl.Text,
+                                    varSalesMargin: txtSalesMargin.Text,
+                                    varServiceMargin: txtServiceMargin.Text,
+                                    varCurrency: gblMetaData.defaultMenuTable.Currency,
+                                    varQuoteLineDataCUD: Blank()
+                                },
+                                With(
+                                    {
+                                        varProjectFolderName: varCountry & "_" & varCustomerName & "_" & varProjectName,
+                                        varQuoteName: gblMetaData.defaultQuote
+                                    },
+                                    IfError(
+                                        With(
+                                            {
+                                                CreateProjectRun: If(varCreateProject, CreateProject.Run(varProjectFolderName), {success: true, message:""}),
+                                                locMustWaitForDataToPersist: false
+                                            },
+                                            If(
+                                                CreateProjectRun.success,
+                                                UpdateContext(
+                                                    {
+                                                        locWriteMenuTableSuccess: false,
+                                                        locWriteMenuTableMessage: "",
+                                                        locWriteQuoteCUDSuccess: IsBlank(varQuoteLineDataCUD),
+                                                        locWriteQuoteCUDMessage: ""
+                                                    }
+                                                );
+                                                Concurrent(
+                                                    IfError(
+                                                        UpdateGenericTableV2.Run(
+                                                            JSON(
+                                                                {
+                                                                    table: "MenuTable",
+                                                                    keyField: "Property",
+                                                                    operations: [
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Project Name:",
+                                                                            data: {Value: varProjectName}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Customer Name:",
+                                                                            data: {Value: varCustomerName}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Project ID / Share ID",
+                                                                            data: {Value: varProjectId}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Country (ISO-Code):",
+                                                                            data: {Value: varCountry}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Gen. Project Info:",
+                                                                            data: {Value: varProjectInfo}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "duration of Maintenance (years)",
+                                                                            data: {Value: Text(varMaintenance)}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Warranty (GWL)",
+                                                                            data: {Value: Text(varGwl)}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Sales Margin (VSP)",
+                                                                            data: {Value: Text(varSalesMargin)}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Service Margin in %",
+                                                                            data: {Value: Text(varServiceMargin)}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Currency:",
+                                                                            data: {Value: varCurrency}
+                                                                        },
+                                                                        {
+                                                                            type: "modify",
+                                                                            key: "Calculation Date:",
+                                                                            data: {
+                                                                                Value: Text(
+                                                                                    Now(),
+                                                                                    DateTimeFormat.ShortDate
+                                                                                )
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ),
+                                                            varProjectFolderName,
+                                                            varQuoteName,
+                                                            locMustWaitForDataToPersist
+                                                        ), UpdateContext({locWriteMenuTableMessage: FirstError.Message}),
+                                                        UpdateContext({locWriteMenuTableSuccess: true});
+                                                    ),
+                                                    If(Not(IsBlank(varQuoteLineDataCUD)) && CountRows(varQuoteLineDataCUD) > 0,
+                                                        IfError(
+                                                            With(
+                                                                {
+                                                                    Flow:
+                                                                        WriteQuoteData.Run(
+                                                                            varProjectFolderName,
+                                                                            varQuoteName,
+                                                                            JSON({
+                                                                                table: "Projekttabelle",
+                                                                                keyField: "GUID",
+                                                                                operations: varQuoteLineDataCUD
+                                                                            }),
+                                                                            true
+                                                                        )
+                                                                },
+                                                                UpdateContext(
+                                                                    {
+                                                                        locWriteQuoteCUDSuccess: Flow.success,
+                                                                        locWriteQuoteCUDMessage: If(Flow.success, "", "Could not write quote line data")
+                                                                    }
+                                                                );
+                                                            ), UpdateContext({locWriteQuoteCUDMessage: FirstError.Message});
+                                                        )
+                                                    );
+                                                );
+                                                {
+                                                    success: locWriteMenuTableSuccess && locWriteQuoteCUDSuccess,
+                                                    message: Trim(If(locWriteMenuTableSuccess, "", "Write Menu Table: ") & locWriteMenuTableMessage & " " & If(locWriteQuoteCUDSuccess, "", "Write Quote Line Items: ") & locWriteQuoteCUDMessage),
+                                                    data: {
+                                                        ProjectFolder: varProjectFolderName,
+                                                        QuoteFileName: gblMetaData.defaultQuote,
+                                                        ProjectName: varProjectName,
+                                                        CustomerName: varCustomerName
+                                                    }
+                                                }
+                                                ,
+                                                {
+                                                    success: false,
+                                                    message: CreateProjectRun.message,
+                                                    data: {
+                                                        ProjectFolder: "",
+                                                        QuoteFileName: "",
+                                                        ProjectName: "",
+                                                        CustomerName: ""
+                                                    }
+                                                }
+                                            );
+                                        );
+                                        ,
+                                        {
+                                            success: false,
+                                            message: FirstError.Message,
+                                            data: {
+                                                ProjectFolder: "",
+                                                QuoteFileName: "",
+                                                ProjectName: "",
+                                                CustomerName: ""
+                                            }
+                                        }
+                                    )
+                                );
+                            )
+                            //#EndDuplicatedCode
+                        },
+                        If(
+                            createProject.success,
+                            Set(
+                                gblSelectedProjectDetail, createProject.data
+                            );
+                            Navigate('Quote Line Edit Loading Screen');
+                            ,
+                            Notify(
+                                createProject.message,
+                                NotificationType.Error
+                            );
+                            Set(gblSelectedProjectDetail, Blank());
+                            Back();
+                        );
+                    );
+                    UpdateContext({locSaving: false});
+                PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                PaddingRight: =gblAppTheming.btn_PaddingRight
+                PaddingTop: =gblAppTheming.btn_PaddingTop
+                PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                Size: =gblAppTheming.btn_FontSize
+                Text: ="Save"
+                Width: =gblAppTheming.btn_Width
+                X: =794
+                Y: =380
+                ZIndex: =1
+
+            btnAddProjectCancel As button:
+                BorderColor: =gblAppTheming.btnSeconday_BorderColor
+                BorderThickness: =gblAppTheming.btn_BorderThickness
+                Color: =gblAppTheming.btnSeconday_FontColor
+                DisabledBorderColor: =gblAppTheming.btnSeconday_DisabledBorderColor
+                DisabledColor: =gblAppTheming.btnSeconday_DisabledFontColor
+                DisabledFill: =gblAppTheming.btnSeconday_DisabledFill
+                Fill: =gblAppTheming.btnSeconday_Fill
+                FocusedBorderColor: =gblAppTheming.btnSeconday_FocusedBorderColor
+                FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                Font: =gblAppTheming.btn_Font
+                FontWeight: =gblAppTheming.btnSeconday_FontWeight
+                Height: =gblAppTheming.btn_Height
+                HoverBorderColor: =gblAppTheming.btnSeconday_HoverBorderColor
+                HoverColor: =gblAppTheming.btnSeconday_HoverFontColor
+                HoverFill: =gblAppTheming.btnSeconday_HoverFill
+                OnSelect: =Back()
+                PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                PaddingRight: =gblAppTheming.btn_PaddingRight
+                PaddingTop: =gblAppTheming.btn_PaddingTop
+                PressedBorderColor: =gblAppTheming.btnSeconday_PressedBorderColor
+                PressedColor: =gblAppTheming.btnSeconday_PressedFontColor
+                PressedFill: =gblAppTheming.btnSeconday_PressedFill
+                RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                Size: =gblAppTheming.btn_FontSize
+                Text: ="Cancel"
+                Width: =gblAppTheming.btn_Width
+                X: =974
+                Y: =380
+                ZIndex: =3
+

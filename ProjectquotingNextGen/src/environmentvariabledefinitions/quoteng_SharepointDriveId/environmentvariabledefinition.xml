@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="quoteng_SharePointDriveId">
+  <description default="DriveId of the SharePoint that contains the RootFolder">
+    <label description="DriveId of the SharePoint that contains the RootFolder" languagecode="1033" />
+  </description>
+  <displayname default="SharePointDriveId">
+    <label description="SharePointDriveId" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.11</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

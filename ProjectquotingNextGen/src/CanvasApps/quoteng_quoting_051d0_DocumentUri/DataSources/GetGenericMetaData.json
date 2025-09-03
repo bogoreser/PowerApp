@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "3fce0635-f9f5-4027-a02e-670bf49ae412",
+    "Name": "GetGenericMetaData",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "7ddc2419-c0ee-ef11-be20-6045bd1863c0"
+  }
+]

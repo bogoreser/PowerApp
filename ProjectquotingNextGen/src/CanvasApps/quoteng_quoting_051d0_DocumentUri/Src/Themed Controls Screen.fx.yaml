@@ -1,0 +1,961 @@
+"'Themed Controls Screen' As screen":
+    Fill: =gblAppTheming.screen_BgColor
+    OnVisible: |-
+        =UpdateContext({locShowPopupThemed: true})
+
+    "galThemedGallery As gallery.'BrowseLayout_Vertical_OneTextVariant_ver5.0'":
+        '#CopilotOverlayLabel': ="Filtered"
+        BorderColor: =gblAppTheming.gal_BorderColor
+        BorderThickness: =gblAppTheming.gal_BorderThickness
+        DelayItemLoading: =true
+        Fill: =gblAppTheming.gal_BgColor
+        FocusedBorderColor: =gblAppTheming.gal_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.gal_FocusedBorderThickness
+        Height: =300
+        Items: =colProjects
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        OnSelect: =
+        TabIndex: =gblAppTheming.NoTabIndex
+        TemplateFill: =If(ThisItem.IsSelected,ColorFade(gblAppTheming.gal_SelectedBgColor,-1%),RGBA(0,0,0,0))
+        TemplatePadding: =0
+        TemplateSize: =80
+        Width: =500
+        Y: =126
+        ZIndex: =1
+
+        lblTitleThemedGallery As label:
+            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+            FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+            Height: =Self.Size * 1.8
+            OnSelect: =Select(Parent)
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            TabIndex: =gblAppTheming.NoTabIndex
+            Text: =ThisItem.Name
+            VerticalAlign: =VerticalAlign.Top
+            Width: =Parent.TemplateWidth - 86
+            X: =16
+            Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+            ZIndex: =1
+
+        icoSelectThemedGallery As icon.ChevronRight:
+            AccessibleLabel: =Self.Tooltip
+            Color: =RGBA(166, 166, 166, 1)
+            Height: =50
+            Icon: =Icon.ChevronRight
+            OnSelect: =Select(Parent)
+            PaddingBottom: =12
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =12
+            TabIndex: =gblAppTheming.NoTabIndex
+            Tooltip: ="View item details"
+            Width: =50
+            X: =Parent.TemplateWidth - Self.Width - 12
+            Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+            ZIndex: =2
+
+        shpSpacingThemedGallery As rectangle:
+            Height: =gblAppTheming.gal_Spacing
+            OnSelect: =Select(Parent)
+            Width: =Parent.TemplateWidth
+            Y: =Parent.TemplateHeight - Self.Height
+            ZIndex: =3
+
+        shpSelectedThemedGallery As rectangle:
+            Fill: =gblAppTheming.gal_SelectedColor
+            Height: =Parent.TemplateHeight - gblAppTheming.gal_Spacing
+            OnSelect: =Select(Parent)
+            Visible: =ThisItem.IsSelected
+            Width: =4
+            ZIndex: =4
+
+    btnThemedPrimary As button:
+        BorderColor: =gblAppTheming.btnPrimary_BorderColor
+        BorderThickness: =gblAppTheming.btn_BorderThickness
+        Color: =gblAppTheming.btnPrimary_FontColor
+        DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+        DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+        DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+        Fill: =gblAppTheming.btnPrimary_Fill
+        FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+        Font: =gblAppTheming.btn_Font
+        FontWeight: =gblAppTheming.btnPrimary_FontWeight
+        Height: =gblAppTheming.btn_Height
+        HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+        HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+        HoverFill: =gblAppTheming.btnPrimary_HoverFill
+        OnSelect: =
+        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+        PaddingRight: =gblAppTheming.btn_PaddingRight
+        PaddingTop: =gblAppTheming.btn_PaddingTop
+        PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+        PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+        PressedFill: =gblAppTheming.btnPrimary_PressedFill
+        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+        Size: =gblAppTheming.btn_FontSize
+        Text: ="Primary"
+        Width: =gblAppTheming.btn_Width
+        X: =794
+        Y: =380
+        ZIndex: =2
+
+    btnThemedSecondary As button:
+        BorderColor: =gblAppTheming.btnSeconday_BorderColor
+        BorderThickness: =gblAppTheming.btn_BorderThickness
+        Color: =gblAppTheming.btnSeconday_FontColor
+        DisabledBorderColor: =gblAppTheming.btnSeconday_DisabledBorderColor
+        DisabledColor: =gblAppTheming.btnSeconday_DisabledFontColor
+        DisabledFill: =gblAppTheming.btnSeconday_DisabledFill
+        Fill: =gblAppTheming.btnSeconday_Fill
+        FocusedBorderColor: =gblAppTheming.btnSeconday_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+        Font: =gblAppTheming.btn_Font
+        FontWeight: =gblAppTheming.btnSeconday_FontWeight
+        Height: =gblAppTheming.btn_Height
+        HoverBorderColor: =gblAppTheming.btnSeconday_HoverBorderColor
+        HoverColor: =gblAppTheming.btnSeconday_HoverFontColor
+        HoverFill: =gblAppTheming.btnSeconday_HoverFill
+        OnSelect: =
+        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+        PaddingRight: =gblAppTheming.btn_PaddingRight
+        PaddingTop: =gblAppTheming.btn_PaddingTop
+        PressedBorderColor: =gblAppTheming.btnSeconday_PressedBorderColor
+        PressedColor: =gblAppTheming.btnSeconday_PressedFontColor
+        PressedFill: =gblAppTheming.btnSeconday_PressedFill
+        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+        Size: =gblAppTheming.btn_FontSize
+        Text: ="Secondary"
+        Width: =gblAppTheming.btn_Width
+        X: =974
+        Y: =380
+        ZIndex: =3
+
+    txtThemed As text:
+        BorderColor: =gblAppTheming.txt_BorderColor
+        BorderThickness: =gblAppTheming.txt_BorderThickness
+        Color: =gblAppTheming.txt_FontColor
+        Default: =""
+        DisabledBorderColor: =gblAppTheming.txt_DisabledBorderColor
+        DisabledColor: =gblAppTheming.txt_DisabledFontColor
+        DisabledFill: =gblAppTheming.txt_DisabledFill
+        Fill: =gblAppTheming.txt_Fill
+        FocusedBorderColor: =gblAppTheming.txt_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.txt_FocusedBorderThickness
+        Font: =gblAppTheming.txt_Font
+        FontWeight: =gblAppTheming.txt_FontWeight
+        Height: =gblAppTheming.txt_Height
+        HintText: ="e.g. HintText"
+        HoverBorderColor: =gblAppTheming.txt_HoverBorderColor
+        HoverColor: =gblAppTheming.txt_HoverFontColor
+        HoverFill: =gblAppTheming.txt_HoverFill
+        PaddingBottom: =gblAppTheming.txt_PaddingBottom
+        PaddingLeft: =gblAppTheming.txt_PaddingLeft
+        PaddingRight: =gblAppTheming.txt_PaddingRight
+        PaddingTop: =gblAppTheming.txt_PaddingTop
+        PressedBorderColor: =gblAppTheming.txt_PressedBorderColor
+        PressedColor: =gblAppTheming.txt_PressedFontColor
+        PressedFill: =gblAppTheming.txt_PressedFill
+        RadiusBottomLeft: =gblAppTheming.txt_BorderRadius
+        RadiusBottomRight: =gblAppTheming.txt_BorderRadius
+        RadiusTopLeft: =gblAppTheming.txt_BorderRadius
+        RadiusTopRight: =gblAppTheming.txt_BorderRadius
+        Size: =gblAppTheming.txt_FontSize
+        X: =794
+        Y: =301
+        ZIndex: =4
+
+    conThemed As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =gblAppTheming.txt_Height
+        RadiusBottomLeft: =0
+        RadiusBottomRight: =0
+        RadiusTopLeft: =0
+        RadiusTopRight: =0
+        Width: =320
+        X: =794
+        Y: =247
+        ZIndex: =5
+
+        drpThemed As dropdown:
+            AllowEmptySelection: =true
+            BorderColor: =gblAppTheming.drp_BorderColor
+            BorderThickness: =gblAppTheming.drp_BorderThickness
+            ChevronBackground: =gblAppTheming.drp_ChevronBg
+            ChevronDisabledBackground: =gblAppTheming.drp_DisabledChevronBg
+            ChevronDisabledFill: =gblAppTheming.drp_DisabledChevronFg
+            ChevronFill: =gblAppTheming.drp_ChevronFg
+            ChevronHoverBackground: =gblAppTheming.drp_HoverChevronBg
+            ChevronHoverFill: =gblAppTheming.drp_HoverChevronFg
+            Color: =gblAppTheming.drp_FontColor
+            Default: =
+            DisabledBorderColor: =gblAppTheming.drp_DisabledBorderColor
+            DisabledColor: =gblAppTheming.drp_DisabledFontColor
+            DisabledFill: =gblAppTheming.drp_DisabledFill
+            Fill: =gblAppTheming.drp_Fill
+            FocusedBorderColor: =gblAppTheming.drp_FocusedBorderColor
+            FocusedBorderThickness: =gblAppTheming.drp_FocusedBorderThickness
+            Font: =gblAppTheming.drp_Font
+            FontWeight: =gblAppTheming.drp_FontWeight
+            Height: =Parent.Height - Parent.PaddingTop - Parent.PaddingBottom - 2
+            HoverBorderColor: =gblAppTheming.drp_HoverBorderColor
+            HoverColor: =gblAppTheming.drp_HoverFontColor
+            HoverFill: =gblAppTheming.drp_HoverFill
+            Items: =["Test", "Test2"]
+            PaddingBottom: =gblAppTheming.drp_PaddingBottom
+            PaddingLeft: =gblAppTheming.drp_PaddingLeft
+            PaddingRight: =gblAppTheming.drp_PaddingRight
+            PaddingTop: =gblAppTheming.drp_PaddingTop
+            PressedBorderColor: =gblAppTheming.drp_PressedBorderColor
+            PressedColor: =gblAppTheming.drp_PressedFontColor
+            PressedFill: =gblAppTheming.drp_PressedFill
+            Reset: =true
+            SelectionColor: =gblAppTheming.drp_SelectionFontColor
+            SelectionFill: =gblAppTheming.drp_SelectionFill
+            Size: =gblAppTheming.drp_FontSize
+            Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight - 2
+            X: =1
+            Y: =1
+            ZIndex: =2
+
+        icoClearThemed As icon:
+            BorderColor: =gblAppTheming.drp_ChevronBg
+            Color: =gblAppTheming.drp_ChevronBg
+            Height: =20
+            Icon: =Icon.CancelBadge
+            OnSelect: |-
+                =Reset(drpThemed);
+                // Set(..., Blank());
+            TabIndex: =0
+            Width: =20
+            X: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight - 60
+            Y: =(Parent.Height - Self.Height) / 2
+            ZIndex: =3
+
+    btnThemedDelete As button:
+        BorderColor: =gblAppTheming.btnDelete_BorderColor
+        BorderThickness: =gblAppTheming.btn_BorderThickness
+        Color: =gblAppTheming.btnDelete_FontColor
+        DisabledBorderColor: =gblAppTheming.btnDelete_DisabledBorderColor
+        DisabledColor: =gblAppTheming.btnDelete_DisabledFontColor
+        DisabledFill: =gblAppTheming.btnDelete_DisabledFill
+        Fill: =gblAppTheming.btnDelete_Fill
+        FocusedBorderColor: =gblAppTheming.btnDelete_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+        Font: =gblAppTheming.btn_Font
+        FontWeight: =gblAppTheming.btnDelete_FontWeight
+        Height: =gblAppTheming.btn_Height
+        HoverBorderColor: =gblAppTheming.btnDelete_HoverBorderColor
+        HoverColor: =gblAppTheming.btnDelete_HoverFontColor
+        HoverFill: =gblAppTheming.btnDelete_HoverFill
+        OnSelect: =
+        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+        PaddingRight: =gblAppTheming.btn_PaddingRight
+        PaddingTop: =gblAppTheming.btn_PaddingTop
+        PressedBorderColor: =gblAppTheming.btnDelete_PressedBorderColor
+        PressedColor: =gblAppTheming.btnDelete_PressedFontColor
+        PressedFill: =gblAppTheming.btnDelete_PressedFill
+        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+        Size: =gblAppTheming.btn_FontSize
+        Text: ="Delete"
+        Width: =gblAppTheming.btn_Width
+        X: =794
+        Y: =440
+        ZIndex: =6
+
+    conIconButtonThemed As groupContainer.manualLayoutContainer:
+        DropShadow: =DropShadow.None
+        Fill: =gblAppTheming.iconButton_Fill
+        Height: =gblAppTheming.iconButton_Diameter
+        RadiusBottomLeft: =gblAppTheming.iconButton_BorderRadius
+        RadiusBottomRight: =gblAppTheming.iconButton_BorderRadius
+        RadiusTopLeft: =gblAppTheming.iconButton_BorderRadius
+        RadiusTopRight: =gblAppTheming.iconButton_BorderRadius
+        Width: =gblAppTheming.iconButton_Diameter
+        X: =974
+        Y: =436
+        ZIndex: =7
+
+        icoIconButtonThemed As icon:
+            AccessibleLabel: ="SearchIconAndButton"
+            BorderColor: =gblAppTheming.iconButton_BorderColor
+            Color: =gblAppTheming.iconButton_BorderColor
+            FocusedBorderThickness: =1
+            Height: =gblAppTheming.iconButton_Diameter-1
+            Icon: =Icon.Search
+            OnSelect: =
+            TabIndex: =gblAppTheming.NoTabIndex
+            Width: =Parent.Width/2
+            X: =(Parent.Width-Self.Width)/2
+            Y: =(Parent.Height-Self.Height)/2
+            ZIndex: =1
+
+        btnIconButtonThemed As button:
+            BorderColor: =gblAppTheming.iconButton_BorderColor
+            BorderThickness: =gblAppTheming.iconButton_BorderThickness
+            Color: =App.Theme.Colors.PrimaryForeground
+            DisabledBorderColor: =gblAppTheming.iconButton_DisabledBorderColor
+            DisabledFill: =gblAppTheming.iconButton_DisabledFill
+            Fill: =gblAppTheming.iconButton_FillTransparent
+            FocusedBorderColor: =gblAppTheming.iconButton_FocusedBorderColor
+            FocusedBorderThickness: =gblAppTheming.iconButton_FocusedBorderThickness
+            Font: =App.Theme.Font
+            Height: =gblAppTheming.iconButton_Diameter-1
+            HoverBorderColor: =gblAppTheming.iconButton_HoverBorderColor
+            HoverColor: =App.Theme.Colors.PrimaryForeground
+            HoverFill: =gblAppTheming.iconButton_HoverFill
+            OnSelect: =
+            PressedBorderColor: =gblAppTheming.iconButton_PressedBorderColor
+            PressedColor: =Self.Color
+            PressedFill: =gblAppTheming.iconButton_PressedFill
+            RadiusBottomLeft: =gblAppTheming.iconButton_BorderRadius
+            RadiusBottomRight: =gblAppTheming.iconButton_BorderRadius
+            RadiusTopLeft: =gblAppTheming.iconButton_BorderRadius
+            RadiusTopRight: =gblAppTheming.iconButton_BorderRadius
+            Text: |-
+                ="
+                "
+            Width: =gblAppTheming.iconButton_Diameter-1
+            X: =(Parent.Width-Self.Width)/2
+            Y: =(Parent.Height-Self.Height)/2
+            ZIndex: =2
+
+    conSpinnerThemed As groupContainer.manualLayoutContainer:
+        Width: =207
+        Y: =436
+        ZIndex: =8
+
+        spiThemed As Spinner:
+            AccessibleLabel: =""
+            Appearance: ="Primary"
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Font: =""
+            FontItalic: =false
+            FontSize: =0
+            FontStrikethrough: =false
+            FontUnderline: =false
+            FontWeight: =""
+            Height: =Parent.Height
+            Label: =""
+            LabelPosition: ="After"
+            OnChange: =false
+            SpinnerColor: =gblAppTheming.spinner_ColorBold
+            SpinnerSize: ="Medium"
+            TabIndex: =0
+            Tooltip: =""
+            TrackColor: =gblAppTheming.spinner_ColorTrack
+            Visible: =true
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+            ZIndex: =1
+
+    conCopyPopupThemed As groupContainer.manualLayoutContainer:
+        Height: =227
+        Width: =526
+        X: =224
+        Y: =456
+        ZIndex: =9
+
+        conOverlayThemed As groupContainer.manualLayoutContainer:
+            DropShadow: =DropShadow.None
+            Fill: =gblAppTheming.popup_BlurColor
+            Height: =Parent.Height
+            Visible: =locShowPopupThemed // || locShowThemedDialog2
+            Width: =Parent.Width
+            ZIndex: =1
+
+            conCenterPopupThemed As groupContainer.horizontalAutoLayoutContainer:
+                Fill: =RGBA(0,0,0,0)
+                Height: =Parent.Height
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutJustifyContent: =LayoutJustifyContent.Center
+                LayoutMode: =LayoutMode.Auto
+                Visible: =locShowPopupThemed
+                Width: =Parent.Width
+                ZIndex: =1
+
+                conPopupThemed As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.Center
+                    Fill: =gblAppTheming.popup_BgColor
+                    FillPortions: =0
+                    LayoutDirection: =LayoutDirection.Vertical
+                    LayoutMinHeight: =100
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =If(Parent.Width <= 500, Parent.Width, 500)
+                    ZIndex: =1
+
+                    lblPopupTitleThemed As label:
+                        Align: =Align.Center
+                        Color: =gblAppTheming.popup_TitleFontColor
+                        Fill: =gblAppTheming.popup_TitleBgColor
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        FontWeight: =gblAppTheming.popup_TitleFontWeight
+                        Height: =gblAppTheming.popup_CaptionHeight
+                        Size: =gblAppTheming.popup_CaptionFontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: ="Warning"
+                        Width: =Parent.Width
+                        X: =387
+                        Y: =276
+                        ZIndex: =1
+
+                    conPopupTextThemed As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        ZIndex: =2
+
+                        icoPopupWarningThemed As icon:
+                            Color: =gblAppTheming.popup_IconColor
+                            Height: =70
+                            Icon: =Icon.Warning
+                            PaddingLeft: =19
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Width: =87
+                            ZIndex: =1
+
+                        lblPopupTextThemed As label:
+                            Color: =gblAppTheming.popup_FontColor
+                            FillPortions: =1
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            FontWeight: =gblAppTheming.popup_FontWeight
+                            Height: =70
+                            Size: =gblAppTheming.popup_FontSize
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: ="Are you sure you want to close this dialogue?"
+                            Width: =482
+                            X: =495
+                            Y: =348
+                            ZIndex: =2
+
+                    conPopupButtonsThemed As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =42
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingRight: =20
+                        ZIndex: =3
+
+                        btnPopupCancelThemed As button:
+                            BorderColor: =gblAppTheming.btnSeconday_BorderColor
+                            BorderThickness: =gblAppTheming.btn_BorderThickness
+                            Color: =gblAppTheming.btnSeconday_FontColor
+                            DisabledBorderColor: =gblAppTheming.btnSeconday_DisabledBorderColor
+                            DisabledColor: =gblAppTheming.btnSeconday_DisabledFontColor
+                            DisabledFill: =gblAppTheming.btnSeconday_DisabledFill
+                            Fill: =gblAppTheming.btnSeconday_Fill
+                            FocusedBorderColor: =gblAppTheming.btnSeconday_FocusedBorderColor
+                            FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                            Font: =gblAppTheming.btn_Font
+                            FontWeight: =gblAppTheming.btnSeconday_FontWeight
+                            Height: =gblAppTheming.btn_Height
+                            HoverBorderColor: =gblAppTheming.btnSeconday_HoverBorderColor
+                            HoverColor: =gblAppTheming.btnSeconday_HoverFontColor
+                            HoverFill: =gblAppTheming.btnSeconday_HoverFill
+                            OnSelect: |-
+                                =UpdateContext({locShowPopupThemed: false});
+                            PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                            PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                            PaddingRight: =gblAppTheming.btn_PaddingRight
+                            PaddingTop: =gblAppTheming.btn_PaddingTop
+                            PressedBorderColor: =gblAppTheming.btnSeconday_PressedBorderColor
+                            PressedColor: =gblAppTheming.btnSeconday_PressedFontColor
+                            PressedFill: =gblAppTheming.btnSeconday_PressedFill
+                            RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                            RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                            RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                            RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                            Size: =gblAppTheming.btn_FontSize
+                            Text: ="Cancel"
+                            Width: =gblAppTheming.btn_Width
+                            X: =974
+                            Y: =380
+                            ZIndex: =1
+
+                        btnPopupConfirmThemed As button:
+                            BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                            BorderThickness: =gblAppTheming.btn_BorderThickness
+                            Color: =gblAppTheming.btnPrimary_FontColor
+                            DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                            DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                            DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                            Fill: =gblAppTheming.btnPrimary_Fill
+                            FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                            FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                            Font: =gblAppTheming.btn_Font
+                            FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                            Height: =gblAppTheming.btn_Height
+                            HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                            HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                            HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                            OnSelect: =
+                            PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                            PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                            PaddingRight: =gblAppTheming.btn_PaddingRight
+                            PaddingTop: =gblAppTheming.btn_PaddingTop
+                            PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                            PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                            PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                            RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                            RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                            RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                            RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                            Size: =gblAppTheming.btn_FontSize
+                            Text: ="Confirm"
+                            Width: =gblAppTheming.btn_Width
+                            X: =794
+                            Y: =380
+                            ZIndex: =2
+
+    chkThemed As checkbox:
+        BorderColor: =gblAppTheming.chk_BorderColor
+        BorderThickness: =gblAppTheming.chk_BorderThickness
+        CheckboxBackgroundFill: =gblAppTheming.chk_CheckboxBgFill
+        CheckboxBorderColor: =gblAppTheming.chk_CheckboxBorderColor
+        CheckboxSize: =gblAppTheming.chk_CheckboxSize
+        CheckmarkFill: =gblAppTheming.chk_CheckmarkFill
+        Color: =gblAppTheming.chk_FontColor
+        DisabledBorderColor: =gblAppTheming.chk_DisabledBorderColor
+        DisabledColor: =gblAppTheming.chk_DisabledFontColor
+        DisabledFill: =gblAppTheming.chk_DisabledFill
+        Fill: =gblAppTheming.chk_Fill
+        FocusedBorderColor: =gblAppTheming.chk_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.chk_FocusedBorderThickness
+        Font: =gblAppTheming.chk_Font
+        FontWeight: =gblAppTheming.chk_FontWeight
+        Height: =gblAppTheming.chk_Height
+        HoverBorderColor: =gblAppTheming.chk_HoverBorderColor
+        HoverColor: =gblAppTheming.chk_HoverFontColor
+        HoverFill: =gblAppTheming.chk_HoverFill
+        PaddingBottom: =gblAppTheming.chk_PaddingBottom
+        PaddingLeft: =gblAppTheming.chk_PaddingLeft
+        PaddingRight: =gblAppTheming.chk_PaddingRight
+        PaddingTop: =gblAppTheming.chk_PaddingTop
+        PressedBorderColor: =gblAppTheming.chk_PressedBorderColor
+        PressedColor: =gblAppTheming.chk_PressedFontColor
+        PressedFill: =gblAppTheming.chk_PressedFill
+        Size: =gblAppTheming.chk_FontSize
+        Text: ="Option"
+        X: =794
+        Y: =493
+        ZIndex: =10
+
+    dteThemed As datepicker:
+        BorderColor: =gblAppTheming.dte_BorderColor
+        BorderThickness: =gblAppTheming.dte_BorderThickness
+        CalendarHeaderFill: =App.Theme.Colors.Primary
+        Color: =gblAppTheming.dte_FontColor
+        DisabledBorderColor: =gblAppTheming.dte_DisabledBorderColor
+        DisabledColor: =gblAppTheming.dte_DisabledFontColor
+        DisabledFill: =gblAppTheming.dte_DisabledFill
+        FocusedBorderColor: =gblAppTheming.dte_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.dte_FocusedBorderThickness
+        Font: =gblAppTheming.dte_Font
+        FontWeight: =gblAppTheming.dte_FontWeight
+        Height: =gblAppTheming.dte_Height
+        HoverDateFill: =App.Theme.Colors.Lighter70
+        IconBackground: =gblAppTheming.dte_IconBg
+        IconFill: =gblAppTheming.dte_IconFg
+        PaddingBottom: =
+        SelectedDateFill: =App.Theme.Colors.Primary
+        Size: =gblAppTheming.dte_FontSize
+        Width: |
+            =320
+        X: =794
+        Y: =564
+        ZIndex: =11
+
+    conTabThemed As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =gblAppTheming.btnTab_Height + 1
+        LayoutGap: =gblAppTheming.btnTab_LayoutGap
+        LayoutMode: =LayoutMode.Auto
+        PaddingLeft: =gblAppTheming.btnTab_LayoutPaddingLeft
+        Width: =Parent.Width
+        Y: =80
+        ZIndex: =12
+
+        btnTabThemed1 As button:
+            BorderColor: =gblAppTheming.btnTab_BorderColor
+            BorderThickness: =gblAppTheming.btnTab_BorderThickness
+            Color: =gblAppTheming.btnTab_FontColor
+            DisabledBorderColor: =gblAppTheming.btnTab_DisabledBorderColor
+            DisabledColor: =gblAppTheming.btnTab_DisabledFontColor
+            DisabledFill: =gblAppTheming.btnTab_DisabledFill
+            DisplayMode: =If(App.ActiveScreen = 'Themed Controls Screen', DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =gblAppTheming.btnTab_Fill
+            FocusedBorderColor: =gblAppTheming.btnTab_FocusedBorderColor
+            FocusedBorderThickness: =gblAppTheming.btnTab_FocusedBorderThickness
+            Font: =gblAppTheming.btnTab_Font
+            FontWeight: =gblAppTheming.btnTab_FontWeight
+            Height: =gblAppTheming.btnTab_Height
+            HoverBorderColor: =gblAppTheming.btnTab_HoverBorderColor
+            HoverColor: =gblAppTheming.btnTab_HoverFontColor
+            HoverFill: =gblAppTheming.btnTab_HoverFill
+            PaddingBottom: =gblAppTheming.btnTab_PaddingBottom
+            PaddingLeft: =gblAppTheming.btnTab_PaddingLeft
+            PaddingRight: =gblAppTheming.btnTab_PaddingRight
+            PaddingTop: =gblAppTheming.btnTab_PaddingTop
+            PressedBorderColor: =gblAppTheming.btnTab_PressedBorderColor
+            PressedColor: =gblAppTheming.btnTab_PressedFontColor
+            PressedFill: =gblAppTheming.btnTab_PressedFill
+            RadiusBottomLeft: =gblAppTheming.btnTab_BorderRadiusBottom
+            RadiusBottomRight: =gblAppTheming.btnTab_BorderRadiusBottom
+            RadiusTopLeft: =gblAppTheming.btnTab_BorderRadiusTop
+            RadiusTopRight: =gblAppTheming.btnTab_BorderRadiusTop
+            Size: =gblAppTheming.btnTab_FontSize
+            Text: ="Selected Screen"
+            Width: =180
+            X: =794
+            Y: =380
+            ZIndex: =1
+
+        btnTabThemed2 As button:
+            BorderColor: =gblAppTheming.btnTab_BorderColor
+            BorderThickness: =gblAppTheming.btnTab_BorderThickness
+            Color: =gblAppTheming.btnTab_FontColor
+            DisabledBorderColor: =gblAppTheming.btnTab_DisabledBorderColor
+            DisabledColor: =gblAppTheming.btnTab_DisabledFontColor
+            DisabledFill: =gblAppTheming.btnTab_DisabledFill
+            DisplayMode: =If(App.ActiveScreen <> 'Themed Controls Screen', DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =gblAppTheming.btnTab_Fill
+            FocusedBorderColor: =gblAppTheming.btnTab_FocusedBorderColor
+            FocusedBorderThickness: =gblAppTheming.btnTab_FocusedBorderThickness
+            Font: =gblAppTheming.btnTab_Font
+            FontWeight: =gblAppTheming.btnTab_FontWeight
+            Height: =gblAppTheming.btnTab_Height
+            HoverBorderColor: =gblAppTheming.btnTab_HoverBorderColor
+            HoverColor: =gblAppTheming.btnTab_HoverFontColor
+            HoverFill: =gblAppTheming.btnTab_HoverFill
+            PaddingBottom: =gblAppTheming.btnTab_PaddingBottom
+            PaddingLeft: =gblAppTheming.btnTab_PaddingLeft
+            PaddingRight: =gblAppTheming.btnTab_PaddingRight
+            PaddingTop: =gblAppTheming.btnTab_PaddingTop
+            PressedBorderColor: =gblAppTheming.btnTab_PressedBorderColor
+            PressedColor: =gblAppTheming.btnTab_PressedFontColor
+            PressedFill: =gblAppTheming.btnTab_PressedFill
+            RadiusBottomLeft: =gblAppTheming.btnTab_BorderRadiusBottom
+            RadiusBottomRight: =gblAppTheming.btnTab_BorderRadiusBottom
+            RadiusTopLeft: =gblAppTheming.btnTab_BorderRadiusTop
+            RadiusTopRight: =gblAppTheming.btnTab_BorderRadiusTop
+            Size: =gblAppTheming.btnTab_FontSize
+            Text: ="Other Screen"
+            Width: =180
+            X: =794
+            Y: =380
+            ZIndex: =2
+
+    cmbThemed As combobox:
+        BorderColor: =gblAppTheming.drp_BorderColor
+        BorderThickness: =gblAppTheming.drp_BorderThickness
+        ChevronBackground: =gblAppTheming.drp_ChevronBg
+        ChevronDisabledBackground: =gblAppTheming.drp_DisabledChevronBg
+        ChevronDisabledFill: =gblAppTheming.drp_DisabledChevronFg
+        ChevronFill: =gblAppTheming.drp_ChevronFg
+        ChevronHoverBackground: =gblAppTheming.drp_HoverChevronBg
+        ChevronHoverFill: =gblAppTheming.drp_HoverChevronFg
+        Color: =gblAppTheming.drp_FontColor
+        DisabledBorderColor: =gblAppTheming.drp_DisabledBorderColor
+        DisabledColor: =gblAppTheming.drp_DisabledFontColor
+        DisabledFill: =gblAppTheming.drp_DisabledFill
+        Fill: =gblAppTheming.drp_Fill
+        FocusedBorderColor: =gblAppTheming.drp_FocusedBorderColor
+        FocusedBorderThickness: =gblAppTheming.drp_FocusedBorderThickness
+        Font: =gblAppTheming.drp_Font
+        FontWeight: =gblAppTheming.drp_FontWeight
+        Height: =gblAppTheming.drp_Height
+        HoverBorderColor: =gblAppTheming.drp_HoverBorderColor
+        HoverColor: =gblAppTheming.drp_HoverFontColor
+        HoverFill: =gblAppTheming.drp_HoverFill
+        InputTextPlaceholder: ="Find items"
+        Items: =ComboBoxSample
+        PaddingBottom: =gblAppTheming.drp_PaddingBottom
+        PaddingLeft: =gblAppTheming.drp_PaddingLeft
+        PaddingRight: =gblAppTheming.drp_PaddingRight
+        PaddingTop: =gblAppTheming.drp_PaddingTop
+        PressedBorderColor: =gblAppTheming.drp_PressedBorderColor
+        PressedColor: =gblAppTheming.drp_PressedFontColor
+        PressedFill: =gblAppTheming.drp_PressedFill
+        SearchItems: =Search(ComboBoxSample,cmbThemed.SearchText,Value1)
+        SelectionColor: =gblAppTheming.drp_SelectionFontColor
+        SelectionFill: =gblAppTheming.drp_SelectionFill
+        SelectMultiple: =false
+        Size: =gblAppTheming.drp_FontSize
+        Width: =320
+        X: =794
+        Y: =192
+        ZIndex: =13
+
+    lblThemed As label:
+        BorderColor: =gblAppTheming.lbl_BorderColor
+        Color: =gblAppTheming.lbl_FontColor
+        DisabledColor: =gblAppTheming.lbl_DisabledFontColor
+        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+        Font: =gblAppTheming.Font
+        FontWeight: =gblAppTheming.lbl_FontWeight
+        Height: =gblAppTheming.lbl_Height
+        LineHeight: =gblAppTheming.lbl_LineHeight
+        Size: =gblAppTheming.lbl_FontSize
+        TabIndex: =gblAppTheming.NoTabIndex
+        Text: ="Text"
+        X: =794
+        Y: =134
+        ZIndex: =14
+
+    conScreenHeaderRoleThemed As groupContainer.verticalAutoLayoutContainer:
+        Fill: |-
+            =If(
+                IsBID,
+                gblAppTheming.headerColor_BID,
+                If(
+                    IsTSS,
+                    gblAppTheming.headerColor_TSS,
+                    If(
+                        IsFI,
+                        gblAppTheming.headerColor_FI,
+                        gblAppTheming.headerColor_Default
+                    )
+                )
+            )
+        Height: =gblAppTheming.headerScreenHeight + gblAppTheming.headerScreenRoleHeight
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width
+        ZIndex: =17
+
+        conScreenHeaderThemed As groupContainer.manualLayoutContainer:
+            AlignInContainer: =AlignInContainer.SetByContainer
+            DropShadow: =DropShadow.None
+            Fill: =gblAppTheming.headerColor_Default
+            FillPortions: =0
+            Height: =gblAppTheming.headerScreenHeight
+            LayoutMinHeight: =gblAppTheming.headerScreenHeight
+            LayoutMinWidth: =250
+            Width: =Parent.Width
+            X: =40
+            Y: =40
+            ZIndex: =1
+
+            lblScreenCaptionThemed As label:
+                Align: =Align.Center
+                BorderColor: =App.Theme.Colors.Darker40
+                Color: =gblAppTheming.Caption_FontColor
+                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                Font: =gblAppTheming.Caption_Font
+                FontWeight: =gblAppTheming.Caption_FontWeight
+                Height: =Parent.Height
+                Italic: =gblAppTheming.Caption_Italic
+                PaddingBottom: =0
+                PaddingLeft: =0   
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =gblAppTheming.Caption_FontSize
+                TabIndex: =gblAppTheming.NoTabIndex
+                Text: ="Caption"
+                Underline: =gblAppTheming.Caption_Underline
+                Width: =Parent.Width
+                ZIndex: =1
+
+            conScreenHeaderElementsThemed As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =RGBA(0,0,0,0)
+                Height: =Parent.Height
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =1
+                LayoutMode: =LayoutMode.Auto
+                PaddingLeft: =15
+                Width: =Parent.Width
+                ZIndex: =2
+
+                icoLogo_Themed As image:
+                    BorderColor: =gblAppTheming.img_FocusColor
+                    Height: =80
+                    Image: =logo_rgb
+                    OnSelect: =
+                    PaddingRight: =0.00
+                    PaddingTop: =0.00
+                    TabIndex: =gblAppTheming.NoTabIndex
+                    Width: =141.50
+                    X: =14.82
+                    ZIndex: =1
+
+                icoBack_Themed As icon.BackArrow:
+                    BorderColor: =gblAppTheming.img_FocusColor
+                    Color: =gblAppTheming.ico_Color
+                    Fill: =gblAppTheming.ico_BgColor
+                    Height: =32
+                    Icon: =Icon.BackArrow
+                    OnSelect: =Back()
+                    TabIndex: =0
+                    Width: =32
+                    X: =59
+                    Y: =23
+                    ZIndex: =2
+
+                conScreenHeaderElementsRightThemed As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutJustifyContent: =LayoutJustifyContent.End
+                    LayoutMinHeight: =Parent.Height
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingRight: =15
+                    ZIndex: =3
+
+                conUserProfileThemed As groupContainer.horizontalAutoLayoutContainer:
+                    AlignInContainer: =AlignInContainer.SetByContainer
+                    DropShadow: =DropShadow.None
+                    FillPortions: =0
+                    Height: =Parent.Height
+                    LayoutJustifyContent: =LayoutJustifyContent.End
+                    LayoutMinHeight: =100
+                    LayoutMinWidth: =500
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingTop: =15
+                    Width: =300
+                    ZIndex: =4
+
+                    conUserInformationThemed As groupContainer.horizontalAutoLayoutContainer:
+                        AlignInContainer: =AlignInContainer.Start
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =lblUsernameThemed.Height + lblUserRoleThemed.Height + 5
+                        LayoutAlignItems: =LayoutAlignItems.End
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =100
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingRight: =5
+                        PaddingTop: =5
+                        Width: =250
+                        ZIndex: =1
+
+                        lblUsernameThemed As label:
+                            Align: =Align.Right
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Height: =25
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =11
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: =User().FullName
+                            Width: =Parent.Width
+                            ZIndex: =1
+
+                        lblUserRoleThemed As label:
+                            Align: =Align.Right
+                            FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                            Height: =25
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =11
+                            TabIndex: =gblAppTheming.NoTabIndex
+                            Text: |-
+                                ="Role: " & Concat(colActiveRoles, Value, " & ")
+                            Width: =Parent.Width
+                            ZIndex: =2
+
+                    imgProfilePictureThemed As image:
+                        Height: =50
+                        Image: =User().Image
+                        RadiusBottomLeft: =100
+                        RadiusBottomRight: =100
+                        RadiusTopLeft: =100
+                        RadiusTopRight: =100
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Width: =50
+                        ZIndex: =2
+
+    conBrdCrmbThemed As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.None
+        Height: =40
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutMode: =LayoutMode.Auto
+        X: =794
+        Y: =683
+        ZIndex: =18
+
+        btnBrdCrmbThemed As button:
+            BorderColor: =gblAppTheming.btnBrdCrmb_BorderColor
+            BorderThickness: =gblAppTheming.btnBrdCrmb_BorderThickness
+            Color: =gblAppTheming.btnBrdCrmb_FontColor
+            DisabledBorderColor: =gblAppTheming.btnBrdCrmb_DisabledBorderColor
+            DisabledColor: =gblAppTheming.btnBrdCrmb_DisabledFontColor
+            DisabledFill: =gblAppTheming.btnBrdCrmb_DisabledFill
+            Fill: =gblAppTheming.btnBrdCrmb_Fill
+            FocusedBorderColor: =gblAppTheming.btnBrdCrmb_FocusedBorderColor
+            FocusedBorderThickness: =gblAppTheming.btnBrdCrmb_FocusedBorderThickness
+            Font: =gblAppTheming.btnBrdCrmb_Font
+            FontWeight: =gblAppTheming.btnBrdCrmb_FontWeight
+            Height: =gblAppTheming.btnBrdCrmb_Height
+            HoverBorderColor: =gblAppTheming.btnBrdCrmb_HoverBorderColor
+            HoverColor: =gblAppTheming.btnBrdCrmb_HoverFontColor
+            HoverFill: =gblAppTheming.btnBrdCrmb_HoverFill
+            OnSelect: =
+            PaddingBottom: =gblAppTheming.btnBrdCrmb_PaddingBottom
+            PaddingLeft: =gblAppTheming.btnBrdCrmb_PaddingLeft
+            PaddingRight: =gblAppTheming.btnBrdCrmb_PaddingRight
+            PaddingTop: =gblAppTheming.btnBrdCrmb_PaddingTop
+            PressedBorderColor: =gblAppTheming.btnBrdCrmb_PressedBorderColor
+            PressedColor: =gblAppTheming.btnBrdCrmb_PressedFontColor
+            PressedFill: =gblAppTheming.btnBrdCrmb_PressedFill
+            RadiusBottomLeft: =gblAppTheming.btnBrdCrmb_BorderRadius
+            RadiusBottomRight: =gblAppTheming.btnBrdCrmb_BorderRadius
+            RadiusTopLeft: =gblAppTheming.btnBrdCrmb_BorderRadius
+            RadiusTopRight: =gblAppTheming.btnBrdCrmb_BorderRadius
+            Size: =gblAppTheming.btnBrdCrmb_FontSize
+            Text: ="BreadCrumb"
+            Width: =gblAppTheming.btnBrdCrmb_Width
+            X: =792
+            Y: =636
+            ZIndex: =1
+
+        icoBrdCrmbThemed As Icon:
+            ContentLanguage: =""
+            DisplayMode: =DisplayMode.Edit
+            Height: =32
+            Icon: ="ChevronRight"
+            IconColor: =gblAppTheming.icoBrdCrmb_Color
+            IconStyle: ="Outline"
+            LayoutMinHeight: =32
+            LayoutMinWidth: =32
+            Rotation: =0
+            TabIndex: =0
+            Tooltip: =""
+            Visible: =true
+            Width: =32
+            X: =0
+            Y: =0
+            ZIndex: =2
+

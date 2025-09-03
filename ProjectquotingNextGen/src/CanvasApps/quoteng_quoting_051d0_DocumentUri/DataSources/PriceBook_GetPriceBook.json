@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "da299990-c0b2-4970-b9ad-79afc0449198",
+    "Name": "PriceBook_GetPriceBook",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "11b5c878-88f0-ef11-be20-6045bd1863c0"
+  }
+]

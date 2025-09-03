@@ -1,0 +1,5 @@
+variables:
+- name: ServiceConnection
+  value: 'Ayman Dev Service Connection'
+- name: EnvironmentUrl
+  value: 'https://org8776d40d.crm16.dynamics.com'

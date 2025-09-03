@@ -1,0 +1,42 @@
+- name: NavigateTo
+  parameters:
+  - name: varNavDestination
+  references:
+  - name: refNavCodeSummaryScreen
+    default: |-
+      Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+  - name: refNavCodeDiscard
+    default: |-
+      Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'})
+  code: |-
+    Switch(varNavDestination.ScreenName,
+        "Summary Screen",
+        If(
+            Not(IsTSS || IsFI),
+            Navigate('Summary Loading Screen'),
+            ${refNavCodeSummaryScreen}
+        ),
+        "Discard",
+        ${refNavCodeDiscard},
+        "Project Settings",
+        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+        // Default
+        If(Not(IsBlank(varNavDestination.Screen)),
+            Navigate(varNavDestination.Screen),
+            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+        )
+    )
+- name: DiscardOrNavigateToDiscardDialog
+  code: |-
+    If(
+        btnSaveAllChanges.DisplayMode = DisplayMode.Disabled,
+        Navigate('Project Overview Screen'),
+        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'});
+    )
+- name: DiscardOrShowDiscardDialog
+  code: |-
+    If(
+        btnSaveAllChanges.DisplayMode = DisplayMode.Disabled,
+        Navigate('Project Overview Screen'),
+        UpdateContext({locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'});
+    )

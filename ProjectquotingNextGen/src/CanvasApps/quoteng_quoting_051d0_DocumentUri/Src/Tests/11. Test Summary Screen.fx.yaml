@@ -1,0 +1,455 @@
+"'97a775c1-a2f2-4824-ade1-a83e09f5d2ff' As TestSuite":
+    Description: =""
+    DisplayName: ="11. Test Summary Screen"
+
+    "'2d60775d-2476-4e9c-816f-1f5b4f27e3d6' As TestCase":
+        Description: =""
+        DisplayName: ="Check Roles see different Columns (e.g. HQ & World)"
+
+        Step1 As TestStep:
+            Description: ="Clear All Set Roles"
+            Value: |-
+                =Set(IsFI, false);
+                Set(IsTSS, false);
+                Set(IsBID, false);
+                
+                Clear(colActiveRoles);
+
+        Step5 As TestStep:
+            Description: ="User has FI Role"
+            Value: |-
+                =Set(IsFI, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step2 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Darmstadt_Visible Summary Columns");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Darmstadt_Visible Summary Columns");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Darmstadt_Visible Summary Columns",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Visible Summary Columns",
+                        CustomerName: "Klinikum Darmstadt"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step6 As TestStep:
+            Description: ="Select 'btnTabSummaryQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step3 As TestStep:
+            Description: ="Verfiy that user can edit BL and Aggregation Level"
+            Value: =Assert(conSummarySettingsQLE.Visible = true)
+
+        Step7 As TestStep:
+            Description: ="Select 'btnContinueForSummaryQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnContinueForSummaryQLE')
+
+        Step4 As TestStep:
+            Description: ="Verfiy that column ""HQ"" and ""World"" is visible"
+            Value: |-
+                =Assert(lblTableHeaderHQS.Visible = true);
+                Assert(lblTableValueHQS.Visible = true);
+                Assert(lblTableHeaderWorldS.Visible = true);
+                Assert(lblTableValueWorldS.Visible = true);
+
+        Step8 As TestStep:
+            Description: ="Select 'icoBack_Summary'"
+            Screen: =Summary Screen
+            Value: =Select('icoBack_Summary')
+
+        Step9 As TestStep:
+            Description: ="Clear All Set Roles for TSS"
+            Value: |-
+                =Set(IsFI, false);
+                Set(IsTSS, false);
+                Set(IsBID, false);
+                
+                Clear(colActiveRoles);
+
+        Step10 As TestStep:
+            Description: ="User has TSS Role"
+            Value: |-
+                =Set(IsTSS, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step11 As TestStep:
+            Description: ="Navigate to project"
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Darmstadt_Visible Summary Columns",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Visible Summary Columns",
+                        CustomerName: "Klinikum Darmstadt"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step13 As TestStep:
+            Description: ="Select 'btnTabSummaryQLE'"
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step12 As TestStep:
+            Description: ="Verfiy that user can edit BL and Aggregation Level"
+            Value: =Assert(conSummarySettingsQLE.Visible = true)
+
+        Step14 As TestStep:
+            Description: ="Select 'btnContinueForSummaryQLE'"
+            Value: =Select('btnContinueForSummaryQLE')
+
+        Step15 As TestStep:
+            Description: ="Verfiy that column ""HQ"" and ""World"" is visible"
+            Value: |-
+                =Assert(lblTableHeaderHQS.Visible = true);
+                Assert(lblTableValueHQS.Visible = true);
+                Assert(lblTableHeaderWorldS.Visible = true);
+                Assert(lblTableValueWorldS.Visible = true);
+
+        Step16 As TestStep:
+            Description: ="Select 'icoBack_Summary'"
+            Value: =Select('icoBack_Summary')
+
+        Step17 As TestStep:
+            Description: ="Clear All Set Roles"
+            Value: |-
+                =Set(IsFI, false);
+                Set(IsTSS, false);
+                Set(IsBID, false);
+                
+                Clear(colActiveRoles);
+
+        Step19 As TestStep:
+            Description: ="User has BID Role"
+            Value: |-
+                =Set(IsBID, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step18 As TestStep:
+            Description: ="Navigate to project again"
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Darmstadt_Visible Summary Columns",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Visible Summary Columns",
+                        CustomerName: "Klinikum Darmstadt"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step20 As TestStep:
+            Description: ="Select 'btnTabSummaryQLE'"
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step21 As TestStep:
+            Description: ="Verfiy that column ""HQ"" and ""World"" is invisible"
+            Value: |-
+                =Assert(lblTableHeaderHQS.Visible = false);
+                Assert(lblTableValueHQS.Visible = false);
+                Assert(lblTableHeaderWorldS.Visible = false);
+                Assert(lblTableValueWorldS.Visible = false);
+
+        Step22 As TestStep:
+            Description: ="Select 'icoBack_Summary'"
+            Value: =Select('icoBack_Summary')
+
+        Step23 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Darmstadt_Visible Summary Columns");
+
+    "'ecb925ad-5fb9-4802-b15e-77b30d7064a2' As TestCase":
+        Description: =""
+        DisplayName: ="Check Summary Calculation"
+
+        Step13 As TestStep:
+            Description: ="Clear All Set Roles"
+            Value: |-
+                =Set(IsFI, false);
+                Set(IsTSS, false);
+                Set(IsBID, false);
+                
+                Clear(colActiveRoles);
+
+        Step14 As TestStep:
+            Description: ="User has FI Role"
+            Value: |-
+                =Set(IsFI, true);
+                
+                Clear(colActiveRoles);
+                If(IsBID, Collect(colActiveRoles, "BID"));
+                If(IsTSS, Collect(colActiveRoles, "TSS"));
+                If(IsFI, Collect(colActiveRoles, "FI"));
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Darmstadt_Valid Summary Calculation");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Darmstadt_Valid Summary Calculation");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Klinikum Darmstadt_Valid Summary Calculation",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Valid Summary Calculation",
+                        CustomerName: "Klinikum Darmstadt"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step6 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step7 As TestStep:
+            Description: ="Create Item with 5 qty"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "11649065");
+                SetProperty('txtQTYQLE'.Text, "5");
+
+        Step9 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step10 As TestStep:
+            Description: ="Select 'btnTabSummaryQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Summary Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step15 As TestStep:
+            Description: ="Select 'btnContinueForSummaryQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnContinueForSummaryQLE')
+
+        Step11 As TestStep:
+            Description: ="Verify get summary data is correct -> Prof. Service pre CRP"
+            Screen: =Summary Screen
+            Value: |-
+                =Assert(Text(Index(colSummary, 11).Country, "0'000") = "0'017");
+                Assert(Text(Index(colSummary, 11).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 11).HQ, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 11).World, "0'000") = "0'017");
+
+        Step20 As TestStep:
+            Description: ="Verify get summary data is correct -> Prof. Service Cost"
+            Screen: =Summary Screen
+            Value: |-
+                =Assert(Text(Index(colSummary, 12).Country, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 12).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 12).HQ, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 12).World, "0'000") = "0'014");
+
+        Step21 As TestStep:
+            Description: ="Verify get summary data is correct -> Prof. Service Margin"
+            Screen: =Summary Screen
+            Value: |-
+                =Assert(Text(Index(colSummary, 13).Country, "0'000") = "0'003");
+                Assert(Text(Index(colSummary, 13).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 13).HQ, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 13).World, "0'000") = "0'004");
+
+        Step22 As TestStep:
+            Description: ="Verify get summary data is correct -> Prof. Service in %"
+            Screen: =Summary Screen
+            Value: |-
+                =Assert(Text(Index(colSummary, 14).Country * 100 & "%") = "20%");
+                Assert(Text(Index(colSummary, 14).ThirdPartyLocal * 100 & "%") = "0%");
+                Assert(Text(Index(colSummary, 14).HQ * 100 & "%") = "1%");
+                Assert(Text(Index(colSummary, 14).World * 100 & "%") = "20.8%");
+
+        Step8 As TestStep:
+            Description: ="Verify get summary data is correct -> Equipment pre CRP"
+            Value: |-
+                =Assert(Text(Index(colSummary, 23).Country, "0'000") = "0'017");
+                Assert(Text(Index(colSummary, 23).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 23).HQ, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 23).World, "0'000") = "0'017");
+
+        Step18 As TestStep:
+            Description: ="Verify get summary data is correct -> Equipment Cost"
+            Value: |-
+                =Assert(Text(Index(colSummary, 24).Country, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 24).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 24).HQ, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 24).World, "0'000") = "0'014");
+
+        Step12 As TestStep:
+            Description: ="Verify get summary data is correct -> Equipment Margin"
+            Value: |-
+                =Assert(Text(Index(colSummary, 25).Country, "0'000") = "0'003");
+                Assert(Text(Index(colSummary, 25).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 25).HQ, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 25).World, "0'000") = "0'004");
+
+        Step19 As TestStep:
+            Description: ="Verify get summary data is correct -> Equipment in %"
+            Value: |-
+                =Assert(Text(Index(colSummary, 26).Country * 100 & "%") = "20%");
+                Assert(Text(Index(colSummary, 26).ThirdPartyLocal * 100 & "%") = "0%");
+                Assert(Text(Index(colSummary, 26).HQ * 100 & "%") = "1%");
+                Assert(Text(Index(colSummary, 26).World * 100 & "%") = "20.8%");
+
+        Step4 As TestStep:
+            Description: ="Verify get summary data is correct -> Total pre CRP"
+            Value: |-
+                =Assert(Text(Index(colSummary, 33).Country, "0'000") = "0'017");
+                Assert(Text(Index(colSummary, 33).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 33).HQ, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 33).World, "0'000") = "0'017");
+
+        Step3 As TestStep:
+            Description: ="Verify get summary data is correct -> Total Cost"
+            Value: |-
+                =Assert(Text(Index(colSummary, 34).Country, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 34).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 34).HQ, "0'000") = "0'014");
+                Assert(Text(Index(colSummary, 34).World, "0'000") = "0'014");
+
+        Step2 As TestStep:
+            Description: ="Verify get summary data is correct -> Total Margin"
+            Value: |-
+                =Assert(Text(Index(colSummary, 35).Country, "0'000") = "0'003");
+                Assert(Text(Index(colSummary, 35).ThirdPartyLocal, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 35).HQ, "0'000") = "0'000");
+                Assert(Text(Index(colSummary, 35).World, "0'000") = "0'004");
+
+        Step5 As TestStep:
+            Description: ="Verify get summary data is correct -> Total in %"
+            Value: |-
+                =Assert(Text(Index(colSummary, 36).Country * 100 & "%") = "20%");
+                Assert(Text(Index(colSummary, 36).ThirdPartyLocal * 100 & "%") = "0%");
+                Assert(Text(Index(colSummary, 36).HQ * 100 & "%") = "1%");
+                Assert(Text(Index(colSummary, 36).World * 100 & "%") = "20.8%");
+
+        Step16 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingS'"
+            Value: =Select('icoBack_Summary')
+
+        Step17 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Darmstadt_Valid Summary Calculation");
+

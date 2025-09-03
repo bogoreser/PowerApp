@@ -1,0 +1,178 @@
+DragAndDrop As CanvasComponent:
+    ClearAttachments():
+        ThisProperty:
+            Default: |
+                =Clear(colFiles);
+                Clear(colAttachments);
+    ComputeAttachments():
+        ThisProperty:
+            Default: |
+                =ClearCollect(
+                    colFiles,
+                    ShowColumns(
+                        AddColumns(
+                            galAttachments.AllItems,
+                            base64,
+                            With(
+                                {
+                                    varJSON: JSON(
+                                        imgFile.Image,
+                                        JSONFormat.IncludeBinaryData
+                                    )
+                                },
+                                Mid(
+                                    varJSON,
+                                    Find(
+                                        ",",
+                                        varJSON
+                                    ) + 1,
+                                    Len(varJSON) - Find(
+                                        ",",
+                                        varJSON
+                                    ) - 1
+                                )
+                            )
+                        ),
+                        Name,
+                        base64
+                    )
+                );
+    AllowedFiletypes: =".json"
+    Attachments: =colFiles
+    cmpTheming: |-
+        ={
+            NoTabIndex: -1,
+            NoFocusedBorderThickness: 0,
+            Font: Font.'Open Sans',
+            attachment_ThemeColor: ColorValue("#FDDDCB"),
+            attachment_MaxAttachmentsColor: ColorValue("#D9001D"),
+            attachment_NoAttachmentsColor: ColorValue("#B3B3B3")
+        }
+    DisplayMode: =DisplayMode.Edit
+    Fill: =RGBA(0, 0, 0, 0)
+    Height: =200
+    OnReset: =Set(varProcessingAttachment, false)
+    Width: =400
+    X: =0
+    Y: =0
+    ZIndex: =1
+
+    attFile As attachments:
+        AddAttachmentColor: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        AddAttachmentPaddingLeft: =20
+        AddAttachmentText: ="Select your files or Drag and Drop here"
+        AddedItemColor: =RGBA(0, 0, 0, 1)
+        AddedItemFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        AttachedFileListLabel: ="Attached files"
+        BorderColor: =RGBA(0, 0, 0, 1)
+        BorderStyle: =BorderStyle.Dashed
+        DisplayMode: =DragAndDrop.DisplayMode
+        DownloadErrorMessageText: ="The requested file could not be downloaded."
+        DownloadErrorMessageTitle: ="Download error"
+        DropTargetBackgroundColor: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        FetchErrorMessageText: ="Couldn't get your file"
+        Fill: =RGBA(0, 0, 0, 0)
+        FocusedBorderColor: =RGBA(0,0,0,1)
+        FocusedBorderThickness: =2
+        Font: =DragAndDrop.cmpTheming.Font
+        Height: =Parent.Height
+        HoverBorderColor: =
+        HoverFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        IsInDataCard: =true
+        ItemColor: =RGBA(0, 0, 0, 1)
+        ItemFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        ItemHoverFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        ItemPressedColor: =RGBA(0,0,0,1)
+        ItemPressedFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        Items: =colAttachments
+        ItemSpacing: =2
+        MaxAttachmentsColor: =DragAndDrop.cmpTheming.attachment_MaxAttachmentsColor
+        MaxAttachmentsPaddingLeft: =20
+        MaxAttachmentsText: ="Max. number files reached."
+        NoAttachmentsColor: =DragAndDrop.cmpTheming.attachment_NoAttachmentsColor
+        NoAttachmentsPaddingLeft: =20
+        NoAttachmentsText: ="No files are attached."
+        OnAddFile: |
+            =ClearCollect(
+                colAttachments,
+                Self.Attachments
+            );
+            With(
+                {varLatestAddedFile: Last(colAttachments)},
+                If(
+                    !EndsWith(
+                        varLatestAddedFile.Name,
+                        DragAndDrop.AllowedFiletypes
+                    ),
+                    Notify(
+                        "Only " & DragAndDrop.AllowedFiletypes & " file types are allowed. Please enter only " & DragAndDrop.AllowedFiletypes & " file(s).",
+                        NotificationType.Error
+                    );
+                    Remove(
+                        colAttachments,
+                        varLatestAddedFile
+                    );
+                );
+            );
+        PaddingBottom: =5
+        PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+        PaddingRight: =5
+        PaddingTop: =5
+        PressedBorderColor: =RGBA(0,0,0,0)
+        PressedFill: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        RemoveAttachmentTooltip: ="Remove"
+        RemovedItemColor: =DragAndDrop.cmpTheming.attachment_ThemeColor
+        TabIndex: =If(varProcessingAttachment, -1, 0)
+        Tooltip: ="Import Files"
+        UndoRemoveAttachmentTooltip: ="Undo remove"
+        UsePhoneLayout: =true
+        Width: =Parent.Width
+        ZIndex: =1
+
+    "galAttachments As gallery.'BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0'":
+        '#CopilotOverlayLabel': ="Filtered"
+        DelayItemLoading: =true
+        DisplayMode: =DragAndDrop.DisplayMode
+        Height: =39
+        Items: =attFile.Attachments
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TabIndex: =DragAndDrop.cmpTheming.NoTabIndex
+        TemplatePadding: =0
+        TemplateSize: =39
+        Visible: =false
+        Width: =100
+        X: =40
+        Y: =40
+        ZIndex: =2
+
+        imgFile As image:
+            Height: =23
+            Image: =ThisItem.Value
+            OnSelect: =Select(Parent)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            TabIndex: =DragAndDrop.cmpTheming.NoTabIndex
+            Width: =36
+            ZIndex: =1
+
+        lblFile As label:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Color: =RGBA(50, 49, 48, 1)
+            FocusedBorderThickness: =DragAndDrop.cmpTheming.NoFocusedBorderThickness
+            FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+            Height: =23
+            OnSelect: =Select(Parent)
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =DragAndDrop.cmpTheming.NoTabIndex
+            Text: =ThisItem.Name
+            VerticalAlign: =VerticalAlign.Top
+            Width: =385
+            ZIndex: =2
+

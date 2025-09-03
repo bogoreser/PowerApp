@@ -1,0 +1,869 @@
+"'851f289b-b782-4981-95a3-6944189b9940' As TestSuite":
+    Description: =""
+    DisplayName: ="8. Table Item Group"
+
+    "'7e241725-c272-4008-b9a8-ff0a33a04582' As TestCase":
+        Description: =""
+        DisplayName: ="Create Table Item Group"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_LMU_Item Group");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_LMU_Item Group");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_LMU_Item Group",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Item Group",
+                        CustomerName: "LMU"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: ="Create Item with Item Group"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745660");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [{ItemGroup: "Item Group created by Edit Screen"}]);
+                SetProperty('txtCommentQLE'.Text, "Item Group created and assigned in Edit Screen");
+
+        Step8 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step9 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step10 As TestStep:
+            Description: ="Create Item that will be bulk assigned later"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745661");
+                SetProperty('txtCommentQLE'.Text, "Item Assigned by Bulk");
+
+        Step15 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step16 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Value: =Select('btnAddRowQLE')
+
+        Step29 As TestStep:
+            Description: ="Create another Item that will be bulk assigned later"
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "14483797");
+                SetProperty('txtCommentQLE'.Text, "Item Assigned by Bulk");
+
+        Step17 As TestStep:
+            Description: ="Select'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step18 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step7 As TestStep:
+            Description: ="Create item that will be assigned later"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745662");
+                SetProperty('txtCommentQLE'.Text, "Item assigned by Edit Screen");
+
+        Step19 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step20 As TestStep:
+            Description: ="Select 'btnTabPortfolio&OptionsEditQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =//#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Portfolio & Options Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step21 As TestStep:
+            Description: ="Select 'btnAddItemGroup'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('btnAddItemGroup')
+
+        Step22 As TestStep:
+            Description: ="Set 'txtItemGroup'.Text to ""Item GroupCreated by Settings Screen"""
+            Screen: =Portfolio & Options Edit Screen
+            Value: =SetProperty('txtItemGroup'.Text, "Item Group Created by Settings Screen")
+
+        Step23 As TestStep:
+            Description: ="Select 'btnApplyOptions_1'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: =Select('btnApplyOptions_1')
+
+        Step24 As TestStep:
+            Description: ="Select 'btnTabQuoteEditingConfiguration'"
+            Screen: =Portfolio & Options Edit Screen
+            Value: |-
+                =
+                //#BeginDuplicatedCode
+                //ReloadPortfolioElementList()
+                //#Code
+                ClearCollect(
+                    colPortfolioElementsProjectDropDown,
+                    {PortfolioElementsProjectDropDown: "general"}
+                );
+                ForAll(
+                    colPortfolioElements,
+                    If(
+                        !IsBlank(ThisRecord.PortfolioElementName),
+                        ForAll(
+                            colPortfolioElementsSuffix,
+                            If(
+                                StartsWith(
+                                    PortfolioElementName,
+                                    "Third Party"
+                                ) && Boolean(ThisRecord.SuffixForThirdParty),
+                                Collect(
+                                    colPortfolioElementsProjectDropDown,
+                                    {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                ),
+                                If(
+                                    !StartsWith(
+                                        PortfolioElementName,
+                                        "Third Party"
+                                    ),
+                                    Collect(
+                                        colPortfolioElementsProjectDropDown,
+                                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                //#EndDuplicatedCode
+                
+                //#BeginDuplicatedCode
+                //NavigateTo(LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen"))
+                //#Code
+                With({
+                        varNavDestination: LookUp(colNavigationToolBarScreens, ScreenName = "Quote Line Edit Screen")
+                    },
+                    Switch(varNavDestination.ScreenName,
+                        "Summary Screen",
+                        If(
+                            Not(IsTSS || IsFI),
+                            Navigate('Summary Loading Screen'),
+                            Navigate('Quote Line Edit Screen', ScreenTransition.None, {locContinueWithSummary: true})
+                        ),
+                        "Discard",
+                        Navigate('Quote Line Edit Screen', ScreenTransition.None, {locShowConfirmationPopUpForNotSaved: true, locNavigatePageAfterSave: 'Project Overview Screen'}),
+                        "Project Settings",
+                        Navigate('Add Project Screen', Transition.None, {locCreateMode: false}),
+                        // Default
+                        If(Not(IsBlank(varNavDestination.Screen)),
+                            Navigate(varNavDestination.Screen),
+                            Notify("Could not navigate to " &  varNavDestination.ScreenName & " because it is not configured properly", NotificationType.Error)
+                        )
+                    )
+                )
+                //#EndDuplicatedCode
+
+        Step26 As TestStep:
+            Description: ="Select 'icoQuoteLineItemEdit' in row 3 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3, 'icoQuoteLineItemEdit')
+
+        Step27 As TestStep:
+            Description: ="Select 'cmbCustomerCategoriesQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('cmbCustomerCategoriesQLE')
+
+        Step28 As TestStep:
+            Description: |-
+                ="Set 'cmbItemGroupQLE'.SelectedItems to 'ItemGroup':""Item Group Created by Settings Screen"""
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('cmbItemGroupQLE'.SelectedItems, Index(colItemGroups, 2))
+
+        Step30 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step33 As TestStep:
+            Description: ="Select('galQuoteLineItemsQLE', 1, 'chkSelectedBulkAssignQLE')"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1, 'chkSelectedBulkAssignQLE')
+
+        Step14 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true)
+
+        Step3 As TestStep:
+            Description: ="Select('galQuoteLineItemsQLE', 2, 'chkSelectedBulkAssignQLE')"
+            Value: =Select('galQuoteLineItemsQLE', 2, 'chkSelectedBulkAssignQLE')
+
+        Step2 As TestStep:
+            Description: ="Set 'chkSelectedBulkAssignQLE'.Value to true"
+            Value: =SetProperty('chkSelectedBulkAssignQLE'.Value, true)
+
+        Step36 As TestStep:
+            Description: ="Select 'btnBulkAssignQLE'"
+            Value: =Select(btnBulkAssignQLE)
+
+        Step34 As TestStep:
+            Description: ="Select 'cmbItemGroupsBulkAssignQLE' to be ""Item Group created by Bulk Screen"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty(cmbItemGroupsBulkAssignQLE.SelectedItems, [{ ItemGroup: "Item Group created by Bulk Screen"}]);
+                SetProperty(cmbCustomerCategoriesBulkAssignQLE.SelectedItems, ["syngo Carbon"])
+
+        Step35 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyBulkAssignQLE'"
+            Screen: =Project Overview Screen
+            Value: =Select('btnOffCanvasApplyBulkAssignQLE')
+
+        Step39 As TestStep:
+            Description: ="Select row 1 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1)
+
+        Step41 As TestStep:
+            Description: ="Assert first ItemGroup to be ""Item Group created by Edit Screen"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "Item Group created by Edit Screen");
+                Assert(galQuoteLineItemsQLE.Selected.IsItemGroup)
+
+        Step40 As TestStep:
+            Description: ="Select row 2 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 2)
+
+        Step42 As TestStep:
+            Description: ="Assert is Quote with Comment ""Item Group created and assigned in Edit Screen"""
+            Value: |-
+                =Assert(galQuoteLineItemsQLE.Selected.Comment = "Item Group created and assigned in Edit Screen");
+                Assert(!galQuoteLineItemsQLE.Selected.IsItemGroup);
+
+        Step38 As TestStep:
+            Description: ="Select row 3 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3)
+
+        Step32 As TestStep:
+            Description: ="Assert is Quote with Comment ""Item Group Created by Settings Screen"""
+            Value: |-
+                =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "Item Group Created by Settings Screen");
+                Assert(galQuoteLineItemsQLE.Selected.IsItemGroup);
+
+        Step37 As TestStep:
+            Description: ="Select row 4 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 4)
+
+        Step43 As TestStep:
+            Description: ="Assert is Quote with Comment ""Item assigned by Edit Screen"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(galQuoteLineItemsQLE.Selected.Comment = "Item assigned by Edit Screen");
+                Assert(!galQuoteLineItemsQLE.Selected.IsItemGroup);
+
+        Step25 As TestStep:
+            Description: ="Select row 5 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 5)
+
+        Step31 As TestStep:
+            Description: ="Assert is Quote with Comment ""Item Group  created by Bulk Screen"""
+            Value: |-
+                =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "Item Group created by Bulk Screen");
+                Assert(galQuoteLineItemsQLE.Selected.IsItemGroup);
+
+        Step13 As TestStep:
+            Description: ="Select row 6 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 6)
+
+        Step4 As TestStep:
+            Description: ="Assert is Quote with Comment ""Item Assigned by Bulk"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(galQuoteLineItemsQLE.Selected.Comment = "Item Assigned by Bulk");
+                Assert(!galQuoteLineItemsQLE.Selected.IsItemGroup);
+
+        Step12 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step11 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step44 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_LMU_Item Group");
+
+    "'d1138669-90d0-4218-acda-7be4455edf62' As TestCase":
+        Description: =""
+        DisplayName: ="Order Items"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_LMU_Item Group Sorting");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_LMU_Item Group Sorting");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_LMU_Item Group Sorting",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Item Group Sorting",
+                        CustomerName: "LMU"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE');
+
+        Step6 As TestStep:
+            Description: ="Create Item in Group A for Position 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "A1");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [{ItemGroup: "A"}]);
+
+        Step80 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step8 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step9 As TestStep:
+            Description: ="Create Item in Group A for Position 3"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "A3");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "A")]);
+
+        Step10 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step11 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step12 As TestStep:
+            Description: ="Create Item in Group A for Position 2"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "A2");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "A")]);
+
+        Step13 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step14 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step16 As TestStep:
+            Description: ="Create Item in Group A for Position 4"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "A4");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "A")]);
+
+        Step17 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step18 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step19 As TestStep:
+            Description: ="Create Item in Group B for Position 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "B1");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [{ItemGroup: "B"}]);
+
+        Step20 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step21 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step22 As TestStep:
+            Description: ="Create Item in Group B for Position 3"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "B3");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "B")]);
+
+        Step23 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step24 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step25 As TestStep:
+            Description: ="Create Item in Group B for Position 2"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "B2");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "B")]);
+
+        Step26 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step27 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step28 As TestStep:
+            Description: ="Create Item in Group B for Position 4"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "B4");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "B")]);
+
+        Step29 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step30 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step31 As TestStep:
+            Description: ="Create Item in Group C for Position 3"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "C3");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [{ItemGroup: "C"}]);
+
+        Step32 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step33 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step34 As TestStep:
+            Description: ="Create Item in Group C for Position 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "C1");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "C")]);
+
+        Step35 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step36 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step37 As TestStep:
+            Description: ="Create Item in Group C for Position 2"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "C2");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "C")]);
+
+        Step38 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step39 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step40 As TestStep:
+            Description: ="Create Item in Group D for Position 2"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "D2");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [{ItemGroup: "D"}]);
+
+        Step41 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step42 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step43 As TestStep:
+            Description: ="Create Item in Group D for Position 3"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "D3");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "D")]);
+
+        Step44 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step45 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step46 As TestStep:
+            Description: ="Create Item in Group D for Position 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "D1");
+                SetProperty(cmbItemGroupQLE.SelectedItems, [LookUp(colItemGroups, ItemGroup = "D")]);
+
+        Step47 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step69 As TestStep:
+            Description: ="Select A3"
+            Screen: =Quote Line Edit Screen
+            Value: =Select(galQuoteLineItemsQLE, 3)
+
+        Step84 As TestStep:
+            Description: ="Select 'btnIconButtonMoveDown'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveDown')
+
+        Step85 As TestStep:
+            Description: ="Select B2"
+            Screen: =Quote Line Edit Screen
+            Value: =Select(galQuoteLineItemsQLE, 9)
+
+        Step87 As TestStep:
+            Description: ="Select 'btnIconButtonMoveUp'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveUp')
+
+        Step88 As TestStep:
+            Description: ="Select C3"
+            Screen: =Quote Line Edit Screen
+            Value: =Select(galQuoteLineItemsQLE, 12)
+
+        Step89 As TestStep:
+            Description: ="Select 'btnIconButtonMoveBottom'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveBottom')
+
+        Step90 As TestStep:
+            Description: ="Select D1"
+            Screen: =Quote Line Edit Screen
+            Value: =Select(galQuoteLineItemsQLE, 18)
+
+        Step91 As TestStep:
+            Description: ="Select 'btnIconButtonMoveTop'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveTop')
+
+        Step92 As TestStep:
+            Description: ="Select row 2 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 2)
+
+        Step81 As TestStep:
+            Description: ="Assert A1"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "A1")
+
+        Step93 As TestStep:
+            Description: ="Select row 3 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3)
+
+        Step82 As TestStep:
+            Description: ="Assert A2"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "A2")
+
+        Step94 As TestStep:
+            Description: ="Select row 4 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 4)
+
+        Step52 As TestStep:
+            Description: ="Assert A3"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "A3")
+
+        Step95 As TestStep:
+            Description: ="Select row 5 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 5)
+
+        Step66 As TestStep:
+            Description: ="Assert A4"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "A4")
+
+        Step96 As TestStep:
+            Description: ="Select row 7 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 7)
+
+        Step64 As TestStep:
+            Description: ="Assert B1"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "B1")
+
+        Step97 As TestStep:
+            Description: ="Select row 8 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 8)
+
+        Step65 As TestStep:
+            Description: ="Assert B2"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "B2")
+
+        Step98 As TestStep:
+            Description: ="Select row 9 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 9)
+
+        Step4 As TestStep:
+            Description: ="Assert B3"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "B3")
+
+        Step99 As TestStep:
+            Description: ="Select row 10 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 10)
+
+        Step63 As TestStep:
+            Description: ="Assert B4"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "B4")
+
+        Step100 As TestStep:
+            Description: ="Select row 12 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 12)
+
+        Step62 As TestStep:
+            Description: ="Assert C1"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "C1")
+
+        Step101 As TestStep:
+            Description: ="Select row 13 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 13)
+
+        Step48 As TestStep:
+            Description: ="Assert C2"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "C2")
+
+        Step67 As TestStep:
+            Description: ="Select row 14 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 14)
+
+        Step61 As TestStep:
+            Description: ="Assert C3"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "C3")
+
+        Step86 As TestStep:
+            Description: ="Select row 16 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 16)
+
+        Step3 As TestStep:
+            Description: ="Assert D1"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "D1")
+
+        Step70 As TestStep:
+            Description: ="Select row 17 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 17)
+
+        Step59 As TestStep:
+            Description: ="Assert D2"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "D2")
+
+        Step71 As TestStep:
+            Description: ="Select row 18 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 18)
+
+        Step60 As TestStep:
+            Description: ="Assert D3"
+            Value: =Assert(galQuoteLineItemsQLE.Selected.Comment = "D3")
+
+        Step72 As TestStep:
+            Description: ="Select 'lblTableItemGroupQLE' in row 15 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 15, 'lblTableItemGroupQLE')
+
+        Step50 As TestStep:
+            Description: ="Select 'btnIconButtonMoveTop'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveTop')
+
+        Step73 As TestStep:
+            Description: ="Select 'lblTableItemGroupQLE' in row 5 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 5, 'lblTableItemGroupQLE')
+
+        Step74 As TestStep:
+            Description: ="Select 'btnIconButtonMoveBottom'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveBottom')
+
+        Step68 As TestStep:
+            Description: ="Select 'lblTableItemGroupQLE' in row 5 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 5, 'lblTableItemGroupQLE')
+
+        Step75 As TestStep:
+            Description: ="Select 'btnIconButtonMoveDown'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveDown')
+
+        Step76 As TestStep:
+            Description: ="Select row 1 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1)
+
+        Step58 As TestStep:
+            Description: ="Assert D"
+            Value: =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "D")
+
+        Step77 As TestStep:
+            Description: ="Select row 5 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 5)
+
+        Step57 As TestStep:
+            Description: ="Assert C"
+            Value: =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "C")
+
+        Step78 As TestStep:
+            Description: ="Select row 9 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 9)
+
+        Step56 As TestStep:
+            Description: ="Assert B"
+            Value: =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "B")
+
+        Step49 As TestStep:
+            Description: ="Select row 14 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 14)
+
+        Step55 As TestStep:
+            Description: ="Assert A"
+            Value: =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "A")
+
+        Step79 As TestStep:
+            Description: ="Select 'btnIconButtonMoveUp'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveUp')
+
+        Step83 As TestStep:
+            Description: ="Select row 9 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 9)
+
+        Step53 As TestStep:
+            Description: ="Assert A"
+            Value: =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "A")
+
+        Step54 As TestStep:
+            Description: ="Select row 14 in 'galQuoteLineItemsQLE'"
+            Value: =Select('galQuoteLineItemsQLE', 14)
+
+        Step51 As TestStep:
+            Description: ="Assert B"
+            Value: =Assert(LookUp(colItemGroups, GUID = galQuoteLineItemsQLE.Selected.ItemGroup).ItemGroup = "B")
+
+        Step15 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step7 As TestStep:
+            Description: ="Select 'btnDiscardNotSavedItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step2 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_LMU_Item Group Sorting");
+

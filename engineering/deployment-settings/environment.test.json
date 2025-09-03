@@ -1,0 +1,419 @@
+{
+    "EnvironmentVariables":  [
+                                 {
+                                     "SchemaName":  "quoteng_BIDObjectID",
+                                     "Value":  "6b8f3b6f-7653-488d-abfa-5aaa13eb3484",
+                                     "Name":  {
+                                                  "Default":  "BIDObjectID",
+                                                  "ByLcid":  {
+                                                                 "1033":  "BIDObjectID"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information",
+                                                         "ByLcid":  {
+                                                                        "1033":  "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information"
+                                                                    }
+                                                     },
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_CPQEnvironments",
+                                     "Value":  "[{\"Name\": \"CPQ3-PROD\", \"URL\": \"https://cpq3-prod.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-UAT NAM\", \"URL\": \"https://cpq3-uat-nam.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-UAT\", \"URL\": \"https://cpq3-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-DEV\", \"URL\": \"https://cpq3-dev.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ22_CS_UAT\", \"URL\": \"https://cpq22-cs-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ214-UAT\", \"URL\": \"https://cpq214-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ252-UAT\", \"URL\": \"https://cpq252-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}]",
+                                     "DefaultValue":  "[{\"Name\": \"CPQ3-PROD\", \"URL\": \"https://cpq3-prod.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-UAT NAM\", \"URL\": \"https://cpq3-uat-nam.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-UAT\", \"URL\": \"https://cpq3-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-DEV\", \"URL\": \"https://cpq3-dev.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ22_CS_UAT\", \"URL\": \"https://cpq22-cs-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ214-UAT\", \"URL\": \"https://cpq214-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ252-UAT\", \"URL\": \"https://cpq252-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}]",
+                                     "Name":  {
+                                                  "Default":  "CPQEnvironments",
+                                                  "ByLcid":  {
+                                                                 "1033":  "CPQEnvironments"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "A collection of CPQ Servers that are in use",
+                                                         "ByLcid":  {
+                                                                        "1033":  "A collection of CPQ Servers that are in use"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_FIObjectID",
+                                     "Value":  "68065430-b37f-4928-8e06-e5e707c2b7a1",
+                                     "Name":  {
+                                                  "Default":  "FIObjectID",
+                                                  "ByLcid":  {
+                                                                 "1033":  "FIObjectID"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information",
+                                                         "ByLcid":  {
+                                                                        "1033":  "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information"
+                                                                    }
+                                                     },
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_QuoteMenuTable",
+                                     "Value":  "MenuTable",
+                                     "DefaultValue":  "MenuTable",
+                                     "Name":  {
+                                                  "Default":  "QuoteMenuTable",
+                                                  "ByLcid":  {
+                                                                 "1033":  "QuoteMenuTable"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The table name of the meta data on the Menu worksheet.",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The table name of the meta data on the Menu worksheet."
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_QuoteMetaCountryTableName",
+                                     "Value":  "MetaCountry",
+                                     "DefaultValue":  "MetaCountry",
+                                     "Name":  {
+                                                  "Default":  "QuoteMetaCountryTableName",
+                                                  "ByLcid":  {
+                                                                 "1033":  "QuoteMetaCountryTableName"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The Name of the Country Table inside the Template Quote",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The Name of the Country Table inside the Template Quote"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_QuoteMetaRegionSpecificCodeGroupTable",
+                                     "Value":  "MetaRegionSpecificCodeGroup",
+                                     "DefaultValue":  "MetaRegionSpecificCodeGroup",
+                                     "Name":  {
+                                                  "Default":  "QuoteMetaRegionSpecificCodeGroupTable",
+                                                  "ByLcid":  {
+                                                                 "1033":  "QuoteMetaRegionSpecificCodeGroupTable"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "Some products have different prices depending on the region, this table contains some of relevant values for that calculation",
+                                                         "ByLcid":  {
+                                                                        "1033":  "Some products have different prices depending on the region, this table contains some of relevant values for that calculation"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_QuoteMetaRegionSpecificMaterialPricingGroupTable",
+                                     "Value":  "MetaRegionSpecificMaterialPricingGroup",
+                                     "DefaultValue":  "MetaRegionSpecificMaterialPricingGroup",
+                                     "Name":  {
+                                                  "Default":  "QuoteMetaRegionSpecificMaterialPricingGroupTable",
+                                                  "ByLcid":  {
+                                                                 "1033":  "QuoteMetaRegionSpecificMaterialPricingGroupTable"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "Some products have region specific prices. This table contains information that is relevant to determine if this product is one of them.",
+                                                         "ByLcid":  {
+                                                                        "1033":  "Some products have region specific prices. This table contains information that is relevant to determine if this product is one of them."
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_QuotePricebookTable",
+                                     "Value":  "PriceBookTable",
+                                     "DefaultValue":  "PriceBookTable",
+                                     "Name":  {
+                                                  "Default":  "QuotePricebookTable",
+                                                  "ByLcid":  {
+                                                                 "1033":  "QuotePricebookTable"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The table name of the Pricebook inside the quote",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The table name of the Pricebook inside the quote"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_QuoteProjectTableName",
+                                     "Value":  "Projekttabelle",
+                                     "DefaultValue":  "Projekttabelle",
+                                     "Name":  {
+                                                  "Default":  "QuoteProjectTableName",
+                                                  "ByLcid":  {
+                                                                 "1033":  "QuoteProjectTableName"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The excel table name of the quote line items",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The excel table name of the quote line items"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_RootFolder",
+                                     "Value":  "/test/Projectquote/Storage",
+                                     "Name":  {
+                                                  "Default":  "RootFolder",
+                                                  "ByLcid":  {
+                                                                 "1033":  "RootFolder"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_RootFolderPrefix",
+                                     "Value":  "/TEST_STORAGE",
+                                     "Name":  {
+                                                  "Default":  "RootFolderPrefix",
+                                                  "ByLcid":  {
+                                                                 "1033":  "RootFolderPrefix"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The folder path that is required by some modules (i.e. usually \"/Shared Documents\" in MS Teams based SharePoint folders)",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The folder path that is required by some modules (i.e. usually \"/Shared Documents\" in MS Teams based SharePoint folders)"
+                                                                    }
+                                                     },
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_RootFolderPrefixSharePointRelUrl",
+                                     "Value":  "/sites/SHS-DA-quotingNextGen",
+                                     "Name":  {
+                                                  "Default":  "RootFolderPrefixSharePointRelUrl",
+                                                  "ByLcid":  {
+                                                                 "1033":  "RootFolderPrefixSharePointRelUrl"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The Prefix for the \"GetFolderByServerRelativeUrl\" API function e.g. \"/teams/SHSProjectquoteNextGen-Dev/\"",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The Prefix for the \"GetFolderByServerRelativeUrl\" API function e.g. \"/teams/SHSProjectquoteNextGen-Dev/\""
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePoint",
+                                     "Value":  "https://healthineers.sharepoint.com/sites/SHS-DA-quotingNextGen",
+                                     "Name":  {
+                                                  "Default":  "SharePoint",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePoint"
+                                                             }
+                                              },
+                                     "TypeId":  100000004,
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePointCountryListId",
+                                     "Value":  "bebb935d-58ef-40e4-b17b-447b52b2e31b",
+                                     "Name":  {
+                                                  "Default":  "SharePointCountryListId",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePointCountryListId"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The id of the List called \"Country Reference Data\"",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The id of the List called \"Country Reference Data\""
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePointDriveId",
+                                     "Value":  "b!mMxBFyI4gEeEDYgR871Y0knXiXvtaglOuZvTm5PZnM-W5eAU4rBQT7qhVoeN-ZLK",
+                                     "Name":  {
+                                                  "Default":  "SharePointDriveId",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePointDriveId"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "DriveId of the SharePoint that contains the RootFolder",
+                                                         "ByLcid":  {
+                                                                        "1033":  "DriveId of the SharePoint that contains the RootFolder"
+                                                                    }
+                                                     },
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePointListId",
+                                     "Value":  "14e0e596-b0e2-4f50-baa1-56878df992ca",
+                                     "Name":  {
+                                                  "Default":  "SharePointListId",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePointListId"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The tableId/listId that contains the RootFolder.",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The tableId/listId that contains the RootFolder."
+                                                                    }
+                                                     },
+                                     "IsRequired":  true
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePointRegionListId",
+                                     "Value":  "862c7f1d-3894-4cc5-b404-bb35f7e8c81f",
+                                     "Name":  {
+                                                  "Default":  "SharePointRegionListId",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePointRegionListId"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The id of the List called \"Region Reference Data\"",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The id of the List called \"Region Reference Data\""
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePointUserRegionPermissionListId",
+                                     "Value":  "017b41d4-3d5d-4df9-93c3-fb40491478e6",
+                                     "Name":  {
+                                                  "Default":  "SharePointUserRegionPermissionListId",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePointUserRegionPermissionListId"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The id of the List called \"Region-Permissions\"",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The id of the List called \"Region-Permissions\""
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_SharePointZoneListId",
+                                     "Value":  "f9456486-98d2-496a-af02-acaba69d57c8",
+                                     "Name":  {
+                                                  "Default":  "SharePointZoneListId",
+                                                  "ByLcid":  {
+                                                                 "1033":  "SharePointZoneListId"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The id of the List called \"Zone Reference Data\"",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The id of the List called \"Zone Reference Data\""
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_TableRules",
+                                     "Value":  "[{\"table\":\"Projekttabelle\",\"allowInGenericFlow\":false,\"filter\":{\"bid\":{\"deny\":[\"needed Sales Margin\",\"choose CM / discount\"]},\"tss\":{\"deny\":[\"needed Sales Margin\",\"choose CM / discount\"]}}},{\"table\":\"PriceBookTable\",\"allowInGenericFlow\":false}]",
+                                     "DefaultValue":  "[{\"table\":\"Projekttabelle\",\"allowInGenericFlow\":false,\"filter\":{\"bid\":{\"deny\":[\"needed Sales Margin\",\"choose CM / discount\"]},\"tss\":{\"deny\":[\"needed Sales Margin\",\"choose CM / discount\"]}}},{\"table\":\"PriceBookTable\",\"allowInGenericFlow\":false}, {\"table\":\"Summary\",\"allowInGenericFlow\":false,\"filter\":{\"bid\":{\"deny\":[\"HQ\",\"World\"]}}}]",
+                                     "Name":  {
+                                                  "Default":  "TableRules",
+                                                  "ByLcid":  {
+                                                                 "1033":  "TableRules"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "Rules what table can be accessed by the generic table workflow and what column limitation exists",
+                                                         "ByLcid":  {
+                                                                        "1033":  "Rules what table can be accessed by the generic table workflow and what column limitation exists"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_TemplateQuoteName",
+                                     "Value":  "quote.xlsx",
+                                     "DefaultValue":  "quote.xlsx",
+                                     "Name":  {
+                                                  "Default":  "TemplateQuoteName",
+                                                  "ByLcid":  {
+                                                                 "1033":  "TemplateQuoteName"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "The name of the Template Quote in the template Directory",
+                                                         "ByLcid":  {
+                                                                        "1033":  "The name of the Template Quote in the template Directory"
+                                                                    }
+                                                     },
+                                     "IsRequired":  false
+                                 },
+                                 {
+                                     "SchemaName":  "quoteng_TSSObjectID",
+                                     "Value":  "0a14129d-d1a6-4beb-a945-7633a845ea05",
+                                     "Name":  {
+                                                  "Default":  "TSSObjectID",
+                                                  "ByLcid":  {
+                                                                 "1033":  "TSSObjectID"
+                                                             }
+                                              },
+                                     "TypeId":  100000000,
+                                     "Description":  {
+                                                         "Default":  "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information",
+                                                         "ByLcid":  {
+                                                                        "1033":  "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information"
+                                                                    }
+                                                     },
+                                     "IsRequired":  true
+                                 }
+                             ],
+    "ConnectionReferences":  [
+                                 {
+                                     "LogicalName":  "quoteng_sharedexcelonlinebusiness_ede6f",
+                                     "ConnectionId":  "0c5661beef1e4b5e85f1ea434338cb3c",
+                                     "ConnectorId":  "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness"
+                                 },
+                                 {
+                                     "LogicalName":  "quoteng_sharedoffice365groups_98745",
+                                     "ConnectionId":  "1329eeda74594dc0b0862b623ac1db3f",
+                                     "ConnectorId":  "/providers/Microsoft.PowerApps/apis/shared_office365groups"
+                                 },
+                                 {
+                                     "LogicalName":  "quoteng_sharedsharepointonline_bddd2",
+                                     "ConnectionId":  "aa060fc7ef6f4e7b92cc42f5ca302beb",
+                                     "ConnectorId":  "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                 },
+                                 {
+                                     "LogicalName":  "quoteng_sharedoffice365users_8da90",
+                                     "ConnectionId":  "9e3c18d455e642328fca53a1e2d0fe70",
+                                     "ConnectorId":  "/providers/Microsoft.PowerApps/apis/shared_office365users"
+                                 }
+                             ]
+}

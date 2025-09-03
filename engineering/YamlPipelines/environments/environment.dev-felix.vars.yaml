@@ -1,0 +1,5 @@
+variables:
+- name: ServiceConnection
+  value: 'Felix-DevConnection'
+- name: EnvironmentUrl
+  value: 'https://orgb9f60fb7.crm4.dynamics.com'

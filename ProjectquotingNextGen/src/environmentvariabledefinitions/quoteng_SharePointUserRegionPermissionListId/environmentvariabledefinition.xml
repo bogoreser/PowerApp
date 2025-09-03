@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="quoteng_SharePointUserRegionPermissionListId">
+  <description default="The id of the List called &quot;Region-Permissions&quot;">
+    <label description="The id of the List called &quot;Region-Permissions&quot;" languagecode="1033" />
+  </description>
+  <displayname default="SharePointUserRegionPermissionListId">
+    <label description="SharePointUserRegionPermissionListId" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

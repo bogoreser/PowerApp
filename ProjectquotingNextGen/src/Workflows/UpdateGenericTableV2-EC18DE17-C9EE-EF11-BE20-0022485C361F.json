@@ -1,0 +1,230 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "{  \"table\": \"tableName\",  \"keyField\": \"InternalItemId\",  \"body\": [    {      \"type\": \"add\",      \"data\" : {        \"InternalItemId\": \"a8096bc7-edeb-46ff-ab99-0a9fb200edb0\",        \"Art_x002e_-No_x002e_\": \"12345\",        \"QTY\": \"3\"       }    },    {      \"type\": \"delete\",      \"key\": \"23b5969e-fd80-4daf-a5c2-8f8e529e4013\"    },    {      \"type\": \"modify\",      \"key\": \"cda26785-15d7-4a80-9714-80a25c4b0cef\",      \"data\": {        \"Art_x002e_-No_x002e_\": \"999\",        \"QTY\": \"2\"      }    }  ]}",
+                  "title": "data",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "Please enter your input",
+                  "title": "projectname",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "quote.xlsx",
+                  "title": "quotename",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "boolean": {
+                  "description": "Please select yes or no",
+                  "title": "mustWaitForDataToPersist",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "boolean"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "984e79cd-db0b-4650-b185-12a9e8f44de2"
+          }
+        }
+      },
+      "actions": {
+        "Parse_JSON": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@triggerBody()?['text']",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "table": {
+                  "type": "string"
+                },
+                "keyField": {
+                  "type": "string"
+                },
+                "operations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "key": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a2b073b9-8b36-4460-ad57-460932d4712d"
+          }
+        },
+        "Run_a_Child_Flow_-_Get_Table_Deny_List": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "53672881-1b21-f011-9989-6045bd171924"
+            },
+            "body": {
+              "text": "@triggerOutputs()['headers']['x-ms-user-email']",
+              "text_1": "@body('Parse_JSON')?['table']"
+            }
+          },
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Get_Table_Deny_List')?['allowingenericworkflow']",
+                  "@true"
+                ]
+              },
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Get_Table_Deny_List')?['result']",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Respond_to_a_Power_App_or_flow": {
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "title": "success",
+                      "x-ms-dynamically-added": true,
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": {}
+                },
+                "statusCode": 200,
+                "body": {
+                  "success": "@or(\r\n  equals(body('Run_a_Child_Flow_-_Write_Data')?['success'], 'True'),\r\n  equals(body('Run_a_Child_Flow_-_Write_Data')?['success'], 'true'),\r\n  equals(body('Run_a_Child_Flow_-_Write_Data')?['success'], true)\r\n)"
+                }
+              },
+              "runAfter": {
+                "Run_a_Child_Flow_-_Write_Data": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f519ed92-4ced-440c-a0e3-4774063bebf0"
+              }
+            },
+            "Run_a_Child_Flow_-_Write_Data": {
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "7caaaf92-b561-f011-bec1-7ced8d02d6bf"
+                },
+                "body": {
+                  "text": "@triggerBody()?['text']",
+                  "text_1": "@triggerBody()?['text_1']",
+                  "text_2": "@triggerBody()?['text_2']",
+                  "text_3": "@body('Run_a_Child_Flow_-_Get_Table_Deny_List')?['denylist']",
+                  "boolean": "@triggerBody()?['boolean']"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Respond_to_a_Power_App_or_flow_1-copy": {
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "title": "success",
+                        "x-ms-dynamically-added": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": {}
+                  },
+                  "statusCode": 200,
+                  "body": {
+                    "success": "@false"
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "1b8baa96-e375-4f21-9441-8ade37d702e3"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow_-_Get_Table_Deny_List": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

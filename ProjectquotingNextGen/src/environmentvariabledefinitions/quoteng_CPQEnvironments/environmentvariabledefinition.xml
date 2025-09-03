@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_CPQEnvironments">
+  <defaultvalue>[{"Name": "CPQ3-PROD", "URL": "https://cpq3-prod.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}, {"Name": "CPQ3-UAT NAM", "URL": "https://cpq3-uat-nam.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}, {"Name": "CPQ3-UAT", "URL": "https://cpq3-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}, {"Name": "CPQ3-DEV", "URL": "https://cpq3-dev.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}, {"Name": "CPQ22_CS_UAT", "URL": "https://cpq22-cs-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}, {"Name": "CPQ214-UAT", "URL": "https://cpq214-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}, {"Name": "CPQ252-UAT", "URL": "https://cpq252-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber="}]</defaultvalue>
+  <description default="A collection of CPQ Servers that are in use">
+    <label description="A collection of CPQ Servers that are in use" languagecode="1033" />
+  </description>
+  <displayname default="CPQEnvironments">
+    <label description="CPQEnvironments" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

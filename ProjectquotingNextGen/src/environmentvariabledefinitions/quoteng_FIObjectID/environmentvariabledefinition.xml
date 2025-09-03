@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="quoteng_FIObjectID">
+  <description default="Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information">
+    <label description="Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information" languagecode="1033" />
+  </description>
+  <displayname default="FIObjectID">
+    <label description="FIObjectID" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

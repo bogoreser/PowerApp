@@ -1,0 +1,1258 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Quote Line Edit Loading Screen:
+    Properties:
+      Fill: =gblAppTheming.screen_BgColor
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |
+        =UpdateContext(
+            {
+                locLoadingAttemptFinished: false,
+                locLoadingFinished: false,
+                locLoadedQuote: "loading",
+                locLoadedPriceBook: "loading",
+                locLoadedCodesManual: "loading",
+                locLoadedStaticPortfolioElements: "loading",
+                locLoadedDynamicPortfolioElements: "loading",
+                locLoadedPortfolioElementsSuffix: "loading",
+                locLoadedPortfolioElements: "loading",
+                locLoadedOptions: "loading",
+                locLoadedOptionsEnabled: "loading",
+                locLoadedItemGroups: "loading",
+                locLoadedMenuProperties: "loading",
+                locLoadedSummaryProperties: "loading"
+            }
+        );
+        ClearCollect(
+            colCUD,
+            {
+                type: "",
+                key: "",
+                data: {
+                    GUID: "",
+                    Order: 0,
+                    'Art_x002e_-No_x002e_': "",
+                    QTY: "",
+                    'Customer Categories': "",
+                    'Portfolio Element': "",
+                    Option: "",
+                    Comment: "",
+                    'Codes - manual': "",
+                    'Single Costs': "",
+                    'individual CRP (prio 1)': "",
+                    'group CRP (prio 2)': "",
+                    'needed Sales Margin': "",
+                    'choose CM / discount': "",
+                    ItemGroup: "",
+                    IsItemGroup: false
+                }
+            }
+        );
+        Clear(colCUD);
+        ClearCollect(
+            colItemGroupsCUD,
+            {
+                type: "",
+                key: "",
+                data: {
+                    GUID: "",
+                    Order: 0,
+                    ItemGroup: ""
+                }
+            }
+        );
+        Clear(colItemGroupsCUD);
+        ClearCollect(
+            colUpdateOptions,
+            {
+                type: "",
+                key: "",
+                data: {
+                    GUID: "",
+                    'Options': ""
+                }
+            }
+        );
+        Clear(colUpdateOptions);
+        ClearCollect(
+            colUpdatePortfolioElements,
+            {
+                type: "",
+                key: "",
+                data: {
+                    'Portfolio Element Nr_x002e_': "",
+                    'Portfolio Element Name': ""
+                }
+            }
+        );
+        Clear(colUpdatePortfolioElements);
+        ClearCollect(
+            colSummaryProperty,
+            {
+                type: "modify",
+                key: "",
+                data: {'Summary Property': ""}
+            }
+        );
+        Clear(colSummaryProperty);
+        Reset(chkEnableOptions);
+        // This launches the actual loading of the data
+        Select(btnLoadQLELoading);
+    Children:
+      - conMainQLELoading:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Max(App.Height, App.DesignHeight)
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =App.Width
+          Children:
+            - conScreenHeaderRoleLoading:
+                Control: GroupContainer@1.3.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: |-
+                    =If(
+                        IsBID,
+                        gblAppTheming.headerColor_BID,
+                        If(
+                            IsTSS,
+                            gblAppTheming.headerColor_TSS,
+                            If(
+                                IsFI,
+                                gblAppTheming.headerColor_FI,
+                                gblAppTheming.headerColor_Default
+                            )
+                        )
+                    )
+                  FillPortions: =0
+                  Height: =gblAppTheming.headerScreenHeight + gblAppTheming.headerScreenRoleHeight
+                  LayoutDirection: =LayoutDirection.Vertical
+                  X: =40
+                  Y: =40
+                Children:
+                  - conScreenHeaderQLELoading:
+                      Control: GroupContainer@1.3.0
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Fill: =gblAppTheming.headerColor_Default
+                        FillPortions: =0
+                        Height: =gblAppTheming.headerScreenHeight
+                        Width: =Parent.Width
+                        X: =40
+                        Y: =40
+                      Children:
+                        - lblScreenCaptionQLELoading:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =gblAppTheming.Caption_FontColor
+                              FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                              Font: =gblAppTheming.Caption_Font
+                              FontWeight: =gblAppTheming.Caption_FontWeight
+                              Height: =Parent.Height
+                              Italic: =gblAppTheming.Caption_Italic
+                              PaddingBottom: =0
+                              PaddingLeft: '=0   '
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =gblAppTheming.Caption_FontSize
+                              TabIndex: =gblAppTheming.NoTabIndex
+                              Text: ="Loading " & gblSelectedProjectDetail.CustomerName & " - " & gblSelectedProjectDetail.ProjectName & " " & If(!locLoadingAttemptFinished, "...", If(locLoadingFailed, "failed", "finished"))
+                              Underline: =gblAppTheming.Caption_Underline
+                              Width: =Parent.Width
+                        - conScreenHeaderElementsQLELoading:
+                            Control: GroupContainer@1.3.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(0,0,0,0)
+                              Height: =Parent.Height
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =1
+                              PaddingLeft: =15
+                              PaddingRight: =15
+                              Width: =Parent.Width
+                            Children:
+                              - icoLogo_QLELoading:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    BorderColor: =gblAppTheming.img_FocusColor
+                                    Height: =80
+                                    Image: =logo_rgb
+                                    OnSelect: =
+                                    PaddingRight: =0.00
+                                    PaddingTop: =0.00
+                                    TabIndex: =gblAppTheming.NoTabIndex
+                                    Width: =141.50
+                                    X: =14.82
+                              - icoBackQLELoading:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 18, 107, 1)
+                                    Color: =gblAppTheming.ico1_Color
+                                    Height: =32
+                                    Icon: =Icon.BackArrow
+                                    OnSelect: =Navigate('Project Overview Screen')
+                                    TabIndex: =0
+                                    Visible: =locLoadingFailed
+                                    Width: =32
+                                    X: =59
+                                    Y: =23
+                              - conUserProfileLoading:
+                                  Control: GroupContainer@1.3.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.End
+                                    LayoutMinWidth: =500
+                                    PaddingTop: =15
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conUserInformationLoading:
+                                        Control: GroupContainer@1.3.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Start
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =lblUsernameLoading.Height + lblUserRoleLoading.Height + 5
+                                          LayoutAlignItems: =LayoutAlignItems.End
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          PaddingRight: =5
+                                          PaddingTop: =5
+                                          Width: =250
+                                        Children:
+                                          - lblUsernameLoading:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Align: =Align.Right
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                                Font: =Font.'Open Sans'
+                                                Height: =25
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =11
+                                                TabIndex: =gblAppTheming.NoTabIndex
+                                                Text: =User().FullName
+                                                Width: =Parent.Width
+                                          - lblUserRoleLoading:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Align: =Align.Right
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                                                Font: =Font.'Open Sans'
+                                                Height: =25
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =11
+                                                TabIndex: =gblAppTheming.NoTabIndex
+                                                Text: |-
+                                                  ="Role: " & Concat(colActiveRoles, Value, " & ")
+                                                Width: =Parent.Width
+                                    - imgProfilePictureLoading:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          BorderColor: =RGBA(0, 18, 107, 1)
+                                          Height: =50
+                                          Image: =User().Image
+                                          RadiusBottomLeft: =100
+                                          RadiusBottomRight: =100
+                                          RadiusTopLeft: =100
+                                          RadiusTopRight: =100
+                                          TabIndex: =gblAppTheming.NoTabIndex
+                                          Width: =50
+            - conBodyQLELoading:
+                Control: GroupContainer@1.3.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =5
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinWidth: =0
+                  PaddingBottom: =80
+                Children:
+                  - conLoadingQLELoading:
+                      Control: GroupContainer@1.3.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =40
+                      Children:
+                        - spiQLELoading:
+                            Control: Spinner@1.4.6
+                            Properties:
+                              Height: =40
+                              SpinnerColor: =gblAppTheming.spinner_ColorBold
+                              TrackColor: =gblAppTheming.spinner_ColorTrack
+                              Visible: =!locLoadingFinished && !locLoadingFailed
+                              Width: =40
+                  - lblLoadingMessageQLELoading:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =gblAppTheming.lbl_BorderColor
+                        Color: =gblAppTheming.lbl_FontColor
+                        DisabledColor: =gblAppTheming.lbl_DisabledFontColor
+                        FillPortions: =1
+                        FocusedBorderThickness: =gblAppTheming.NoFocusedBorderThickness
+                        Font: =gblAppTheming.Font
+                        FontWeight: =gblAppTheming.lbl_FontWeight
+                        Height: =gblAppTheming.lbl_Height
+                        LayoutMinHeight: =60
+                        LineHeight: =gblAppTheming.lbl_LineHeight
+                        PaddingTop: =20
+                        Size: =gblAppTheming.lbl_FontSize
+                        TabIndex: =gblAppTheming.NoTabIndex
+                        Text: |-
+                          =If(!IsBlank(locLoadedQuote), "Quotes: " & locLoadedQuote & Char(13)) &
+                          If(!IsBlank(locLoadedPriceBook), "Price Book: " & locLoadedPriceBook & Char(13)) &
+                          If(!IsBlank(locLoadedCodesManual), "Codes Manual: " & locLoadedCodesManual & Char(13)) &
+                          If(!IsBlank(locLoadedStaticPortfolioElements), "Static Portfolio Element Dropdowns: " & locLoadedStaticPortfolioElements & Char(13)) &
+                          If(!IsBlank(locLoadedItemGroups), "Item Groups: " & locLoadedItemGroups & Char(13)) &
+                          If(!IsBlank(locLoadedDynamicPortfolioElements), "Portfolio Element Dropdown: " & locLoadedDynamicPortfolioElements & Char(13)) &
+                          If(!IsBlank(locLoadedPortfolioElements), "Portfolio Element Table: " & locLoadedPortfolioElements & Char(13)) &
+                          If(!IsBlank(locLoadedPortfolioElementsSuffix), "Portfolio Element Suffix Table: " & locLoadedPortfolioElementsSuffix & Char(13)) &
+                          If(!IsBlank(locLoadedOptions), "Options: " & locLoadedOptions & Char(13)) &
+                          If(!IsBlank(locLoadedOptionsEnabled), "Options-Enabled: " & locLoadedOptionsEnabled & Char(13)) &
+                          If(!IsBlank(locLoadedMenuProperties), "Menu Properties: " & locLoadedMenuProperties & Char(13)) &
+                          If(And(!IsBlank(locLoadedSummaryProperties)), "Summary Properties: " & locLoadedSummaryProperties)
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =440
+                        X: =794
+                        Y: =134
+                  - btnLoadQLELoading:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                        BorderThickness: =gblAppTheming.btn_BorderThickness
+                        Color: =gblAppTheming.btnPrimary_FontColor
+                        DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                        DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                        DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                        DisplayMode: =If(!locLoadingAttemptFinished && locLoadingFinished, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =gblAppTheming.btnPrimary_Fill
+                        FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                        Font: =gblAppTheming.btn_Font
+                        FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                        Height: =gblAppTheming.btn_Height
+                        HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                        HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                        HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                        OnSelect: |
+                          =UpdateContext(
+                              {
+                                  locLoadingFailed: false,
+                                  locLoadingAttemptFinished: false
+                              }
+                          );
+                          Concurrent(
+                              If(
+                                  Not(IsBlank(locLoadedQuote)),
+                                  With(
+                                      {DisplayName: "Quotes"},
+                                      Clear(colQuoteRowsUnindexed);
+                                      UpdateContext(
+                                          {
+                                              locLoadedQuote: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetQuoteData.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colQuoteRowsUnindexed,
+                                                                  SortByColumns(
+                                                                      Filter(
+                                                                          ForAll(
+                                                                              Table(ParseJSON(Flow.result)),
+                                                                              {
+                                                                                  GUID: Text(Value.GUID),
+                                                                                  CPQNr: Text(Value.CPQNr),
+                                                                                  CPQRev: Value(Value.CPQRev, "en-US"),
+                                                                                  ArticalNo: Text(Value.'Art_x002e_-No_x002e_'),
+                                                                                  QTY: Value(
+                                                                                      Value.QTY,
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  CustomerCategories: Text(Value.'Customer Categories'),
+                                                                                  PortfolioElement: Text(Value.'Portfolio Element'),
+                                                                                  Option: Text(Value.Option),
+                                                                                  Comment: Text(Value.Comment),
+                                                                                  CodeManual: Text(Value.'Codes - manual'),
+                                                                                  SingleCosts: Value(
+                                                                                      Value.'Single Costs',
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  IndividualCRPPrioOne: Value(
+                                                                                      Value.'individual CRP (prio 1)',
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  GroupCRPPrioTwo: Text(Value.'group CRP (prio 2)'),
+                                                                                  NeededSalesMargin: Value(
+                                                                                      Value.'needed Sales Margin',
+                                                                                      "en-US"
+                                                                                  ) * 100,
+                                                                                  ChooseCMOrDiscount: Text(Value.'choose CM / discount'),
+                                                                                  Order: Value(
+                                                                                      Value.Order,
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  ItemGroup: Text(Value.ItemGroup),
+                                                                                  ItemGroupOrder: Value(
+                                                                                      Value.ItemGroupOrder,
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  IsItemGroup: Boolean(Text(Value.IsItemGroup)) || Boolean(Value.IsItemGroup),
+                                                                                  Discount: Value(
+                                                                                      Value.'Discount %',
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  TP: Value(
+                                                                                      Value.TP,
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  CRP: Value(
+                                                                                      Value.CRP,
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  CRPLocalCurrency: Value(
+                                                                                      Value.'CRP in local currency',
+                                                                                      "en-US"
+                                                                                  )
+                                                                              }
+                                                                          ),
+                                                                          Not(IsBlank(GUID))
+                                                                      ),
+                                                                      "ItemGroupOrder",
+                                                                      SortOrder.Ascending,
+                                                                      "Order",
+                                                                      SortOrder.Ascending
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedQuote)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedQuote,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedPriceBook)),
+                                  With(
+                                      {DisplayName: "Price Book"},
+                                      Clear(colPriceBook);
+                                      UpdateContext(
+                                          {
+                                              locLoadedPriceBook: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: PriceBook_GetPriceBook.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          With(
+                                                              {PriceBookFlowJson: ParseJSON(Flow.result)},
+                                                              IfError(
+                                                                  ClearCollect(
+                                                                      colPriceBook,
+                                                                      ForAll(
+                                                                          (Table(PriceBookFlowJson.priceBook)),
+                                                                          {
+                                                                              'Article No_x002e_': Text(Value.'Article No_x002e_'),
+                                                                              'Part Description': Text(Value.'Part Description'),
+                                                                              'Product Code': Text(Value.'Product Code'),
+                                                                              'combined CODE': Text(Value.'combined CODE'),
+                                                                              'Material Pricing group': Text(Value.'Material Pricing group'),
+                                                                              'Base Price €': If(
+                                                                                  IsNumeric(Value.'Base Price €'),
+                                                                                  Value(
+                                                                                      Value.'Base Price €',
+                                                                                      "en-US"
+                                                                                  ),
+                                                                                  0
+                                                                              ),
+                                                                              IsRegularPriceType: IsNumeric(Value.'Base Price €'),
+                                                                              'Current Base Price Currency': Text(Value.'Current Base Price Currency'),
+                                                                              'Price Code': Text(Value.'Price Code')
+                                                                          }
+                                                                      )
+                                                                  ),
+                                                                  "Parsing Error for Prices",
+                                                                  ClearCollect(
+                                                                      colDefaultDiscount,
+                                                                      ForAll(
+                                                                          (Table(PriceBookFlowJson.discount)),
+                                                                          {
+                                                                              'Material Pricing group': Text(Value.key),
+                                                                              discount: Value(
+                                                                                  Value.value,
+                                                                                  "en-US"
+                                                                              )
+                                                                          }
+                                                                      )
+                                                                  ),
+                                                                  "Parsing Error for Discount",
+                                                                  Blank()
+                                                              )
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedPriceBook)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedPriceBook,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedCodesManual)),
+                                  With(
+                                      {
+                                          Table: "CodeManualDropDown",
+                                          DisplayName: "Codes Manual"
+                                      },
+                                      Clear(colCodesManual);
+                                      UpdateContext(
+                                          {
+                                              locLoadedCodesManual: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colCodesManual,
+                                                                  ForAll(
+                                                                      Filter(
+                                                                          Table(ParseJSON(Flow.result)),
+                                                                          !IsBlank(Trim(Value.'Code-Manual-DropDown'))
+                                                                      ),
+                                                                      {Codes: Text(Value.'Code-Manual-DropDown')}
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedCodesManual)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedCodesManual,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedStaticPortfolioElements)),
+                                  With(
+                                      {
+                                          Table: "PortfolioElementsDropDown",
+                                          DisplayName: "Static Portfolio Element Dropdowns"
+                                      },
+                                      Clear(colPortfolioElementsDropDown);
+                                      UpdateContext(
+                                          {
+                                              locLoadedStaticPortfolioElements: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colPortfolioElementsDropDown,
+                                                                  ForAll(
+                                                                      Filter(
+                                                                          Table(ParseJSON(Flow.result)),
+                                                                          !IsBlank(Value.'Portfolio-Elements')
+                                                                      ),
+                                                                      {DropDownPortfolioElements: Text(Value.'Portfolio-Elements')}
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedStaticPortfolioElements)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedStaticPortfolioElements,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedPortfolioElementsSuffix)),
+                                  With(
+                                      {
+                                          Table: "PortfolioElementsSuffixTable",
+                                          DisplayName: "Portfolio Element Suffix Table"
+                                      },
+                                      Clear(colPortfolioElementsSuffix);
+                                      UpdateContext(
+                                          {
+                                              locLoadedPortfolioElementsSuffix: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colPortfolioElementsSuffix,
+                                                                  ForAll(
+                                                                      Table(ParseJSON(Flow.result)),
+                                                                      {
+                                                                          PortfolioElementSuffix: Text(Value.'Portfolio-Elements-Suffix'),
+                                                                          SuffixForThirdParty: Value(
+                                                                              Value.'Suffix-For-Third-Party',
+                                                                              "en-US"
+                                                                          )
+                                                                      }
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedPortfolioElementsSuffix)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedPortfolioElementsSuffix,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedItemGroups)),
+                                  With(
+                                      {
+                                          Table: "ItemGroups",
+                                          DisplayName: "Item Groups"
+                                      },
+                                      Clear(colItemGroupsUnindexed);
+                                      UpdateContext(
+                                          {
+                                              locLoadedItemGroups: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colItemGroupsUnindexed,
+                                                                  SortByColumns(
+                                                                      Filter(
+                                                                          ForAll(
+                                                                              Table(ParseJSON(Flow.result)),
+                                                                              {
+                                                                                  GUID: Text(Value.GUID),
+                                                                                  ItemGroup: Text(Value.ItemGroup),
+                                                                                  Order: Value(
+                                                                                      Value.Order,
+                                                                                      "en-US"
+                                                                                  )
+                                                                              }
+                                                                          ),
+                                                                          Not(IsBlank(GUID))
+                                                                      ),
+                                                                      "Order",
+                                                                      SortOrder.Ascending
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedItemGroups)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedItemGroups,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              // Options & Portfolio Element loading also exists when saving/exiting the portfolio/edit screen
+                              If(
+                                  Not(IsBlank(locLoadedDynamicPortfolioElements)),
+                                  With(
+                                      {
+                                          Table: "PortfolioElementsProjectDropDown",
+                                          DisplayName: "Portfolio Element Dropdown"
+                                      },
+                                      Clear(colPortfolioElementsProjectDropDown);
+                                      UpdateContext(
+                                          {
+                                              locLoadedDynamicPortfolioElements: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colPortfolioElementsProjectDropDown,
+                                                                  ForAll(
+                                                                      Filter(
+                                                                          Table(ParseJSON(Flow.result)),
+                                                                          !IsBlank(Trim(Value.'Portfolio-Elements-Project'))
+                                                                      ),
+                                                                      {
+                                                                          PortfolioElementsProjectDropDown: Text(Value.'Portfolio-Elements-Project'),
+                                                                          IsErrorEntry: false
+                                                                      }
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedDynamicPortfolioElements)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedDynamicPortfolioElements,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedPortfolioElements)),
+                                  With(
+                                      {
+                                          Table: "PortfolioElementTable",
+                                          DisplayName: "Portfolio Element Table"
+                                      },
+                                      Clear(colPortfolioElements);
+                                      UpdateContext(
+                                          {
+                                              locLoadedPortfolioElements: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colPortfolioElements,
+                                                                  ForAll(
+                                                                      Table(ParseJSON(Flow.result)),
+                                                                      {
+                                                                          PortfolioElementNr: Text(Value.'Portfolio Element Nr_x002e_'),
+                                                                          PortfolioElementName: Text(Value.'Portfolio Element Name')
+                                                                      }
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedPortfolioElements)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedPortfolioElements,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedOptions)),
+                                  With(
+                                      {
+                                          Table: "OptionsTable",
+                                          DisplayName: "Options"
+                                      },
+                                      Clear(colOptions);
+                                      UpdateContext(
+                                          {
+                                              locLoadedOptions: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colOptions,
+                                                                  ForAll(
+                                                                      Table(ParseJSON(Flow.result)),
+                                                                      {
+                                                                          GUID: Text(Value.GUID),
+                                                                          Options: Text(Value.Options)
+                                                                      }
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedOptions)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedOptions,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedOptionsEnabled)),
+                                  With(
+                                      {
+                                          Table: "OptionToggle",
+                                          DisplayName: "Options-Enabled"
+                                      },
+                                      Set(gblEnableOptions, false);
+                                      UpdateContext(
+                                          {
+                                              locLoadedOptionsEnabled: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              Set(
+                                                                  gblEnableOptions,
+                                                                  First(
+                                                                      ForAll(
+                                                                          Table(ParseJSON(Flow.result)),
+                                                                          Text(Value.State) = "yes"
+                                                                      )
+                                                                  ).Value
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedOptionsEnabled)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedOptionsEnabled,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  )
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedMenuProperties)),
+                                  With(
+                                      {
+                                          Table: "MenuTable",
+                                          DisplayName: "Menu Properties"
+                                      },
+                                      Clear(colMenuProperties);
+                                      UpdateContext(
+                                          {
+                                              locLoadedMenuProperties: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colMenuProperties,
+                                                                  ForAll(
+                                                                      Table(ParseJSON(Flow.result)),
+                                                                      {
+                                                                          Property: Text(Value.Property),
+                                                                          Value: Text(Value.Value)
+                                                                      }
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedMenuProperties)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedMenuProperties,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              ),
+                              If(
+                                  Not(IsBlank(locLoadedSummaryProperties)),
+                                  With(
+                                      {
+                                          Table: "SummaryPropertyTable",
+                                          DisplayName: "Summary Property Table"
+                                      },
+                                      Clear(colSummaryPropertyTable);
+                                      UpdateContext(
+                                          {
+                                              locLoadedSummaryProperties: IfError(
+                                                  With(
+                                                      {
+                                                          Flow: GetTableValues.Run(
+                                                              gblSelectedProjectDetail.ProjectFolder,
+                                                              gblSelectedProjectDetail.QuoteFileName,
+                                                              Table
+                                                          )
+                                                      },
+                                                      If(
+                                                          Flow.success,
+                                                          IfError(
+                                                              ClearCollect(
+                                                                  colSummaryPropertyTable,
+                                                                  ForAll(
+                                                                      Table(ParseJSON(Flow.result)),
+                                                                      {SummaryProperty: Text(Value.'Summary Property')}
+                                                                  )
+                                                              ),
+                                                              "Parsing Error",
+                                                              Blank()
+                                                          ),
+                                                          Flow.message
+                                                      )
+                                                  ),
+                                                  "Unexpected error/Network error"
+                                              )
+                                          }
+                                      );
+                                      If(
+                                          Not(IsBlank(locLoadedSummaryProperties)),
+                                          Notify(
+                                              "Error while loading " & DisplayName & ": " & locLoadedSummaryProperties,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  );
+                              )
+                          );
+                          UpdateContext(
+                              {
+                                  locLoadingAttemptFinished: true,
+                                  locLoadingFinished: IsBlank(locLoadedQuote) && IsBlank(locLoadedPriceBook) && IsBlank(locLoadedCodesManual) && IsBlank(locLoadedStaticPortfolioElements) && IsBlank(locLoadedPortfolioElementsSuffix) && IsBlank(locLoadedDynamicPortfolioElements) && IsBlank(locLoadedPortfolioElements) && IsBlank(locLoadedOptions) && IsBlank(locLoadedOptionsEnabled) && IsBlank(locLoadedItemGroups) && IsBlank(locLoadedSummaryProperties) && IsBlank(locLoadedMenuProperties),
+                                  locLoadingFailed: Not(IsBlank(locLoadedQuote)) || Not(IsBlank(locLoadedPriceBook)) || Not(IsBlank(locLoadedCodesManual)) || Not(IsBlank(locLoadedStaticPortfolioElements)) || Not(IsBlank(locLoadedPortfolioElementsSuffix)) || Not(IsBlank(locLoadedDynamicPortfolioElements)) || Not(IsBlank(locLoadedPortfolioElements)) || Not(IsBlank(locLoadedOptions)) || Not(IsBlank(locLoadedOptionsEnabled)) || Not(IsBlank(locLoadedItemGroups)) || Not(IsBlank(locLoadedMenuProperties)) || Not(IsBlank(locLoadedSummaryProperties))
+                              }
+                          );
+                          If(
+                              locLoadingFinished,
+                              Clear(colItemGroups);
+                              ForAll(
+                                  colItemGroupsUnindexed,
+                                  Collect(
+                                      colItemGroups,
+                                      Patch(
+                                          Index(
+                                              colItemGroupsUnindexed,
+                                              CountRows(colItemGroups) + 1
+                                          ),
+                                          {Index: CountRows(colItemGroups) + 1}
+                                      )
+                                  )
+                              );
+                              Clear(colItemGroupsUnindexed);
+                              Clear(colQuoteRows);
+                              ForAll(
+                                  colQuoteRowsUnindexed As quote,
+                                  Collect(
+                                      colQuoteRows,
+                                      Patch(
+                                          Index(
+                                              colQuoteRowsUnindexed,
+                                              CountRows(colQuoteRows) + 1
+                                          ),
+                                          {Index: CountRows(colQuoteRows) + 1}
+                                      )
+                                  )
+                              );
+                              ClearCollect(
+                                  colQuoteRows,
+                                  AddColumns(
+                                      DropColumns(
+                                          colQuoteRows,
+                                          ItemDescription
+                                      ) As quote,
+                                      ItemDescription,
+                                      LookUp(
+                                          colPriceBook,
+                                          'Article No_x002e_' = quote.ArticalNo
+                                      ).'Part Description'
+                                  )
+                              );
+                              Clear(colQuoteRowsUnindexed);
+                              ClearCollect(
+                                  colDistinctCustomerCategories,
+                                  Filter(
+                                      Distinct(
+                                          colQuoteRows,
+                                          CustomerCategories
+                                      ),
+                                      Not(IsBlank(Value))
+                                  )
+                              );
+                              ClearCollect(
+                                  colDistinctGroupCRP,
+                                  Filter(
+                                      Distinct(
+                                          colQuoteRows,
+                                          GroupCRPPrioTwo
+                                      ),
+                                      Not(IsBlank(Value))
+                                  )
+                              );
+                              Set(gblSalesMargin, Value(LookUp(colMenuProperties, Property = "Sales Margin (VSP)", Value), "en-US") * 0.01);
+                              Set(gblGWL, Value(LookUp(colMenuProperties, Property = "Warranty (GWL)", Value), "en-US") * 0.01);
+                              Set(
+                                  //This one can be removed when the Local Currency is available
+                                  gblLocalCurrency,
+                                  1
+                              );
+
+                              Set(
+                                  gblCurrentAggregationLevel,
+                                  If(
+                                      Index(
+                                          colSummaryPropertyTable,
+                                          2
+                                      ).SummaryProperty = "aggregation level HQ",
+                                      "HQ",
+                                      "Group"
+                                  )
+                              );
+                              Set(
+                                  gblCurrentBusinessLine,
+                                  If(
+                                      Last(colSummaryPropertyTable).SummaryProperty = "without other BL",
+                                      "without other Business Line",
+                                      "including other Business Line"
+                                  )
+                              );
+                              If(
+                                  !gblEnableDeveloperMode,
+                                  Select(btnContinueQLELoading);
+                              );
+                          );
+                        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                        PaddingRight: =gblAppTheming.btn_PaddingRight
+                        PaddingTop: =gblAppTheming.btn_PaddingTop
+                        PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                        PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                        PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                        Size: =gblAppTheming.btn_FontSize
+                        Text: ="Attempt Reload"
+                        Visible: =locLoadingFailed || gblEnableDeveloperMode
+                        Width: =gblAppTheming.btn_Width
+                        X: =40
+                        Y: =40
+                  - btnContinueQLELoading:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =gblAppTheming.btnPrimary_BorderColor
+                        BorderThickness: =gblAppTheming.btn_BorderThickness
+                        Color: =gblAppTheming.btnPrimary_FontColor
+                        DisabledBorderColor: =gblAppTheming.btnPrimary_DisabledBorderColor
+                        DisabledColor: =gblAppTheming.btnPrimary_DisabledFontColor
+                        DisabledFill: =gblAppTheming.btnPrimary_DisabledFill
+                        Fill: =gblAppTheming.btnPrimary_Fill
+                        FocusedBorderColor: =gblAppTheming.btnPrimary_FocusedBorderColor
+                        FocusedBorderThickness: =gblAppTheming.btn_FocusedBorderThickness
+                        Font: =gblAppTheming.btn_Font
+                        FontWeight: =gblAppTheming.btnPrimary_FontWeight
+                        Height: =gblAppTheming.btn_Height
+                        HoverBorderColor: =gblAppTheming.btnPrimary_HoverBorderColor
+                        HoverColor: =gblAppTheming.btnPrimary_HoverFontColor
+                        HoverFill: =gblAppTheming.btnPrimary_HoverFill
+                        OnSelect: |
+                          =Navigate('Quote Line Edit Screen', ScreenTransition.None, {
+                              locSelectedGUID: GUID(),
+                              locSelectedPortfolioElement: Blank(),
+                              locSelectedCustomerCategories: Blank(),
+                              locSelectedArticalNo: Blank(),
+                              locSelectedQTY: Blank(),
+                              locSelectedOption: Blank(),
+                              locSelectedComment: Blank(),
+                              locSelectedSingleCosts: Blank(),
+                              locSelectedIndividualeCPRPrioOne: Blank(),
+                              locSelectedGroupCRPPrioTwo: Blank(),
+                              locSelectedItemGroup: ""
+                          });
+                        PaddingBottom: =gblAppTheming.btn_PaddingBottom
+                        PaddingLeft: =gblAppTheming.btn_PaddingLeft
+                        PaddingRight: =gblAppTheming.btn_PaddingRight
+                        PaddingTop: =gblAppTheming.btn_PaddingTop
+                        PressedBorderColor: =gblAppTheming.btnPrimary_PressedBorderColor
+                        PressedColor: =gblAppTheming.btnPrimary_PressedFontColor
+                        PressedFill: =gblAppTheming.btnPrimary_PressedFill
+                        RadiusBottomLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusBottomRight: =gblAppTheming.btn_BorderRadius
+                        RadiusTopLeft: =gblAppTheming.btn_BorderRadius
+                        RadiusTopRight: =gblAppTheming.btn_BorderRadius
+                        Size: =gblAppTheming.btn_FontSize
+                        Text: ="Continue"
+                        Visible: =gblEnableDeveloperMode && locLoadingFinished
+                        Width: =gblAppTheming.btn_Width
+                        X: =40
+                        Y: =40

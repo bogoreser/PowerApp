@@ -1,0 +1,15 @@
+template:
+  startPattern: //#BeginDuplicatedCode
+  BEGIN_OF_BODY_PATTERN: //#Code
+  endPattern: //#EndDuplicatedCode
+  separateWithNewLine: true
+  passContentWithoutIndent: true
+  indentReplacedContent: true
+functionTemplate:
+  start: |
+    With({
+  parameter: "${indent}${indent}${key}: ${value}"
+  parameterSeparator: ",\n"
+  startSuffix: "\n${indent}},\n"
+  end: "\n)"
+  indent: "    "

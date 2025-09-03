@@ -1,0 +1,205 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedexcelonlinebusiness_ede6f"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)": {
+          "defaultValue": "MetaCountry",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuoteMetaCountryTableName",
+            "description": "The Name of the Country Table inside the Template Quote"
+          }
+        },
+        "TemplateQuoteName (quoteng_TemplateQuoteName)": {
+          "defaultValue": "quote.xlsx",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_TemplateQuoteName",
+            "description": "The name of the Template Quote in the template Directory"
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/TEST/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        },
+        "SharePointDriveId (quoteng_SharePointDriveId)": {
+          "defaultValue": "b!XcJT3K11ykWsR3C-NtJd8yqRzspAXltKrA6C0hNmbjviB2vtkAX4R7YNEpPTbSo0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointDriveId",
+            "description": "DriveId of the SharePoint that contains the RootFolder"
+          }
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "CPQEnvironments (quoteng_CPQEnvironments)": {
+          "defaultValue": "[{\"Name\": \"CPQ3-PROD\", \"URL\": \"https://cpq3-prod.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-UAT NAM\", \"URL\": \"https://cpq3-uat-nam.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-UAT\", \"URL\": \"https://cpq3-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ3-DEV\", \"URL\": \"https://cpq3-dev.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ22_CS_UAT\", \"URL\": \"https://cpq22-cs-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ214-UAT\", \"URL\": \"https://cpq214-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}, {\"Name\": \"CPQ252-UAT\", \"URL\": \"https://cpq252-uat.hcvpc.io/plugin/app/controller/api/pricing/GetAllongeReportDocumentObjectModel?quoteNumber=\"}]",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_CPQEnvironments",
+            "description": "A collection of CPQ Servers that are in use"
+          }
+        },
+        "QuoteMenuTable (quoteng_QuoteMenuTable)": {
+          "defaultValue": "MenuTable",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_QuoteMenuTable",
+            "description": "The table name of the meta data on the Menu worksheet."
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "8c15353a-4c79-4c72-81ba-698aa9206739"
+          }
+        }
+      },
+      "actions": {
+        "Compose_-_Fix_Excel_Bug": {
+          "type": "Compose",
+          "inputs": "@concat('')",
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "39afccfe-d768-4ea0-a41d-854473e32684"
+          }
+        },
+        "List_rows_present_in_a_table_-_Country": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+              "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Template/', parameters('TemplateQuoteName (quoteng_TemplateQuoteName)'), outputs('Compose_-_Fix_Excel_Bug'))",
+              "table": "@parameters('QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "GetItems",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Compose_-_Fix_Excel_Bug": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "10bf8ee8-5f4d-4918-ae47-7280f6e1e1e4",
+            "tableId": "@parameters('QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)')"
+          }
+        },
+        "Compose_-_Country": {
+          "type": "Compose",
+          "inputs": "@outputs('List_rows_present_in_a_table_-_Country')?['body/value']",
+          "runAfter": {
+            "List_rows_present_in_a_table_-_Country": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "012c85b4-58eb-41c8-94be-279e11d2e8dc"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "title": "result",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "result": "{\n\"defaultQuote\": \"@{parameters('TemplateQuoteName (quoteng_TemplateQuoteName)')}\",\n\"countries\": @{outputs('Compose_-_Country')},\n\"defaultMenuTable\": @{outputs('List_rows_present_in_a_table_-_MenuTable')?['body/value']},\n\"cpqEnvironments\": @{parameters('CPQEnvironments (quoteng_CPQEnvironments)')}\n}"
+            }
+          },
+          "runAfter": {
+            "Compose_-_Country": [
+              "Succeeded"
+            ],
+            "List_rows_present_in_a_table_-_MenuTable": [
+              "SUCCEEDED"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "efbde5c0-dcd4-4448-9e45-dc9c2ae04763"
+          }
+        },
+        "List_rows_present_in_a_table_-_MenuTable": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+              "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Template/', parameters('TemplateQuoteName (quoteng_TemplateQuoteName)'), outputs('Compose_-_Fix_Excel_Bug'))",
+              "table": "@parameters('QuoteMenuTable (quoteng_QuoteMenuTable)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "operationId": "GetItems",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Compose_-_Fix_Excel_Bug": [
+              "SUCCEEDED"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "10bf8ee8-5f4d-4918-ae47-7280f6e1e1e4",
+            "tableId": "@parameters('QuoteMetaCountryTableName (quoteng_QuoteMetaCountryTableName)')"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

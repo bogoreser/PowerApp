@@ -1,0 +1,241 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedsharepointonline_bddd2"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "SharePointListId (quoteng_SharePointListId)": {
+          "defaultValue": "ed6b07e2-0590-47f8-b60d-1293d36d2a34",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointListId",
+            "description": "The tableId/listId that contains the RootFolder."
+          }
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/DEV/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        },
+        "RootFolderPrefix (quoteng_RootFolderPrefix)": {
+          "defaultValue": "/Shared Documents",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolderPrefix",
+            "description": "The folder path that is required by some modules (i.e. usually \"/Shared Documents\")"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "projectname",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Project 1",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "7b527da1-d3e3-4d1d-89b2-298664dd4b81"
+          }
+        }
+      },
+      "actions": {
+        "Run_a_Child_Flow": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "bff6ed63-d8e2-ef11-9341-002248e48f8b"
+            },
+            "body": {
+              "text": "@triggerBody()?['text']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "8f6ca075-b0e6-4c41-a632-838f6b1b1b2e"
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow')?['success']",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Get_files_(properties_only)": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+                  "table": "@parameters('SharePointListId (quoteng_SharePointListId)')",
+                  "folderPath": "@concat(parameters('RootFolderPrefix (quoteng_RootFolderPrefix)'), parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()?['text'])",
+                  "viewScopeOption": "Default"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetFileItems",
+                  "connectionName": "shared_sharepointonline"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "fdeb19cc-2e00-4934-87a6-4d0a50a4ee77"
+              }
+            },
+            "Compose_2": {
+              "type": "Compose",
+              "inputs": "@outputs('Get_files_(properties_only)')?['body/value']",
+              "runAfter": {
+                "Get_files_(properties_only)": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "90de68ef-d524-46a4-877d-e591031b1ac4"
+              }
+            },
+            "Respond_to_a_Power_App_or_flow": {
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "title": "result",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "success": {
+                      "title": "success",
+                      "type": "boolean",
+                      "x-ms-content-hint": "BOOLEAN",
+                      "x-ms-dynamically-added": true
+                    },
+                    "message": {
+                      "title": "message",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    }
+                  },
+                  "additionalProperties": {}
+                },
+                "statusCode": 200,
+                "body": {
+                  "result": "@{outputs('Compose_2')}",
+                  "success": true
+                }
+              },
+              "runAfter": {
+                "Compose_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8de9679d-b03a-47a0-b733-4b2940c69dc1"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Respond_to_a_Power_App_or_flow-copy": {
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "result": {
+                        "title": "result",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      },
+                      "success": {
+                        "title": "success",
+                        "type": "boolean",
+                        "x-ms-content-hint": "BOOLEAN",
+                        "x-ms-dynamically-added": true
+                      },
+                      "message": {
+                        "title": "message",
+                        "type": "string",
+                        "x-ms-content-hint": "TEXT",
+                        "x-ms-dynamically-added": true
+                      }
+                    },
+                    "additionalProperties": {}
+                  },
+                  "statusCode": 200,
+                  "body": {
+                    "success": false,
+                    "message": "@{body('Run_a_Child_Flow')?['message']}"
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "8de9679d-b03a-47a0-b733-4b2940c69dc1"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

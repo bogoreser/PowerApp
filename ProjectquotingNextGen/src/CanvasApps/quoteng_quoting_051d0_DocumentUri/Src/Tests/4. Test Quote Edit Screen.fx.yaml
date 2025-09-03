@@ -1,0 +1,620 @@
+"'acd0b710-e985-4b8a-b657-091f4be3ff06' As TestSuite":
+    Description: =""
+    DisplayName: ="4. Test Quote Edit Screen"
+
+    "'2ee7e2d8-6be1-4f89-ab18-7ae93d05e44d' As TestCase":
+        Description: =""
+        DisplayName: ="Add, update, and delte Quode Line-Item"
+
+        Step10 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_CUD Quote Line Item");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_CUD Quote Line Item");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_CUD Quote Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "CUD Quote Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step3 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step12 As TestStep:
+            Description: ="Verify that one item is in the Gallery"
+            Value: =Assert('galQuoteLineItemsQLE'.AllItemsCount = 1)
+
+        Step4 As TestStep:
+            Description: ="Set articleNo and customer category"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty(cmbCustomerCategoriesQLE.SelectedItems, ["Customer Categories"]);
+                SetProperty('txtArticleNoQLE'.Text, "10745323");
+
+        Step5 As TestStep:
+            Description: ="Verify that Item Description, BasePrice and TotelBasePrice are correct filled out"
+            Value: |-
+                =Assert(lblQuoteLineItemsItemDescriptionQLE.Text = "Medicalis Document Management");
+                Assert(Value(txtBasePriceQLE.Text) = 22742.99);
+                Assert(Value(txtBasePriceTotalQLE.Text) = 22742.99);
+
+        Step7 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step8 As TestStep:
+            Description: ="Select 'btnSaveAllChanges'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnSaveAllChanges')
+
+        Step9 As TestStep:
+            Description: ="Select 'icoBack' after adding item"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step6 As TestStep:
+            Description: ="Navigate to project"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_CUD Quote Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "CUD Quote Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step14 As TestStep:
+            Description: ="Verify that Save was sccessful with one item in table"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert('galQuoteLineItemsQLE'.AllItemsCount = 1)
+
+        Step1 As TestStep:
+            Description: ="Verify that text values are stored in Excel"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(First(galQuoteLineItemsQLE.AllItems).CustomerCategories = "Customer Categories");
+                Assert(First(galQuoteLineItemsQLE.AllItems).ArticalNo = "10745323");
+                Assert(Value(First(galQuoteLineItemsQLE.AllItems).QTY) = 1);
+
+        Step11 As TestStep:
+            Description: ="Select first item in the table"
+            Value: =Select('galQuoteLineItemsQLE', 1, 'icoQuoteLineItemEdit')
+
+        Step15 As TestStep:
+            Description: ="Verify that Item Description, BasePrice and TotelBasePrice are correct filled out"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(lblQuoteLineItemsItemDescriptionQLE.Text = "Medicalis Document Management");
+                Assert(Value(txtBasePriceQLE.Text) = 22742.99);
+                Assert(Value(txtBasePriceTotalQLE.Text) = 22742.99);
+
+        Step17 As TestStep:
+            Description: ="SetProperty('txtQTYQLE'.Text, ""10"")"
+            Value: =SetProperty('txtQTYQLE'.Text, "10")
+
+        Step2 As TestStep:
+            Description: ="Select apply button"
+            Value: =Select(btnOffCanvasApplyRowQLE)
+
+        Step18 As TestStep:
+            Description: ="Select ""Save All"" button"
+            Value: =Select('btnSaveAllChanges')
+
+        Step13 As TestStep:
+            Description: ="Select 'icoBack' after updating"
+            Value: =Select('icoBack')
+
+        Step19 As TestStep:
+            Description: ="Navigate to project after update"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_CUD Quote Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "CUD Quote Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step20 As TestStep:
+            Description: ="Verify that QTY was updated"
+            Value: =Assert(Value(First(galQuoteLineItemsQLE.AllItems).QTY) = 10)
+
+        Step21 As TestStep:
+            Description: ="Select 'icoQuoteLineItemDelete'"
+            Value: =Select('galQuoteLineItemsQLE', 1, 'icoQuoteLineItemDelete')
+
+        Step22 As TestStep:
+            Description: ="Select 'btnDelete'"
+            Value: =Select('btnDelete')
+
+        Step23 As TestStep:
+            Description: ="Verify that Line-Item was delete in UI"
+            Value: =Assert('galQuoteLineItemsQLE'.AllItemsCount = 0)
+
+        Step24 As TestStep:
+            Description: ="Select 'btnSaveAllChanges'"
+            Value: =Select('btnSaveAllChanges')
+
+        Step25 As TestStep:
+            Description: ="Select 'icoBack' after deleting"
+            Value: =Select('icoBack')
+
+        Step26 As TestStep:
+            Description: ="Navigate to project after deleting quote"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_CUD Quote Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "CUD Quote Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step27 As TestStep:
+            Description: ="Verify that Line-Item was deleted in Excel"
+            Value: =Assert('galQuoteLineItemsQLE'.AllItemsCount = 0)
+
+        Step28 As TestStep:
+            Description: ="Select 'icoBack' after validating deletion"
+            Value: =Select('icoBack')
+
+        Step16 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_CUD Quote Line Item");
+
+    "'fe899d4e-d1ef-44a9-b62a-71de48b0d531' As TestCase":
+        Description: =""
+        DisplayName: ="Custom Quote Item"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Custom Line Item");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Custom Line Item");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_Custom Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Custom Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: |-
+                ="Set 'drpCodeManual'.Selected to {'Value':""SW local""}"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty(drpCodeManualQLE.Selected, {'Value':"SW local"})
+
+        Step8 As TestStep:
+            Description: ="Verify that verification is working for code manual items"
+            Value: |-
+                =Assert('txtArticleNoQLE'.DisplayMode = DisplayMode.Disabled, "Article Number should be disabled");
+                Assert(lblErrorCommentQLE.Visible = true, "Required field should be visible");
+                Assert(btnOffCanvasApplyRowQLE.DisplayMode = DisplayMode.Disabled, "Apply button should be disabled");
+
+        Step3 As TestStep:
+            Description: ="Set 'txtCommentQLE'.Text to ""ext. Service"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtCommentQLE'.Text, "ext. Service");
+                SetProperty('txtSingleCostsQLE'.Text, "1000");
+                SetProperty('txtIndividualCRPQLE'.Text, "2000");
+                SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 1"]);
+
+        Step12 As TestStep:
+            Description: ="Verify that Item Description, BasePrice and TotelBasePrice are correct filled out"
+            Value: |-
+                =Assert(lblQuoteLineItemsItemDescriptionQLE.Text = "Quote Line Item", "Custom line items have no special caption");
+                Assert(Value(txtBasePriceQLE.Text) = 1000, "Base price is calculated on the individual price");
+                Assert(Value(txtBasePriceTotalQLE.Text) = 1000, "Base price total is calculated on the individual price");
+
+        Step2 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step11 As TestStep:
+            Description: ="Select 'btnSaveAllChanges'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnSaveAllChanges')
+
+        Step10 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step4 As TestStep:
+            Description: ="Navigate to project"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_Custom Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Custom Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step7 As TestStep:
+            Description: ="Verify Changes Apply to the Excel-Sheet"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(Value(First(galQuoteLineItemsQLE.AllItems).QTY) = 1);
+                Assert(First(galQuoteLineItemsQLE.AllItems).Comment = "ext. Service");
+                Assert(Value(First(galQuoteLineItemsQLE.AllItems).SingleCosts) = 1000);
+                Assert(Value(First(galQuoteLineItemsQLE.AllItems).IndividualCRPPrioOne) = 2000);
+                Assert(First(galQuoteLineItemsQLE.AllItems).GroupCRPPrioTwo = "Group 1");
+                Assert(First(galQuoteLineItemsQLE.AllItems).CodeManual= "SW local")
+
+        Step13 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step9 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Custom Line Item");
+
+    "'9517e6b7-6934-472b-b21d-9d379f26a419' As TestCase":
+        Description: =""
+        DisplayName: ="Add price on request/demand item"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Price on request");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Price on request");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_Price on request",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Price on request",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select('btnAddRowQLE')"
+            Value: =Select('btnAddRowQLE')
+
+        Step7 As TestStep:
+            Description: ="SetProperty('txtArticleNoQLE'.Text, ""14439836"")"
+            Value: =SetProperty('txtArticleNoQLE'.Text, "14439836")
+
+        Step8 As TestStep:
+            Description: ="Assert - 'price on request' Price Code is P and no costs by default"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =Assert(lblQuoteLineItemsPriceCodeValueQLE.Text = "P", "Price Code should be 'P'");
+                Assert(IsBlank(txtSingleCostsQLE.Text), "Single Cost should be empty");
+                Assert(txtQTYQLE.Text = "1", "Quantity should be '1' by default");
+                Assert(txtBasePriceQLE.Text = "0.00", "Base price should be 0");
+                Assert(txtBasePriceTotalQLE.Text = "0.00", "Base price total should be 0");
+
+        Step9 As TestStep:
+            Description: ="Select('btnOffCanvasApplyRowQLE')"
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step10 As TestStep:
+            Description: ="Select('btnAddRow')"
+            Value: =Select('btnAddRowQLE')
+
+        Step11 As TestStep:
+            Description: ="SetProperty('txtArticleNo'.Text, ""14439841"")"
+            Value: =SetProperty('txtArticleNoQLE'.Text, "14439841")
+
+        Step12 As TestStep:
+            Description: ="Assert - 'price on demand' Price Code is P and no costs by default"
+            Value: |-
+                =Assert(lblQuoteLineItemsPriceCodeValueQLE.Text = "P", "Price Code should be 'P'");
+                Assert(IsBlank(txtSingleCostsQLE.Text), "Single Cost should be empty");
+                Assert(txtQTYQLE.Text = "1", "Quantity should be '1' by default");
+                Assert(txtBasePriceQLE.Text = "0.00", "Base price should be 0");
+                Assert(txtBasePriceTotalQLE.Text = "0.00", "Base price total should be 0");
+
+        Step2 As TestStep:
+            Description: ="Select('btnOffCanvasApplyRowQLE')"
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step13 As TestStep:
+            Description: ="Assert cost summation is 0€"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert(lblSumQuoteLineItemsResultTPQLE.Text = "0.00 €")
+
+        Step15 As TestStep:
+            Description: ="Select('btnAddRow')"
+            Value: =Select('btnAddRowQLE')
+
+        Step16 As TestStep:
+            Description: ="SetProperty('txtArticleNo'.Text, ""10745660"")"
+            Value: =SetProperty('txtArticleNoQLE'.Text, "10745660")
+
+        Step17 As TestStep:
+            Description: ="Assert - Regular Item Price Code is BP and Assert costs for regular articles"
+            Value: |-
+                =Assert(lblQuoteLineItemsPriceCodeValueQLE.Text = "BP", "Price Code should be 'BP'");
+                Assert(IsBlank(txtSingleCostsQLE.Text), "Single Cost should be empty");
+                Assert(txtQTYQLE.Text = "1", "Quantity should be '1' by default");
+                Assert(txtBasePriceQLE.Text <> "0.00", "Base price should be set");
+                Assert(txtBasePriceTotalQLE.Text <> "0.00", "Base price total should be set");
+
+        Step6 As TestStep:
+            Description: ="Select('btnOffCanvasApplyRowQLE')"
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step14 As TestStep:
+            Description: ="Assert cost summation has price if real costs are added"
+            Value: =Assert(lblSumQuoteLineItemsResultTPQLE.Text = "1,125.48 €")
+
+        Step3 As TestStep:
+            Description: ="Select('icoBack')"
+            Value: =Select('icoBack')
+
+        Step4 As TestStep:
+            Description: ="Select('btnDiscardNotSavedItemsQLE')"
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step18 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Price on request");
+
+    "'ded8e305-dc79-4295-85e8-4eb065ae9d9c' As TestCase":
+        Description: =""
+        DisplayName: ="Cancel During Creation of Empty Quote Line Item"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Cancel Quote Line Item");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Cancel Quote Line Item");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_Cancel Quote Line Item",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Cancel Quote Line Item",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step8 As TestStep:
+            Description: ="Verify that 1 item is in the collection"
+            Value: =Assert(CountRows(colQuoteRows) = 1);
+
+        Step3 As TestStep:
+            Description: ="Verify ""No Quote Items Exist""-Lable disappears"
+            Value: =Assert(lblNoQuoteItemExistsQLE.Visible = false)
+
+        Step6 As TestStep:
+            Description: ="Select 'btnOffCanvasCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasCancelQLE')
+
+        Step9 As TestStep:
+            Description: ="Verify that no Quote item exists"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert(CountRows(colQuoteRows) = 0);
+
+        Step4 As TestStep:
+            Description: ="Verify ""No Quote Items Exist""-Lable appears"
+            Value: =Assert(lblNoQuoteItemExistsQLE.Visible = true)
+
+        Step7 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step2 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Cancel Quote Line Item");
+
+    "'d7e4ed2e-d563-4bb2-b032-00af7142cd0b' As TestCase":
+        Description: =""
+        DisplayName: ="Cancel During Creation of Quote Line Item"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Cancel Edit Dialog");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Cancel Edit Dialog");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_Cancel Edit Dialog",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Cancel Edit Dialog",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step4 As TestStep:
+            Description: ="Verify that 1 item is in the collection"
+            Value: =Assert(CountRows(colQuoteRows) = 1);
+
+        Step6 As TestStep:
+            Description: ="Set 'txtArticleNoQLE'.Text to ""14488071"""
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('txtArticleNoQLE'.Text, "14488071")
+
+        Step7 As TestStep:
+            Description: ="Select 'btnOffCanvasCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasCancelQLE')
+
+        Step8 As TestStep:
+            Description: ="Select 'btnConfirmDiscardQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnConfirmDiscardQLE')
+
+        Step3 As TestStep:
+            Description: ="Verify that no Quote item exists because of the cancelation"
+            Value: |
+                =Assert(CountRows(colQuoteRows) = 0);
+
+        Step9 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step2 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Cancel Edit Dialog");
+
+    "'968f9408-eb12-44e1-9046-6dc502fb7013' As TestCase":
+        Description: =""
+        DisplayName: ="Quote Line Item Retention After Creation and Subsequent Cancellation of Changes"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Retention");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Retention");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Robert Bosch_Retention",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Retention",
+                        CustomerName: "Robert Bosch"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: ="Setup Quote ""14488071"""
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "14488071");
+                SetProperty('txtCommentQLE'.Text, "ext. Service");
+                SetProperty('txtSingleCostsQLE'.Text, "1000");
+                SetProperty('txtIndividualCRPQLE'.Text, "50");
+                SetProperty(cmbGroupCRPQLE.SelectedItems, ["Group 5"]);
+
+        Step11 As TestStep:
+            Description: ="Select 'btnOffCanvasCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasCancelQLE')
+
+        Step12 As TestStep:
+            Description: ="Select 'btnConfirmCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnConfirmCancelQLE')
+
+        Step13 As TestStep:
+            Description: |-
+                ="Set 'drpPortfolioElementQLE'.Selected to {'Value':""general""}"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('drpPortfolioElementQLE'.Selected, {'Value':"general"})
+
+        Step14 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step3 As TestStep:
+            Description: ="Verify properties are set in table"
+            Value: |-
+                =Assert(First(galQuoteLineItemsQLE.AllItems).ArticalNo = "14488071");
+                Assert(Value(First(galQuoteLineItemsQLE.AllItems).QTY) = 1);
+                Assert(First(galQuoteLineItemsQLE.AllItems).Comment = "ext. Service");
+                Assert(First(galQuoteLineItemsQLE.AllItems).SingleCosts = 1000);
+                Assert(First(galQuoteLineItemsQLE.AllItems).IndividualCRPPrioOne = 50);
+                Assert(First(galQuoteLineItemsQLE.AllItems).GroupCRPPrioTwo = "Group 5");
+
+        Step15 As TestStep:
+            Description: ="Select 'icoQuoteLineItemEdit' in row 1 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1, 'icoQuoteLineItemEdit')
+
+        Step9 As TestStep:
+            Description: ="Set 'txtQTYQLE'.Text to ""100"""
+            Screen: =Quote Line Edit Screen
+            Value: =SetProperty('txtQTYQLE'.Text, "100")
+
+        Step4 As TestStep:
+            Description: ="Select 'btnOffCanvasCancelQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasCancelQLE')
+
+        Step10 As TestStep:
+            Description: ="Select 'btnConfirmDiscardQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnConfirmDiscardQLE')
+
+        Step2 As TestStep:
+            Description: ="Verify QTY is still 1 and not 100"
+            Value: |-
+                =Assert(Value(First(galQuoteLineItemsQLE.AllItems).QTY) = 1);
+                Assert(CountRows(colQuoteRows) = 1);
+
+        Step8 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step7 As TestStep:
+            Description: ="Discard changes"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnDiscardNotSavedItemsQLE')
+
+        Step16 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Robert Bosch_Retention");
+

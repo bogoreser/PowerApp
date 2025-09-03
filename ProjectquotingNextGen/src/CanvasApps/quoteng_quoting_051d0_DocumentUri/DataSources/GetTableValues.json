@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "03a7d27f-0481-4c0c-9c7b-4dfc300569c0",
+    "Name": "GetTableValues",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "2ac78d9d-20d7-ef11-a731-6045bd16503b"
+  }
+]

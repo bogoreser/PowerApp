@@ -1,0 +1,437 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "TableRules (quoteng_TableRules)": {
+          "defaultValue": "[     {         \"table\": \"Projekttabelle\",         \"allowInGenericFlow\": false,         \"filter\": {             \"bid\": {                 \"deny\": [                     \"needed Sales Margin\",                     \"choose CM / discount\"                 ]             },             \"tss\": {                 \"deny\": [                     \"needed Sales Margin\",                     \"choose CM / discount\"                 ]             }         }     },     {         \"table\": \"PriceBookTable\",         \"allowInGenericFlow\": false     } ]",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_TableRules",
+            "description": "Rules what table can be accessed by the generic table workflow and what column limitation exists"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "test@e-mail.com",
+                  "title": "UserEmail",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "Projekttabelle",
+                  "title": "Table",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "d51c004b-1da8-40c8-855b-7693df28dc88"
+          }
+        }
+      },
+      "actions": {
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "denylist": {
+                  "title": "denyList",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "allowingenericworkflow": {
+                  "title": "allowInGenericWorkflow",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                },
+                "result": {
+                  "title": "result",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                },
+                "message": {
+                  "title": "message",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "denylist": "@{variables('DenyList')}",
+              "allowingenericworkflow": "@variables('TableObject')['allowInGenericFlow']",
+              "result": "@variables('ValidPermissions')",
+              "message": "@{if(not(variables('ValidPermissions')), \r\n  'Access permissions are missing',\r\n  if(not(variables('TableObject')['allowInGenericFlow']),\r\n    'You can not access this table using this function',\r\n    ''\r\n  )\r\n)}"
+            }
+          },
+          "runAfter": {
+            "Condition_-_Specific_Table_Rule_Exists": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d128db3a-3dbd-4ebb-8d33-85888b36f28e"
+          }
+        },
+        "Parse_JSON_-_Table_Rules": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@parameters('TableRules (quoteng_TableRules)')",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "allowInGenericFlow": {
+                    "type": "boolean"
+                  },
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "bid": {
+                        "type": "object",
+                        "properties": {
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "deny": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "tss": {
+                        "type": "object",
+                        "properties": {
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "deny": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "fi": {
+                        "type": "object",
+                        "properties": {
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "deny": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "table",
+                  "allowInGenericFlow"
+                ]
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Filter_array_-_Required_Table": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Parse_JSON_-_Table_Rules')",
+            "where": "@equals(item()['table'],triggerBody()?['text_1'])"
+          },
+          "runAfter": {
+            "Parse_JSON_-_Table_Rules": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_-_Table_Object_(Empty)": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "TableObject",
+                "type": "object",
+                "value": {
+                  "table": "@triggerBody()?['text_1']",
+                  "allowInGenericFlow": true
+                }
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_variable_-_Deny_List_(Empty)": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_-_Deny_List_(Empty)": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "DenyList",
+                "type": "array",
+                "value": []
+              }
+            ]
+          },
+          "runAfter": {
+            "Filter_array_-_Required_Table": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Condition_-_Specific_Table_Rule_Exists": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(body('Filter_array_-_Required_Table'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Set_variable_-_Table_Object": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "TableObject",
+                "value": "@first(body('Filter_array_-_Required_Table'))"
+              }
+            },
+            "Condition_-_Is_using_Role-Based_Filter": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@variables('TableObject')?['filter']",
+                        "@null"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "Run_a_Child_Flow_-_Validate_User_Roles": {
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "00b26ade-90e7-ef11-be20-0022485aed8b"
+                    },
+                    "body": {
+                      "text": "@triggerBody()?['text']"
+                    }
+                  }
+                },
+                "Condition_-_Use_BID_Filter": {
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@body('Run_a_Child_Flow_-_Validate_User_Roles')?['isbid']",
+                          "@true"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@variables('TableObject')?['filter']?['bid']?['deny']",
+                            "@null"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Set_variable_-_Deny_List_-_BID": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "DenyList",
+                        "value": "@variables('TableObject')?['filter']?['bid']?['deny']"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Condition_-_Use_TSS_Filter": {
+                        "type": "If",
+                        "expression": {
+                          "and": [
+                            {
+                              "equals": [
+                                "@body('Run_a_Child_Flow_-_Validate_User_Roles')?['istss']",
+                                "@true"
+                              ]
+                            },
+                            {
+                              "not": {
+                                "equals": [
+                                  "@variables('TableObject')?['filter']?['tss']?['deny']",
+                                  "@null"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        "actions": {
+                          "Set_variable_-_Deny_List_-_TSS": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "DenyList",
+                              "value": "@variables('TableObject')?['filter']?['tss']?['deny']"
+                            }
+                          }
+                        },
+                        "else": {
+                          "actions": {
+                            "Condition_-_Use_FI_Filter": {
+                              "type": "If",
+                              "expression": {
+                                "and": [
+                                  {
+                                    "equals": [
+                                      "@body('Run_a_Child_Flow_-_Validate_User_Roles')?['isfi']",
+                                      "@true"
+                                    ]
+                                  },
+                                  {
+                                    "not": {
+                                      "equals": [
+                                        "@variables('TableObject')?['filter']?['fi']?['deny']",
+                                        "@null"
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              "actions": {
+                                "Set_variable_-_Deny_List_-_FI": {
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "DenyList",
+                                    "value": "@variables('TableObject')?['filter']?['fi']?['deny']"
+                                  }
+                                }
+                              },
+                              "else": {
+                                "actions": {}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Set_variable_-_ValidPermissions": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Set_variable_-_ValidPermissions": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "ValidPermissions",
+                    "value": "@or(body('Run_a_Child_Flow_-_Validate_User_Roles')?['isfi'], body('Run_a_Child_Flow_-_Validate_User_Roles')?['istss'], body('Run_a_Child_Flow_-_Validate_User_Roles')?['isbid'])"
+                  },
+                  "runAfter": {
+                    "Run_a_Child_Flow_-_Validate_User_Roles": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Set_variable_-_Table_Object": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "Initialize_variable_-_ValidPermissions_(Empty)": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_-_ValidPermissions_(Empty)": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ValidPermissions",
+                "type": "boolean",
+                "value": true
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_variable_-_Table_Object_(Empty)": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

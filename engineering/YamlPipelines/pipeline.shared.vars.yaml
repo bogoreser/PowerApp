@@ -1,0 +1,15 @@
+variables:
+- name: SolutionName
+  value: 'ProjectquotingNextGen'
+- name: SourceDirectoryName
+  value: 'src'
+- name: DevOpsGitRepositoryName
+  value: 'ProjectquoteNextGen'
+- name: DevOpsProjectName
+  value: 'Projectquote Next Gen'
+- name: DevOpsOrgName
+  value: 'SHS-DI-DS-Quoting'
+- name: EntraTenantId
+  value: '38ae3bcd-9579-4fd4-adda-b42e1495d55a'
+- name: EntraClientId
+  value: 'bd5a1b64-d961-439a-8e0a-67ea4318cfd4'

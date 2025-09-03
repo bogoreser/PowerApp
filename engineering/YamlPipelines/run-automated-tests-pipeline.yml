@@ -1,0 +1,76 @@
+schedules:
+  - cron: '0 2 * * 1-5'
+    displayName: 'Daily test pipeline run'
+    always: true
+    branches:
+      include:
+        - main
+trigger: none
+pr: none
+
+name: "$(Date:yyyyMMdd).$(Rev:r) - '${{ parameters.Environment}}'"
+
+pool:
+  vmImage: 'windows-latest'
+
+parameters:
+- name: Environment
+  type: string
+  values:
+  - 'dev'
+  - 'test'
+  default: 'dev'
+
+variables:
+- name: BrowserType
+  value: Firefox
+- name: DriversPath
+  value: $(Build.SourcesDirectory)\Tools\geckodriver-v0.35.0-win64
+- name: OnlineUrl
+  value: https://make.powerapps.com
+- name: OutputFilePath
+  value: $(Build.SourcesDirectory)\Tools\PowerAppstestAutomation\Samples\TestAutomationURLs.json
+- name: TestAutomationURLFilePath
+  value: $(Build.SourcesDirectory)\Tools\PowerAppsTestAutomation\Samples\TestAutomationURLs.json
+- template: 'pipeline.shared.vars.yaml'
+- group: PipelineSecrets
+
+steps:
+- task: PowerShell@2
+  inputs:
+    filePath: "$(System.DefaultWorkingDirectory)/engineering/scripts/AddTestURLsIntoTestAutomationURLsFile.ps1"
+    arguments: -testsFolderPath "$(SolutionName)/$(SourceDirectoryName)/CanvasApps" -outputFilePath "$(OutputFilePath)" -jsonAppIdsPath "$(Build.SourcesDirectory)\engineering\environment-appids\AppIds.${{ parameters.Environment }}.json" -tenantId "$(EntraTenantId)"
+    failOnStderr: true
+    pwsh: true
+  displayName: 'Execute PowerShell Script to paste test URLs into JSON file'
+
+- task: NuGetCommand@2
+  inputs:
+    command: 'restore'
+    restoreSolution: '$(Build.SourcesDirectory)\Tools\PowerAppsTestAutomation\PowerAppsTestAutomation.sln'
+    feedsToUse: 'select'
+    vstsFeed: '2dda2463-d0ef-407a-9305-db558a79b1b1'
+  displayName: 'Restore NuGet Packages'
+
+- task: VSBuild@1
+  inputs:
+    solution: '$(Build.SourcesDirectory)\Tools\PowerAppsTestAutomation\PowerAppsTestAutomation.sln'
+    vsVersion: 'latest'
+    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)\\" /p:PackageAsSingleFile=true'
+    platform: 'Any CPU'
+    configuration: 'Release'
+  displayName: 'Build Power Apps Test Automation Solution'
+
+- task: VSTest@2
+  displayName: 'Run Power Apps Test Automation Tests'
+  inputs:
+    testSelector: 'testAssemblies'
+    testAssemblyVer2: 'D:\a\1\s\Tools\PowerAppsTestAutomation\Microsoft.PowerApps.TestAutomation.Tests\bin\Release\Microsoft.PowerApps.TestAutomation.Tests.dll'
+    searchFolder: '$(System.DefaultWorkingDirectory)'
+    runOnlyImpactedTests: false
+    uiTests: true
+    runSettingsFile: '$(Build.SourcesDirectory)\Tools\PowerAppsTestAutomation\Microsoft.PowerApps.TestAutomation.Tests\patestautomation.runsettings'
+    overrideTestrunParameters: '-OnlineUsername "$(OnlineUsername)" -OnlinePassword "$(OnlinePassword)" -SecretKey "$(SecretKey)" -LoginMethod "$(LoginMethod)" -BrowserType "$(BrowserType)" -OnlineUrl "$(OnlineUrl)" -TestAutomationURLFilePath "$(TestAutomationURLFilePath)" -DriversPath "$(DriversPath)"'
+    runInParallel: true
+    codeCoverageEnabled: false
+    testRunTitle: 'Ausführen von Power Apps Testautomatisierungstests über $(BrowserType)'

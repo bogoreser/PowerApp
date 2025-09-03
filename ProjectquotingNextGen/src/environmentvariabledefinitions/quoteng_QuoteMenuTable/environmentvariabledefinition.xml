@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="quoteng_QuoteMenuTable">
+  <defaultvalue>MenuTable</defaultvalue>
+  <description default="The table name of the meta data on the Menu worksheet.">
+    <label description="The table name of the meta data on the Menu worksheet." languagecode="1033" />
+  </description>
+  <displayname default="QuoteMenuTable">
+    <label description="QuoteMenuTable" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

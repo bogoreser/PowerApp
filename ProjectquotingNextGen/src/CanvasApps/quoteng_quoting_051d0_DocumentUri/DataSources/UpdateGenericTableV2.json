@@ -1,0 +1,10 @@
+[
+  {
+    "ApiId": "/providers/microsoft.powerapps/apis/shared_logicflows",
+    "FlowNameId": "4bb48548-b28b-4581-bb4f-7712ab48206c",
+    "Name": "UpdateGenericTableV2",
+    "ServiceKind": "ConnectedWadl",
+    "Type": "ServiceInfo",
+    "WorkflowEntityId": "ec18de17-c9ee-ef11-be20-0022485c361f"
+  }
+]

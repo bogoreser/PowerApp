@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="quoteng_RootFolderPrefix">
+  <description default="The folder path that is required by some modules (i.e. usually &quot;/Shared Documents&quot; in MS Teams based SharePoint folders)">
+    <label description="The folder path that is required by some modules (i.e. usually &quot;/Shared Documents&quot; in MS Teams based SharePoint folders)" languagecode="1033" />
+  </description>
+  <displayname default="RootFolderPrefix">
+    <label description="RootFolderPrefix" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.11</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

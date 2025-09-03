@@ -1,0 +1,545 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedsharepointonline_bddd2"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365users": {
+        "api": {
+          "name": "shared_office365users"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedoffice365users_8da90"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        },
+        "SharePointCountryListId (quoteng_SharePointCountryListId)": {
+          "defaultValue": "01970947-965a-4e01-af25-e1f2e66b6b30",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointCountryListId",
+            "description": "The id of the List called \"Country Reference Data\""
+          }
+        },
+        "SharePointRegionListId (quoteng_SharePointRegionListId)": {
+          "defaultValue": "b886eed6-b40c-409a-aa3c-3715a671ee2f",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointRegionListId",
+            "description": "The id of the List called \"Region Reference Data\""
+          }
+        },
+        "SharePointUserRegionPermissionListId (quoteng_SharePointUserRegionPermissionListId)": {
+          "defaultValue": "2287b203-5c87-41f1-a582-fd64d7a367d2",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointUserRegionPermissionListId",
+            "description": "The id of the List called \"Region-Permissions\""
+          }
+        },
+        "SharePointZoneListId (quoteng_SharePointZoneListId)": {
+          "defaultValue": "35ba7c69-fd1d-4e3a-94a8-ec60c5ba89f5",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointZoneListId",
+            "description": "The id of the List called \"Zone Reference Data\""
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "description": "e.g. foo@e-mail.com",
+                  "format": "email",
+                  "title": "Email",
+                  "type": "string",
+                  "x-ms-content-hint": "EMAIL",
+                  "x-ms-dynamically-added": true
+                },
+                "text": {
+                  "description": "e.g. 3c2a48f8-6f07-47d0-8eec-853ff4bd30db",
+                  "title": "UserId",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "email",
+                "text"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "0dad690f-5629-478f-a9f9-baa56a35886a"
+          }
+        }
+      },
+      "actions": {
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "title": "result",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "isfi": {
+                  "title": "isFI",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "istss": {
+                  "title": "isTSS",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "isbid": {
+                  "title": "isBID",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "result": "@{body('Filter_-_Only_permitted_countries')}",
+              "isfi": "@body('Run_a_Child_Flow_-_User_Permission')?['isfi']",
+              "istss": "@body('Run_a_Child_Flow_-_User_Permission')?['istss']",
+              "isbid": "@body('Run_a_Child_Flow_-_User_Permission')?['isbid']"
+            }
+          },
+          "runAfter": {
+            "Filter_-_Only_permitted_countries": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1e7dba5e-1dc1-48ed-bade-64d10116993c"
+          }
+        },
+        "Get_items_-_Permissions": {
+          "type": "OpenApiConnection",
+          "description": "",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "table": "@parameters('SharePointUserRegionPermissionListId (quoteng_SharePointUserRegionPermissionListId)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "607cb0b7-0d28-4766-ada2-1f8745909b19"
+          }
+        },
+        "Send_an_HTTP_request_-_Get_Groups_of_User": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "Uri": "https://graph.microsoft.com/v1.0/users/@{triggerBody()?['text']}/memberOf/?$select=id,displayName",
+              "Method": "GET",
+              "ContentType": "application/json"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+              "operationId": "HttpRequest",
+              "connectionName": "shared_office365users"
+            }
+          },
+          "runAfter": {}
+        },
+        "Get_items_-_Country_and_ZoneId": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "table": "@parameters('SharePointCountryListId (quoteng_SharePointCountryListId)')",
+              "$top": 4999
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {},
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "3244ac3e-a7f1-40e3-8fbe-e896e6fa9507"
+          }
+        },
+        "Get_items_-_Zone_and_RegionId": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "table": "@parameters('SharePointZoneListId (quoteng_SharePointZoneListId)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "03d68884-cc9d-4bf5-b157-cae696513308"
+          }
+        },
+        "Get_items_-_Region": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "@parameters('SharePoint (quoteng_SharePoint)')",
+              "table": "@parameters('SharePointRegionListId (quoteng_SharePointRegionListId)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetItems",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "03d68884-cc9d-4bf5-b157-cae696513308"
+          }
+        },
+        "Run_a_Child_Flow_-_User_Permission": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "00b26ade-90e7-ef11-be20-0022485aed8b"
+            },
+            "body": {
+              "text": "@triggerBody()?['email']"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "1f59ae9f-6887-4bce-84ee-36deda78f938"
+          }
+        },
+        "Select_Group_Id_with_federateddirectoryclaimprovider": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Send_an_HTTP_request_-_Get_Groups_of_User')?['value']",
+            "select": "@concat('c:0o.c|federateddirectoryclaimprovider|', item()?['id'])"
+          },
+          "runAfter": {
+            "Send_an_HTTP_request_-_Get_Groups_of_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9a9825b8-be4b-451d-9112-b2fa42c02e8c"
+          }
+        },
+        "Select_Group_displayName": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Send_an_HTTP_request_-_Get_Groups_of_User')?['value']",
+            "select": "@item()?['displayName']"
+          },
+          "runAfter": {
+            "Select_Group_Id_with_federateddirectoryclaimprovider": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "47e655e4-562d-4a33-b939-1d4b7658aa83"
+          }
+        },
+        "Select_-_Country_and_ZoneId": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Get_items_-_Country_and_ZoneId')?['body/value']",
+            "select": {
+              "Country": "@item()?['Title']",
+              "ZoneId": "@item()?['ZoneID/Value']"
+            }
+          },
+          "runAfter": {
+            "Get_items_-_Country_and_ZoneId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7b22d802-7336-4312-8341-49e783421330"
+          }
+        },
+        "Select_-_Zone_and_RegionId": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Get_items_-_Zone_and_RegionId')?['body/value']",
+            "select": {
+              "ZoneId": "@item()?['Title']",
+              "Zone": "@item()?['field_3']",
+              "RegionId": "@item()?['Region/Value']"
+            }
+          },
+          "runAfter": {
+            "Get_items_-_Zone_and_RegionId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7bd42437-af0a-41d7-b9cb-315d51658500"
+          }
+        },
+        "Compose_-_Wrap_Zone-Information_for_XML": {
+          "type": "Compose",
+          "inputs": {
+            "Root": {
+              "Table": "@body('Select_-_Zone_and_RegionId')"
+            }
+          },
+          "runAfter": {
+            "Select_-_Zone_and_RegionId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "590c51ff-ce6a-43d0-aaf5-9880014e2993"
+          }
+        },
+        "Compose_-_Zone-Information_XML": {
+          "type": "Compose",
+          "inputs": "@xml(outputs('Compose_-_Wrap_Zone-Information_for_XML'))",
+          "runAfter": {
+            "Compose_-_Wrap_Zone-Information_for_XML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4351b78f-9ace-4261-9d74-93a684f48f85"
+          }
+        },
+        "Select_-_Region_and_Region_Name": {
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Get_items_-_Region')?['body/value']",
+            "select": {
+              "RegionId": "@item()?['Title']",
+              "Region": "@item()?['field_1']"
+            }
+          },
+          "runAfter": {
+            "Get_items_-_Region": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7bd42437-af0a-41d7-b9cb-315d51658500"
+          }
+        },
+        "Compose_-_Wrap_Region-Information_for_XML": {
+          "type": "Compose",
+          "inputs": {
+            "Root": {
+              "Table": "@body('Select_-_Region_and_Region_Name')"
+            }
+          },
+          "runAfter": {
+            "Select_-_Region_and_Region_Name": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "590c51ff-ce6a-43d0-aaf5-9880014e2993"
+          }
+        },
+        "Compose_-_Region-Information_XML": {
+          "type": "Compose",
+          "inputs": "@xml(outputs('Compose_-_Wrap_Region-Information_for_XML'))",
+          "runAfter": {
+            "Compose_-_Wrap_Region-Information_for_XML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4351b78f-9ace-4261-9d74-93a684f48f85"
+          }
+        },
+        "Filter_array_-_E-Mail": {
+          "type": "Query",
+          "description": "Is necessary because the filter in \"Get items\" can't differentiate between \"doe@e-mail.com\" and \"john.doe@e-mail.com\"",
+          "inputs": {
+            "from": "@outputs('Get_items_-_Permissions')?['body/value']",
+            "where": "@or(\r\n  contains(\r\n    coalesce(item()?['User/Email'], ''),\r\n    triggerBody()?['email']\r\n  ),\r\n  contains(\r\n    body('Select_Group_Id_with_federateddirectoryclaimprovider'),\r\n    coalesce(item()?['User/Claims'], '')\r\n  ),\r\n  contains(\r\n    body('Select_Group_displayName'),\r\n    coalesce(item()?['User/Claims'], '')\r\n  )\r\n)"
+          },
+          "runAfter": {
+            "Get_items_-_Permissions": [
+              "Succeeded"
+            ],
+            "Select_Group_displayName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1b37c300-bb64-43e5-b035-f1cac07214a5"
+          }
+        },
+        "Compose_-_Wrap_Permissions_for_XML": {
+          "type": "Compose",
+          "inputs": {
+            "Root": {
+              "Permissions": "@body('Filter_array_-_E-Mail')"
+            }
+          },
+          "runAfter": {
+            "Filter_array_-_E-Mail": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "85c716a1-ebbc-430a-84f2-f384ba851d9a"
+          }
+        },
+        "Compose_-_XML_Permission": {
+          "type": "Compose",
+          "inputs": "@xml(outputs('Compose_-_Wrap_Permissions_for_XML'))",
+          "runAfter": {
+            "Compose_-_Wrap_Permissions_for_XML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d9ccf1b1-5dcc-4b6f-98c9-1cba96ccc859"
+          }
+        },
+        "Compose_-_All_Permissions": {
+          "type": "Compose",
+          "inputs": {
+            "Countries": "@xpath(outputs('Compose_-_XML_Permission'), '//Country/Value/text()')",
+            "Zones": "@xpath(outputs('Compose_-_XML_Permission'), '//Zone/Value/text()')",
+            "Regions": "@xpath(outputs('Compose_-_XML_Permission'), '//Region/Value/text()')"
+          },
+          "runAfter": {
+            "Compose_-_XML_Permission": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "395b803e-be47-4a77-9f71-d4c15eb7e1f5"
+          }
+        },
+        "Select_-_Table_Join_Country_and_Zone": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Select_-_Country_and_ZoneId')",
+            "select": {
+              "RegionId": "@xpath\r\n(\r\n  outputs('Compose_-_Zone-Information_XML'), \r\n  concat('//Table[ZoneId/text()=\"', item()['ZoneId'], '\"]/RegionId/text()')\r\n)?[0]",
+              "ZoneId": "@item()?['ZoneId']",
+              "Zone": "@xpath\r\n(\r\n  outputs('Compose_-_Zone-Information_XML'), \r\n  concat('//Table[ZoneId/text()=\"', item()['ZoneId'], '\"]/Zone/text()')\r\n)?[0]",
+              "Country": "@item()?['Country']"
+            }
+          },
+          "runAfter": {
+            "Select_-_Country_and_ZoneId": [
+              "Succeeded"
+            ],
+            "Compose_-_Zone-Information_XML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "571bccb4-f05d-438d-8048-fc6653d326f3"
+          }
+        },
+        "Select_-_Table_Join_Zone_and_Region": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Select_-_Table_Join_Country_and_Zone')",
+            "select": {
+              "RegionId": "@item()['RegionId']",
+              "Region": "@xpath\r\n(\r\n  outputs('Compose_-_Region-Information_XML'), \r\n  concat('//Table[RegionId/text()=\"', item()['RegionId'], '\"]/Region/text()')\r\n)?[0]",
+              "ZoneId": "@item()['ZoneId']",
+              "Zone": "@item()['Zone']",
+              "Country": "@item()?['Country']"
+            }
+          },
+          "runAfter": {
+            "Select_-_Table_Join_Country_and_Zone": [
+              "Succeeded"
+            ],
+            "Compose_-_Region-Information_XML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0eab9de1-d1ef-4911-a83f-6e0732e61f2e"
+          }
+        },
+        "Filter_-_Only_permitted_countries": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Select_-_Table_Join_Zone_and_Region')",
+            "where": "@or(\r\n  body('Run_a_Child_Flow_-_User_Permission')?['isfi'],\r\n  body('Run_a_Child_Flow_-_User_Permission')?['istss'],\r\n  contains(outputs('Compose_-_All_Permissions')['Countries'], item()['Country']),\r\n  contains(outputs('Compose_-_All_Permissions')['Zones'], item()['ZoneId']),\r\n  contains(outputs('Compose_-_All_Permissions')['Regions'], item()['RegionId'])\r\n)"
+          },
+          "runAfter": {
+            "Compose_-_All_Permissions": [
+              "Succeeded"
+            ],
+            "Select_-_Table_Join_Zone_and_Region": [
+              "Succeeded"
+            ],
+            "Run_a_Child_Flow_-_User_Permission": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5c909b90-8549-4667-a27a-90a0de3a8f06"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

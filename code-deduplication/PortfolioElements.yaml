@@ -1,0 +1,35 @@
+- name: ReloadPortfolioElementList
+  code: |-
+    ClearCollect(
+        colPortfolioElementsProjectDropDown,
+        {PortfolioElementsProjectDropDown: "general"}
+    );
+    ForAll(
+        colPortfolioElements,
+        If(
+            !IsBlank(ThisRecord.PortfolioElementName),
+            ForAll(
+                colPortfolioElementsSuffix,
+                If(
+                    StartsWith(
+                        PortfolioElementName,
+                        "Third Party"
+                    ) && Boolean(ThisRecord.SuffixForThirdParty),
+                    Collect(
+                        colPortfolioElementsProjectDropDown,
+                        {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                    ),
+                    If(
+                        !StartsWith(
+                            PortfolioElementName,
+                            "Third Party"
+                        ),
+                        Collect(
+                            colPortfolioElementsProjectDropDown,
+                            {PortfolioElementsProjectDropDown: PortfolioElementName & " " & ThisRecord.PortfolioElementSuffix}
+                        )
+                    )
+                )
+            )
+        )
+    );

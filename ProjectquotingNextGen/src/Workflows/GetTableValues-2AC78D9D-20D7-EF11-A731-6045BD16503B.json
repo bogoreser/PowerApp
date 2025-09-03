@@ -1,0 +1,433 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedexcelonlinebusiness_ede6f"
+        },
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "RootFolder (quoteng_RootFolder)": {
+          "defaultValue": "/Dev/Projectquote/DEV2/Storage",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_RootFolder"
+          }
+        },
+        "SharePointDriveId (quoteng_SharePointDriveId)": {
+          "defaultValue": "b!XcJT3K11ykWsR3C-NtJd8yqRzspAXltKrA6C0hNmbjviB2vtkAX4R7YNEpPTbSo0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePointDriveId",
+            "description": "DriveId of the SharePoint that contains the RootFolder"
+          }
+        },
+        "SharePoint (quoteng_SharePoint)": {
+          "defaultValue": "https://siemens.sharepoint.com/teams/SHSProjectquoteNextGen-Dev",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_SharePoint"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "8cfc6045-c589-4d79-abd6-7e1287bc207c"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "projectName",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Project1",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "description": "quote.xlsx",
+                  "title": "quoteName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "Projekttabelle",
+                  "title": "tableName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Run_a_Child_Flow_-_Validate_Table_Permissions": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a7c38fd9-ecde-4839-8c65-a9e996b8bd60"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "53672881-1b21-f011-9989-6045bd171924"
+            },
+            "body": {
+              "text": "@triggerOutputs()['headers']['x-ms-user-email']",
+              "text_1": "@triggerBody()?['text_2']"
+            }
+          }
+        },
+        "Run_a_Child_Flow_-_Validate_File_Names": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "29cff297-d179-4943-859e-c907b861ffeb"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "f6500030-cff2-ef11-be20-6045bd1863c0"
+            },
+            "body": {
+              "text": "@createArray(triggerBody()?['text'], triggerBody()?['text_1'])"
+            }
+          }
+        },
+        "Condition_-_Valid_Name": {
+          "actions": {
+            "List_rows_present_in_a_table_2": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "8fdfd52a-6745-452f-a80f-ae3ba2385e9e",
+                "tableId": "@triggerBody()?['text_2']",
+                "01B2KUVUS2KTOHIB6LVZBY7GOJQWIEBPST": "/Test/SHS/Projects/Pro4/quote.xlsx"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_excelonlinebusiness",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness"
+                },
+                "parameters": {
+                  "source": "@parameters('SharePoint (quoteng_SharePoint)')",
+                  "drive": "@parameters('SharePointDriveId (quoteng_SharePointDriveId)')",
+                  "file": "@concat(parameters('RootFolder (quoteng_RootFolder)'), '/Projects/', triggerBody()['text'], '/', triggerBody()?['text_1'])",
+                  "table": "@triggerBody()?['text_2']"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "outputs"
+                  ]
+                }
+              }
+            },
+            "Respond_to_a_Power_App_or_flow_-_Excel_Error": {
+              "runAfter": {
+                "List_rows_present_in_a_table_2": [
+                  "Failed"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "74157387-0fdd-42ef-b038-0b4362316ce3"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "message": "@{concat('Could not find table ', triggerBody()?['text_2'])}",
+                  "success": "@false"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "title": "result",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "message": {
+                      "title": "message",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "success": {
+                      "title": "success",
+                      "x-ms-dynamically-added": true,
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow_-_Validate_File_Names": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Respond_to_a_Power_App_or_flow_-_File_Name_Error": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "74157387-0fdd-42ef-b038-0b4362316ce3"
+                },
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "statusCode": 200,
+                  "body": {
+                    "message": "Invalid file name",
+                    "success": "@false"
+                  },
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "result": {
+                        "title": "result",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      },
+                      "message": {
+                        "title": "message",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      },
+                      "success": {
+                        "title": "success",
+                        "x-ms-dynamically-added": true,
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Validate_File_Names')?['success']",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "46660edb-0dcf-4d15-b2bd-c1cc5fb139ab"
+          },
+          "type": "If"
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each_-_Deny_List_Entry": {
+              "foreach": "@json(body('Run_a_Child_Flow_-_Validate_Table_Permissions')?['denylist'])",
+              "actions": {
+                "Set_variable_-_Update_Deny_List_Loop": {
+                  "runAfter": {
+                    "Select_-_Remove_Deny_List_Entry": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a272c3d1-f849-442c-8d9c-2635e5f54f5e"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "ExcelTable",
+                    "value": "@body('Select_-_Remove_Deny_List_Entry')"
+                  }
+                },
+                "Select_-_Remove_Deny_List_Entry": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "be78d0a3-8df5-46c1-a832-2e4881bcc97a"
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@variables('ExcelTable')",
+                    "select": "@removeProperty(item(), items('Apply_to_each_-_Deny_List_Entry'))"
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "973cccc9-7916-4b51-95d4-ec1297232cd3"
+              },
+              "type": "Foreach"
+            },
+            "Respond_to_a_Power_App_or_flow": {
+              "runAfter": {
+                "Apply_to_each_-_Deny_List_Entry": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "74157387-0fdd-42ef-b038-0b4362316ce3"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "result": "@{variables('ExcelTable')}",
+                  "success": "@true"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "title": "result",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "message": {
+                      "title": "message",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "success": {
+                      "title": "success",
+                      "x-ms-dynamically-added": true,
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow_-_Validate_Table_Permissions": [
+              "Succeeded"
+            ],
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Respond_to_a_Power_App_or_flow_-_No_Permission_or_not_allowed_in_Flow": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "74157387-0fdd-42ef-b038-0b4362316ce3"
+                },
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "statusCode": 200,
+                  "body": {
+                    "message": "@{body('Run_a_Child_Flow_-_Validate_Table_Permissions')?['message']}",
+                    "success": "@false"
+                  },
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "result": {
+                        "title": "result",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      },
+                      "message": {
+                        "title": "message",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      },
+                      "success": {
+                        "title": "success",
+                        "x-ms-dynamically-added": true,
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Validate_Table_Permissions')?['allowingenericworkflow']",
+                  "@true"
+                ]
+              },
+              {
+                "equals": [
+                  "@body('Run_a_Child_Flow_-_Validate_Table_Permissions')?['result']",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ecd4252e-af26-40ad-a1c8-7270edde523c"
+          },
+          "type": "If"
+        },
+        "Initialize_variable": {
+          "runAfter": {
+            "Condition_-_Valid_Name": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7413f5a7-d24e-47ff-bdd4-537547c4e423"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ExcelTable",
+                "type": "array",
+                "value": "@outputs('List_rows_present_in_a_table_2')?['body/value']"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

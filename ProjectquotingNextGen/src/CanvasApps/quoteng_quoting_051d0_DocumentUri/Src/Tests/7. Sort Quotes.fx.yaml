@@ -1,0 +1,188 @@
+"'5c0713b7-7b66-4906-ac79-cfc6aa95d680' As TestSuite":
+    Description: =""
+    DisplayName: ="7. Sort Quotes"
+
+    "'b82192d8-44d5-44d4-b677-8e920a110c6a' As TestCase":
+        Description: =""
+        DisplayName: ="Sort Quote Line Items"
+
+        Step1 As TestStep:
+            Description: ="Recreate Test Project Instance and navigate to it"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Universitätsklinikum Hamburg_Sorting");
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Universitätsklinikum Hamburg_Sorting");
+                Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Universitätsklinikum Hamburg_Sorting",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Sorting",
+                        CustomerName: "Universitätsklinikum Hamburg"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step5 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step6 As TestStep:
+            Description: ="Set property for element that should be positioned at pos 4"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745664");
+                SetProperty('txtCommentQLE'.Text, "4");
+
+        Step8 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step9 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step10 As TestStep:
+            Description: ="Set property for element that should be positioned at pos 3"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "10745663");
+                SetProperty('txtCommentQLE'.Text, "3");
+
+        Step12 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step13 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step14 As TestStep:
+            Description: ="Set property for element that should be positioned at pos 2"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "107456642");
+                SetProperty('txtCommentQLE'.Text, "2");
+
+        Step16 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step17 As TestStep:
+            Description: ="Select 'btnAddRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnAddRowQLE')
+
+        Step18 As TestStep:
+            Description: ="Set property for element that should be positioned at pos 1"
+            Screen: =Quote Line Edit Screen
+            Value: |-
+                =SetProperty('txtArticleNoQLE'.Text, "107456641");
+                SetProperty('txtCommentQLE'.Text, "1");
+
+        Step20 As TestStep:
+            Description: ="Select 'btnOffCanvasApplyRowQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnOffCanvasApplyRowQLE')
+
+        Step21 As TestStep:
+            Description: ="Select 'btnIconButtonMoveTop'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveTop')
+
+        Step31 As TestStep:
+            Description: ="Select row 2 in 'galQuoteLineItemsQLE'"
+            Value: =Select('galQuoteLineItemsQLE', 2)
+
+        Step22 As TestStep:
+            Description: ="Select 'btnIconButtonMoveBottom'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveBottom')
+
+        Step23 As TestStep:
+            Description: ="Select row 3 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3)
+
+        Step24 As TestStep:
+            Description: ="Select 'btnIconButtonMoveUp'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnIconButtonMoveUp')
+
+        Step25 As TestStep:
+            Description: ="Select 'btnSaveAllChanges'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('btnSaveAllChanges')
+
+        Step26 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step27 As TestStep:
+            Description: ="Navigate to project"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Set(
+                    gblSelectedProjectDetail,
+                    {
+                        ProjectFolder: "Germany_Universitätsklinikum Hamburg_Sorting",
+                        QuoteFileName: "quote.xlsx",
+                        ProjectName: "Sorting",
+                        CustomerName: "Universitätsklinikum Hamburg"
+                    }
+                );
+                Navigate('Quote Line Edit Loading Screen');
+
+        Step28 As TestStep:
+            Description: ="Select row 1 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 1)
+
+        Step7 As TestStep:
+            Description: ="Assert Comment = 1"
+            Value: =Assert('lblTableValueCommentQLE'.Text = "1")
+
+        Step29 As TestStep:
+            Description: ="Select row 2 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 2)
+
+        Step4 As TestStep:
+            Description: ="Assert Comment = 2"
+            Value: =Assert('lblTableValueCommentQLE'.Text = "2")
+
+        Step30 As TestStep:
+            Description: ="Select row 3 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 3)
+
+        Step3 As TestStep:
+            Description: ="Assert Comment = 3"
+            Value: =Assert('lblTableValueCommentQLE'.Text = "3")
+
+        Step15 As TestStep:
+            Description: ="Select row 4 in 'galQuoteLineItemsQLE'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('galQuoteLineItemsQLE', 4)
+
+        Step2 As TestStep:
+            Description: ="Assert Comment = 4"
+            Value: =Assert('lblTableValueCommentQLE'.Text = "4")
+
+        Step19 As TestStep:
+            Description: ="Select 'icoBack'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step11 As TestStep:
+            Description: ="Delete Project"
+            Screen: =Quote Line Edit Screen
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Universitätsklinikum Hamburg_Sorting");
+

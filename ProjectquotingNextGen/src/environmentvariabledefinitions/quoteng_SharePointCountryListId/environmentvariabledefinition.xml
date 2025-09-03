@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="quoteng_SharePointCountryListId">
+  <description default="The id of the List called &quot;Country Reference Data&quot;">
+    <label description="The id of the List called &quot;Country Reference Data&quot;" languagecode="1033" />
+  </description>
+  <displayname default="SharePointCountryListId">
+    <label description="SharePointCountryListId" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

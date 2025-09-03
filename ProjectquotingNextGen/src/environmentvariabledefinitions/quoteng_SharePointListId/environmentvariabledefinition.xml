@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="quoteng_SharePointListId">
+  <description default="The tableId/listId that contains the RootFolder.">
+    <label description="The tableId/listId that contains the RootFolder." languagecode="1033" />
+  </description>
+  <displayname default="SharePointListId">
+    <label description="SharePointListId" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.11</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

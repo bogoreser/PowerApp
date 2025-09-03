@@ -1,0 +1,5 @@
+variables:
+- name: ServiceConnection
+  value: 'Tim Test Connection'
+- name: EnvironmentUrl
+  value: 'https://org9e44320e.crm16.dynamics.com'

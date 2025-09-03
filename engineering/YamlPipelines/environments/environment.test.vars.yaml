@@ -1,0 +1,5 @@
+variables:
+- name: ServiceConnection
+  value: 'ProjectquoteNextGen-Test'
+- name: EnvironmentUrl
+  value: 'https://org41524d36.crm4.dynamics.com/'

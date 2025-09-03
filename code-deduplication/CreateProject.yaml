@@ -1,0 +1,175 @@
+- name: CreateProject
+  parameters:
+  - name: varCreateProject
+  - name: varCountry
+  - name: varCustomerName
+  - name: varProjectName
+  - name: varProjectId
+  - name: varProjectInfo
+  - name: varMaintenance
+  - name: varGwl
+  - name: varSalesMargin
+  - name: varServiceMargin
+  - name: varCurrency
+  - name: varQuoteLineDataCUD
+  code: |-
+    With(
+        {
+            varProjectFolderName: varCountry & "_" & varCustomerName & "_" & varProjectName,
+            varQuoteName: gblMetaData.defaultQuote
+        },
+        IfError(
+            With(
+                {
+                    CreateProjectRun: If(varCreateProject, CreateProject.Run(varProjectFolderName), {success: true, message:""}),
+                    locMustWaitForDataToPersist: false
+                },
+                If(
+                    CreateProjectRun.success,
+                    UpdateContext(
+                        {
+                            locWriteMenuTableSuccess: false,
+                            locWriteMenuTableMessage: "",
+                            locWriteQuoteCUDSuccess: IsBlank(varQuoteLineDataCUD),
+                            locWriteQuoteCUDMessage: ""
+                        }
+                    );
+                    Concurrent(
+                        IfError(
+                            UpdateGenericTableV2.Run(
+                                JSON(
+                                    {
+                                        table: "MenuTable",
+                                        keyField: "Property",
+                                        operations: [
+                                            {
+                                                type: "modify",
+                                                key: "Project Name:",
+                                                data: {Value: varProjectName}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Customer Name:",
+                                                data: {Value: varCustomerName}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Project ID / Share ID",
+                                                data: {Value: varProjectId}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Country (ISO-Code):",
+                                                data: {Value: varCountry}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Gen. Project Info:",
+                                                data: {Value: varProjectInfo}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "duration of Maintenance (years)",
+                                                data: {Value: Text(varMaintenance)}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Warranty (GWL)",
+                                                data: {Value: Text(varGwl)}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Sales Margin (VSP)",
+                                                data: {Value: Text(varSalesMargin)}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Service Margin in %",
+                                                data: {Value: Text(varServiceMargin)}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Currency:",
+                                                data: {Value: varCurrency}
+                                            },
+                                            {
+                                                type: "modify",
+                                                key: "Calculation Date:",
+                                                data: {
+                                                    Value: Text(
+                                                        Now(),
+                                                        DateTimeFormat.ShortDate
+                                                    )
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ),
+                                varProjectFolderName,
+                                varQuoteName,
+                                locMustWaitForDataToPersist
+                            ), UpdateContext({locWriteMenuTableMessage: FirstError.Message}),
+                            UpdateContext({locWriteMenuTableSuccess: true});
+                        ),
+                        If(Not(IsBlank(varQuoteLineDataCUD)) && CountRows(varQuoteLineDataCUD) > 0,
+                            IfError(
+                                With(
+                                    {
+                                        Flow:
+                                            WriteQuoteData.Run(
+                                                varProjectFolderName,
+                                                varQuoteName,
+                                                JSON({
+                                                    table: "Projekttabelle",
+                                                    keyField: "GUID",
+                                                    operations: varQuoteLineDataCUD
+                                                }),
+                                                true
+                                            )
+                                    },
+                                    UpdateContext(
+                                        {
+                                            locWriteQuoteCUDSuccess: Flow.success,
+                                            locWriteQuoteCUDMessage: If(Flow.success, "", "Could not write quote line data")
+                                        }
+                                    );
+                                ), UpdateContext({locWriteQuoteCUDMessage: FirstError.Message});
+                            )
+                        );
+                    );
+                    {
+                        success: locWriteMenuTableSuccess && locWriteQuoteCUDSuccess,
+                        message: Trim(If(locWriteMenuTableSuccess, "", "Write Menu Table: ") & locWriteMenuTableMessage & " " & If(locWriteQuoteCUDSuccess, "", "Write Quote Line Items: ") & locWriteQuoteCUDMessage),
+                        data: {
+                            ProjectFolder: varProjectFolderName,
+                            QuoteFileName: gblMetaData.defaultQuote,
+                            ProjectName: varProjectName,
+                            CustomerName: varCustomerName
+                        }
+                    }
+                    ,
+                    {
+                        success: false,
+                        message: CreateProjectRun.message,
+                        data: {
+                            ProjectFolder: "",
+                            QuoteFileName: "",
+                            ProjectName: "",
+                            CustomerName: ""
+                        }
+                    }
+                );
+            );
+            ,
+            {
+                success: false,
+                message: FirstError.Message,
+                data: {
+                    ProjectFolder: "",
+                    QuoteFileName: "",
+                    ProjectName: "",
+                    CustomerName: ""
+                }
+            }
+        )
+    );

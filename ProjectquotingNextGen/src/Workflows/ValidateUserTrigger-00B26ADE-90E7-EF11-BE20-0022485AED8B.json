@@ -1,0 +1,208 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365groups": {
+        "api": {
+          "name": "shared_office365groups"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "quoteng_sharedoffice365groups_98745"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "TSSObjectID (quoteng_TSSObjectID)": {
+          "defaultValue": "1fc27891-5d0b-4d4e-bd26-4adc7d3c04c2",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_TSSObjectID",
+            "description": "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information"
+          }
+        },
+        "FIObjectID (quoteng_FIObjectID)": {
+          "defaultValue": "8a267549-3fd4-4521-9b0a-954e99b87424",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_FIObjectID",
+            "description": "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information"
+          }
+        },
+        "BIDObjectID (quoteng_BIDObjectID)": {
+          "defaultValue": "2c823e6d-71b8-4e4f-b7fb-5546c652b06b",
+          "type": "String",
+          "metadata": {
+            "schemaName": "quoteng_BIDObjectID",
+            "description": "Object Id of the corresponding Microsoft 365 Group, see Authorization.md for more information"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "UserEmail",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "5115ba59-a072-4712-ae5b-083b2390e02d"
+          }
+        }
+      },
+      "actions": {
+        "List_FI_group_members": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "groupId": "@parameters('FIObjectID (quoteng_FIObjectID)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365groups",
+              "operationId": "ListGroupMembers",
+              "connectionName": "shared_office365groups"
+            }
+          },
+          "runAfter": {}
+        },
+        "Filter_FI_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('List_FI_group_members')?['body/value']",
+            "where": "@equals(item()?['userPrincipalName'],triggerBody()?['text'])"
+          },
+          "runAfter": {
+            "List_FI_group_members": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "isfi": {
+                  "title": "isFI",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                },
+                "istss": {
+                  "title": "isTSS",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                },
+                "isbid": {
+                  "title": "isBID",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "isfi": "@greaterOrEquals(length(body('Filter_FI_array')), 1)",
+              "istss": "@greaterOrEquals(length(body('Filter_TSS_array')), 1)",
+              "isbid": "@greaterOrEquals(length(body('Filter_BID_array')), 1)"
+            }
+          },
+          "runAfter": {
+            "Filter_FI_array": [
+              "Succeeded"
+            ],
+            "Filter_TSS_array": [
+              "Succeeded"
+            ],
+            "Filter_BID_array": [
+              "Succeeded"
+            ]
+          }
+        },
+        "List_TSS_group_members": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "groupId": "@parameters('TSSObjectID (quoteng_TSSObjectID)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365groups",
+              "operationId": "ListGroupMembers",
+              "connectionName": "shared_office365groups"
+            }
+          },
+          "runAfter": {}
+        },
+        "Filter_TSS_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('List_TSS_group_members')?['body/value']",
+            "where": "@equals(item()?['userPrincipalName'],triggerBody()?['text'])"
+          },
+          "runAfter": {
+            "List_TSS_group_members": [
+              "Succeeded"
+            ]
+          }
+        },
+        "List_BID_group_members": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "groupId": "@parameters('BIDObjectID (quoteng_BIDObjectID)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365groups",
+              "operationId": "ListGroupMembers",
+              "connectionName": "shared_office365groups"
+            }
+          },
+          "runAfter": {}
+        },
+        "Filter_BID_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('List_BID_group_members')?['body/value']",
+            "where": "@equals(item()?['userPrincipalName'],triggerBody()?['text'])"
+          },
+          "runAfter": {
+            "List_BID_group_members": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

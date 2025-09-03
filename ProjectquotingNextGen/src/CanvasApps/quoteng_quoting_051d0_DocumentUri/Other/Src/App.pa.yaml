@@ -1,0 +1,583 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |
+      =// This variable is for developer purposes. e.g. Stop auto navigate on the Loading Screen, show "Shared Action Button"-Container
+      Set(
+          gblEnableDeveloperMode,
+          false
+      );
+      // App Color Palette
+      Set(
+          gblAppColors,
+          {
+              // Primary Colors
+              Grenadier: ColorValue("#CF4B00"),
+              GrenadierAlpha: ColorValue("#CF4B0080"),
+              Clementine: ColorValue("#EC6602"),
+              Rose_Bud: ColorValue("#F9B591"),
+              Tuft_Bush: ColorValue("#FDDDCB"),
+              Blue_Lagoon: ColorValue("#02787D"),
+              Persian_Green: ColorValue("#009999"),
+              Persian_GreenTransparentStrong: ColorValue("#00999940"),
+              Persian_GreenTransparentWeak: ColorValue("#00999930"),
+              Monte_Carlo: ColorValue("#87D2D2"),
+              Botticelli: ColorValue("#C8E6E6"),
+              BotticelliAlpha: ColorValue("#C8E6E6B0"),
+              // Additional Colors
+              Picton_Blue: ColorValue("#3ABFED"),
+              Sail: ColorValue("#9DDFF6"),
+              Charlotte: ColorValue("#CEEFFB"),
+              Claret: ColorValue("#7A162D"),
+              Oriental_Pink: ColorValue("#C69B9E"),
+              Oyster_Pink: ColorValue("#E9D1D4"),
+              Jacksons_Purple: ColorValue("#2B2483"),
+              Blue_Bell: ColorValue("#9592C1"),
+              Blue_Haze: ColorValue("#CAC8E0"),
+              // Functional Colors
+              Monza1: ColorValue("#D9001D"),
+              Monza2: ColorValue("#E7001D"),
+              Froly: ColorValue("#F3808E"),
+              Cupid: ColorValue("#F9BFC7"),
+              Jewel: ColorValue("#197C3A"),
+              Green_Haze: ColorValue("#009A38"),
+              De_York: ColorValue("#80CD9C"),
+              Fringy_Flower: ColorValue("#BFE6CD"),
+              Gold: ColorValue("#FFD200"),
+              Egg_White: ColorValue("#FFF3BF"),
+              Transparent: ColorValue("#00000000"),
+              // Neutral Colors
+              Cod_Gray: ColorValue("#1A1A1A"),
+              Mine_Shaft: ColorValue("#333333"),
+              Gray: ColorValue("#808080"),
+              Nobel: ColorValue("#B3B3B3"),
+              Silver: ColorValue("#CCCCCC"),
+              Gallery: ColorValue("#EDEDED"),
+              Black: ColorValue("#000000"),
+              White: ColorValue("#FFFFFF"),
+              Gray_Disabled: RGBA(
+                  166,
+                  166,
+                  166,
+                  1
+              ),
+              Gray_DisabledTransparent: RGBA(
+                  166,
+                  166,
+                  166,
+                  0.8
+              ),
+              Gray_DisabledLight: RGBA(
+                  244,
+                  244,
+                  244,
+                  1
+              ),
+              Gray_DisabledLightTransparent: RGBA(
+                  244,
+                  244,
+                  244,
+                  0.8
+              ),
+              // Colors from the SHS Example App
+              LightGray: RGBA(
+                  242,
+                  242,
+                  242,
+                  1
+              )
+          }
+      );
+      Set(
+          gblAppTheming,
+          {
+              NoTabIndex: -1,
+              NoFocusedBorderThickness: 0,
+              Font: Font.'Open Sans',
+              btn_Font: Font.'Segoe UI',
+              txt_Font: Font.'Open Sans',
+              drp_Font: Font.'Open Sans',
+              chk_Font: Font.'Open Sans',
+              dte_Font: Font.'Open Sans',
+              btnTab_Font: Font.'Open Sans',
+              Caption_Font: Font.'Open Sans',
+              Caption_FontSize: 24,
+              Caption_FontWeight: FontWeight.Semibold,
+              Caption_FontColor: gblAppColors.Black,
+              Caption_Italic: false,
+              Caption_Underline: false,
+              nav_BgColor: gblAppColors.White,
+              screen_BgColor: gblAppColors.LightGray,
+              editContainer_BgColor: gblAppColors.White,
+              btn1_Color: gblAppColors.Persian_Green,
+              btn2_Color: gblAppColors.Clementine,
+              btn3_Color: gblAppColors.Botticelli,
+              btn4_Color: gblAppColors.Rose_Bud,
+              btn3_BorderColor: gblAppColors.Persian_Green,
+              btn4_BorderColor: gblAppColors.Clementine,
+              btn_FontColorPrimary: gblAppColors.White,
+              btn_FontColorSeconday: gblAppColors.Black,
+              ico1_Color: gblAppColors.Persian_Green,
+              ico2_Color: gblAppColors.Clementine,
+              ico_InvertedColor: gblAppColors.White,
+              gal_SelectedColor: gblAppColors.Clementine,
+              gal_SelectedBgColor: gblAppColors.Tuft_Bush,
+              gal_BgColor: gblAppColors.White,
+              gal_Spacing: 2,
+              gal_FocusedBorderColor: gblAppColors.Clementine,
+              gal_BorderColor: gblAppColors.Clementine,
+              gal_BorderThickness: 0,
+              gal_FocusedBorderThickness: 4,
+              gal_SummaryFontSize: 11,
+              gal_CaptionBackground: gblAppColors.Blue_Haze,
+              gal_CaptionBackgroundSelected: gblAppColors.Tuft_Bush,
+              gal_CaptionFontSize: 11,
+              gal_CaptionFontWeight: FontWeight.Bold,
+              gal_CaptionBorderRadiusTop: 20,
+              gal_CaptionBorderRadiusBottom: 0,
+              gal_TableHeaderFillColor: gblAppColors.Botticelli,
+              gal_TableHeaderFontSize: 10,
+              gal_TableFontSize: 9,
+              gal_TableTemplateSize: 47,
+              gal_ProjectTemplateSize: 47,
+              gal_ProjectTemplateSizeWithDescription: 47,
+              attachment_ThemeColor: gblAppColors.Tuft_Bush,
+              attachment_MaxAttachmentsColor: gblAppColors.Monza1,
+              attachment_NoAttachmentsColor: gblAppColors.Nobel,
+              popup_CaptionFontSize: 13,
+              popup_FontSize: 13,
+              popup_CaptionHeight: 40,
+              popup_BlurColor: gblAppColors.BotticelliAlpha,
+              popup_TitleFontColor: gblAppColors.White,
+              popup_TitleBgColor: gblAppColors.Clementine,
+              popup_TitleFontWeight: FontWeight.Normal,
+              popup_FontColor: gblAppColors.Black,
+              popup_FontWeight: FontWeight.Bold,
+              popup_BgColor: gblAppColors.White,
+              popup_IconColor: gblAppColors.Persian_Green,
+              lbl_FontSize: 13,
+              lbl_FontWeight: FontWeight.Normal,
+              lbl_Height: 40,
+              lbl_LineHeight: 1.2,
+              lbl_FontColor: gblAppColors.Black,
+              lbl_DisabledFontColor: gblAppColors.Gray_Disabled,
+              lbl_BorderColor: gblAppColors.Clementine,
+              lbl_FontSize_InlineErrorMessage: 9,
+              lbl_Height_InlineErrorMessage: 18,
+              lbl_FontWeightTableHeader: FontWeight.Bold,
+              lbl_FontSizeTableHeader: 13,
+              txt_Height: 32,
+              txt_FontSize: 13,
+              txt_BorderThickness: 1,
+              txt_FocusedBorderThickness: 2,
+              txt_BorderRadius: 0,
+              txt_PaddingTop: 5,
+              txt_PaddingLeft: 5,
+              txt_PaddingRight: 5,
+              txt_PaddingBottom: 5,
+              txt_BorderColor: gblAppColors.Clementine,
+              txt_Fill: gblAppColors.White,
+              txt_FontColor: gblAppColors.Black,
+              txt_HoverBorderColor: gblAppColors.Clementine,
+              txt_HoverFill: gblAppColors.Tuft_Bush,
+              txt_HoverFontColor: gblAppColors.Black,
+              txt_PressedBorderColor: gblAppColors.Clementine,
+              txt_PressedFill: gblAppColors.Tuft_Bush,
+              txt_PressedFontColor: gblAppColors.Black,
+              txt_FocusedBorderColor: gblAppColors.Grenadier,
+              txt_DisabledFill: gblAppColors.Gray_DisabledLight,
+              txt_DisabledFontColor: gblAppColors.Gray_Disabled,
+              txt_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              txt_FontWeight: FontWeight.Normal,
+              drp_Height: 32,
+              drp_FontSize: 13,
+              drp_BorderThickness: 1,
+              drp_FocusedBorderThickness: 2,
+              drp_BorderRadius: 0,
+              drp_PaddingTop: 5,
+              drp_PaddingLeft: 5,
+              drp_PaddingRight: 5,
+              drp_PaddingBottom: 5,
+              drp_BorderColor: gblAppColors.Clementine,
+              drp_ChevronBg: gblAppColors.Clementine,
+              drp_ChevronFg: gblAppColors.White,
+              drp_Fill: gblAppColors.White,
+              drp_FontColor: gblAppColors.Black,
+              drp_HoverChevronBg: gblAppColors.Clementine,
+              drp_HoverChevronFg: gblAppColors.White,
+              drp_HoverBorderColor: gblAppColors.Clementine,
+              drp_HoverFill: gblAppColors.Tuft_Bush,
+              drp_HoverFontColor: gblAppColors.Black,
+              drp_PressedBorderColor: gblAppColors.Clementine,
+              drp_PressedFill: gblAppColors.Tuft_Bush,
+              drp_PressedFontColor: gblAppColors.Black,
+              drp_FocusedBorderColor: gblAppColors.Grenadier,
+              drp_DisabledChevronBg: gblAppColors.Gray_DisabledLight,
+              drp_DisabledChevronFg: gblAppColors.White,
+              drp_DisabledFill: gblAppColors.Gray_DisabledLight,
+              drp_DisabledFontColor: gblAppColors.Gray_Disabled,
+              drp_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              drp_FontWeight: FontWeight.Normal,
+              drp_SelectionFontColor: gblAppColors.Black,
+              drp_SelectionFill: gblAppColors.Tuft_Bush,
+              btn_Height: 35,
+              btn_Width: 140,
+              btn_FontSize: 14,
+              btn_BorderThickness: 2,
+              btn_FocusedBorderThickness: 4,
+              btn_BorderRadius: 20,
+              btn_PaddingTop: 5,
+              btn_PaddingLeft: 5,
+              btn_PaddingRight: 5,
+              btn_PaddingBottom: 5,
+              btnPrimary_BorderColor: gblAppColors.Persian_Green,
+              btnPrimary_Fill: gblAppColors.Persian_Green,
+              btnPrimary_FontColor: gblAppColors.White,
+              btnPrimary_HoverBorderColor: gblAppColors.Persian_Green,
+              btnPrimary_HoverFill: gblAppColors.Botticelli,
+              btnPrimary_HoverFontColor: gblAppColors.Black,
+              btnPrimary_PressedBorderColor: gblAppColors.Persian_Green,
+              btnPrimary_PressedFill: gblAppColors.Blue_Lagoon,
+              btnPrimary_PressedFontColor: gblAppColors.White,
+              btnPrimary_FocusedBorderColor: gblAppColors.Blue_Lagoon,
+              btnPrimary_DisabledFill: gblAppColors.Gray_DisabledLight,
+              btnPrimary_DisabledFontColor: gblAppColors.Gray_Disabled,
+              btnPrimary_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              btnPrimary_FontWeight: FontWeight.Normal,
+              btnSeconday_BorderColor: gblAppColors.Botticelli,
+              btnSeconday_Fill: gblAppColors.Botticelli,
+              btnSeconday_FontColor: gblAppColors.Black,
+              btnSeconday_HoverBorderColor: gblAppColors.Botticelli,
+              btnSeconday_HoverFill: gblAppColors.Persian_Green,
+              btnSeconday_HoverFontColor: gblAppColors.White,
+              btnSeconday_PressedBorderColor: gblAppColors.Botticelli,
+              btnSeconday_PressedFill: gblAppColors.Blue_Lagoon,
+              btnSeconday_PressedFontColor: gblAppColors.White,
+              btnSeconday_FocusedBorderColor: gblAppColors.Persian_Green,
+              btnSeconday_DisabledFill: gblAppColors.Gray_DisabledLight,
+              btnSeconday_DisabledFontColor: gblAppColors.Gray_Disabled,
+              btnSeconday_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              btnSeconday_FontWeight: FontWeight.Normal,
+              btnDelete_BorderColor: gblAppColors.Monza2,
+              btnDelete_Fill: gblAppColors.Monza2,
+              btnDelete_FontColor: gblAppColors.White,
+              btnDelete_HoverBorderColor: gblAppColors.Monza2,
+              btnDelete_HoverFill: gblAppColors.Froly,
+              btnDelete_HoverFontColor: gblAppColors.Black,
+              btnDelete_PressedBorderColor: gblAppColors.Monza2,
+              btnDelete_PressedFill: gblAppColors.Monza1,
+              btnDelete_PressedFontColor: gblAppColors.White,
+              btnDelete_FocusedBorderColor: gblAppColors.Monza1,
+              btnDelete_DisabledFill: gblAppColors.Gray_DisabledLight,
+              btnDelete_DisabledFontColor: gblAppColors.Gray_Disabled,
+              btnDelete_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              btnDelete_FontWeight: FontWeight.Normal,
+              btnTab_LayoutGap: 1,
+              btnTab_LayoutPaddingLeft: 2,
+              btnTab_LayoutPaddingRight: 20,
+              btnTab_BorderColor: gblAppColors.Blue_Lagoon,
+              btnTab_Fill: gblAppColors.Persian_Green,
+              btnTab_FontColor: gblAppColors.White,
+              btnTab_HoverBorderColor: gblAppColors.Persian_Green,
+              btnTab_HoverFill: gblAppColors.Botticelli,
+              btnTab_HoverFontColor: gblAppColors.Black,
+              btnTab_PressedBorderColor: gblAppColors.Persian_Green,
+              btnTab_PressedFill: gblAppColors.Blue_Lagoon,
+              btnTab_PressedFontColor: gblAppColors.White,
+              btnTab_FocusedBorderColor: gblAppColors.Blue_Lagoon,
+              btnTab_DisabledFill: gblAppColors.Botticelli,
+              btnTab_DisabledFontColor: gblAppColors.Black,
+              btnTab_DisabledBorderColor: gblAppColors.Blue_Lagoon,
+              btnTab_IconColor: gblAppColors.White,
+              btnTab_LoadingSpinnerColor: gblAppColors.Clementine,
+              btnTab_FontWeight: FontWeight.Normal,
+              btnTab_BorderThickness: 1,
+              btnTab_FocusedBorderThickness: 4,
+              btnTab_Height: 35,
+              btnTab_Width: 180,
+              btnTab_IconWidth: 35,
+              btnTab_PaddingBottom: 5,
+              btnTab_PaddingLeft: 5,
+              btnTab_PaddingRight: 5,
+              btnTab_PaddingTop: 5,
+              btnTab_BorderRadiusBottom: 20,
+              btnTab_BorderRadiusTop: 0,
+              btnTab_FontSize: 12,
+              btnBrdCrmb_Font: Font.'Segoe UI',
+              btnBrdCrmb_Height: 40,
+              btnBrdCrmb_Width: 200,
+              btnBrdCrmb_FontSize: 12,
+              btnBrdCrmb_BorderThickness: 0,
+              btnBrdCrmb_FocusedBorderThickness: 2,
+              btnBrdCrmb_BorderRadius: 20,
+              btnBrdCrmb_PaddingTop: 5,
+              btnBrdCrmb_PaddingLeft: 5,
+              btnBrdCrmb_PaddingRight: 5,
+              btnBrdCrmb_PaddingBottom: 5,
+              btnBrdCrmb_BorderColor: gblAppColors.Transparent,
+              btnBrdCrmb_Fill: gblAppColors.Transparent,
+              btnBrdCrmb_FontColor: gblAppColors.Black,
+              btnBrdCrmb_HoverBorderColor: gblAppColors.Clementine,
+              btnBrdCrmb_HoverFill: gblAppColors.Rose_Bud,
+              btnBrdCrmb_HoverFontColor: gblAppColors.Black,
+              btnBrdCrmb_PressedBorderColor: gblAppColors.Clementine,
+              btnBrdCrmb_PressedFill: gblAppColors.Grenadier,
+              btnBrdCrmb_PressedFontColor: gblAppColors.White,
+              btnBrdCrmb_FocusedBorderColor: gblAppColors.Grenadier,
+              btnBrdCrmb_DisabledFill: gblAppColors.Transparent,
+              btnBrdCrmb_DisabledFontColor: gblAppColors.Transparent,
+              btnBrdCrmb_DisabledBorderColor: gblAppColors.Transparent,
+              btnBrdCrmb_FontWeight: FontWeight.Semibold,
+              icoBrdCrmb_Color: gblAppColors.Clementine,
+              ico_Color: gblAppColors.Persian_Green,
+              ico_SecoundColor: gblAppColors.Botticelli,
+              ico_BgColor: gblAppColors.Transparent,
+              ico_FocusColor: gblAppColors.Persian_Green,
+              icoError_Color: gblAppColors.Monza2,
+              icoError_HoverColor: gblAppColors.Froly,
+              icoError_FocusColor: gblAppColors.Monza1,
+              chk_Height: 30,
+              chk_FontSize: 13,
+              chk_BorderThickness: 0,
+              chk_FocusedBorderThickness: 2,
+              chk_BorderRadius: 0,
+              chk_PaddingTop: 0,
+              chk_PaddingLeft: 0,
+              chk_PaddingRight: 0,
+              chk_PaddingBottom: 0,
+              chk_BorderColor: gblAppColors.Clementine,
+              chk_Fill: gblAppColors.Transparent,
+              chk_FontColor: gblAppColors.Black,
+              chk_HoverBorderColor: gblAppColors.Transparent,
+              chk_HoverFill: gblAppColors.Transparent,
+              chk_HoverFontColor: gblAppColors.Black,
+              chk_PressedBorderColor: gblAppColors.Transparent,
+              chk_PressedFill: gblAppColors.Transparent,
+              chk_PressedFontColor: gblAppColors.Black,
+              chk_FocusedBorderColor: gblAppColors.GrenadierAlpha,
+              chk_DisabledFill: gblAppColors.Transparent,
+              chk_DisabledFontColor: gblAppColors.Gray_Disabled,
+              chk_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              chk_FontWeight: FontWeight.Normal,
+              chk_CheckboxBgFill: gblAppColors.White,
+              chk_CheckboxBorderColor: gblAppColors.Clementine,
+              chk_CheckboxSize: 36,
+              chk_CheckmarkFill: gblAppColors.Clementine,
+              chk_SelectedBgColor: gblAppColors.Oyster_Pink,
+              tgl_OnColor: gblAppColors.Clementine,
+              tgl_Size: 12,
+              tgl_PressedBorderColor: gblAppColors.White,
+              tgl_FocusedBorderColor: gblAppColors.Clementine,
+              tgl_FocusedBorderThickness: 2,
+              tgl_BorderStyle: BorderStyle.None,
+              tgl_BorderColor: gblAppColors.White,
+              tgl_Height: 22,
+              tgl_HoverBorderColor: gblAppColors.Clementine,
+              iconButton_Diameter: 42,
+              iconButton_BorderRadius: 100,
+              iconButton_BorderColor: gblAppColors.Persian_Green,
+              iconButton_BorderThickness: 0,
+              iconButton_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              iconButton_DisabledFill: gblAppColors.Gray_DisabledTransparent,
+              iconButton_Fill: gblAppColors.Botticelli,
+              iconButton_FillTransparent: gblAppColors.Transparent,
+              iconButton_FocusedBorderColor: gblAppColors.Blue_Lagoon,
+              iconButton_FocusedBorderThickness: 2,
+              iconButton_HoverBorderColor: gblAppColors.Blue_Lagoon,
+              iconButton_HoverFill: gblAppColors.Persian_GreenTransparentWeak,
+              iconButton_PressedBorderColor: gblAppColors.Blue_Lagoon,
+              iconButton_PressedFill: gblAppColors.Persian_GreenTransparentStrong,
+              dte_Height: 32,
+              dte_FontSize: 13,
+              dte_BorderThickness: 1,
+              dte_FocusedBorderThickness: 2,
+              dte_BorderRadius: 0,
+              dte_PaddingTop: 5,
+              dte_PaddingLeft: 5,
+              dte_PaddingRight: 5,
+              dte_PaddingBottom: 5,
+              dte_BorderColor: gblAppColors.Clementine,
+              dte_IconBg: gblAppColors.Clementine,
+              dte_IconFg: gblAppColors.White,
+              dte_Fill: gblAppColors.White,
+              dte_FontColor: gblAppColors.Black,
+              dte_HoverIconBg: gblAppColors.Clementine,
+              dte_HoverIconFg: gblAppColors.White,
+              dte_HoverBorderColor: gblAppColors.Clementine,
+              dte_HoverFill: gblAppColors.Tuft_Bush,
+              dte_HoverFontColor: gblAppColors.Black,
+              dte_PressedBorderColor: gblAppColors.Clementine,
+              dte_PressedFill: gblAppColors.Tuft_Bush,
+              dte_PressedFontColor: gblAppColors.Black,
+              dte_FocusedBorderColor: gblAppColors.Grenadier,
+              dte_DisabledIconBg: gblAppColors.Gray_DisabledLight,
+              dte_DisabledIconFg: gblAppColors.White,
+              dte_DisabledFill: gblAppColors.Gray_DisabledLight,
+              dte_DisabledFontColor: gblAppColors.Gray_Disabled,
+              dte_DisabledBorderColor: gblAppColors.Gray_DisabledLight,
+              dte_FontWeight: FontWeight.Normal,
+              dte_SelectionFontColor: gblAppColors.Black,
+              dte_SelectionFill: gblAppColors.Tuft_Bush,
+              img_FocusColor: gblAppColors.Persian_Green,
+              spinner_ColorBold: gblAppColors.Clementine,
+              spinner_ColorTrack: gblAppColors.Tuft_Bush,
+              btn_BackgroundColorDelete: gblAppColors.Monza1,
+              btn_BackgroundColorApply: gblAppColors.Green_Haze,
+              headerColor_FI: gblAppColors.Jewel,
+              headerColor_TSS: gblAppColors.Gold,
+              headerColor_BID: gblAppColors.White,
+              headerColor_Default: gblAppColors.White,
+              headerScreenHeight: 76,
+              headerScreenRoleHeight: 4,
+              lbl_Printing_HeaderSize: 18,
+              lbl_Printing_ValueSize: 15,
+              lbl_Printing_ContainerHeaderSize: 90,
+              lbl_Printing_CaptionSize: 34,
+              shp_FilterSeperator: gblAppColors.Botticelli
+          }
+      );
+
+      //#BeginDuplicatedCode
+      //InitNavigateToCollections()
+      //#Code
+      ClearCollect(colNavigationToolBarScreens, [
+          {ScreenName: 'Quote Line Edit Screen'.Name, DisplayName: "Quote", Icon: Blank(), Screen: 'Quote Line Edit Screen'},
+          {ScreenName: 'Portfolio & Options Edit Screen'.Name, DisplayName: "Configuration", Icon: Blank(), Screen: 'Portfolio & Options Edit Screen'},
+          {ScreenName: 'Customer Categories Screen'.Name, DisplayName: "Customer Categories", Icon: Blank(), Screen: 'Customer Categories Screen'},
+          {ScreenName: 'Summary Screen'.Name, DisplayName: "Summary", Icon: Blank(), Screen: 'Summary Screen'},
+          {ScreenName: "Project Settings", DisplayName: "", Icon: Icon.Settings, Screen: 'Add Project Screen'},
+          {ScreenName: "Discard", DisplayName: "", Icon: Blank(), Screen: 'Quote Line Edit Screen'},
+      ]);
+      //#EndDuplicatedCode
+
+      With(
+          {meta: ParseJSON(GetGenericMetaData.Run().result)},
+          With({defaultMenuLookUp: ForAll(Table(meta.defaultMenuTable), {Property: Value.Property, Value: Value.Value})},
+              Set(
+                  gblMetaData,
+                  {
+                      defaultQuote: Text(meta.defaultQuote),
+                      countries: ForAll(
+                          Table(meta.countries),
+                          {
+                              Country: Text(Value.Country),
+                              'Country Code': Text(Value.'Country Code')
+                          }
+                      ),
+                      defaultMenuTable: {
+                          'Service Margin in %': LookUp(defaultMenuLookUp, Property = "Service Margin in %", Value(Value, "en-US")),
+                          'Warranty (GWL)': LookUp(defaultMenuLookUp, Property = "Warranty (GWL)", Value(Value, "en-US")),
+                          'Sales Margin (VSP)': LookUp(defaultMenuLookUp, Property = "Sales Margin (VSP)", Value(Value, "en-US")),
+                          Currency: LookUp(defaultMenuLookUp, Property = "Currency", Value)
+                      },
+                      cpqEnvironments: ForAll(Table(meta.cpqEnvironments),
+                          {
+                              Name: Text(Value.Name),
+                              URL: Text(Value.URL)
+                          }
+                      ),
+                      OrderStepSize: 1000000
+                  }
+              )
+          )
+      );
+      Set(
+          IsFI,
+          false
+      );
+      Set(
+          IsTSS,
+          false
+      );
+      Set(
+          IsBID,
+          false
+      );
+      With(
+          {objectId: GetGroupsObjectId.Run()},
+          If(
+              !IsBlank(
+                  LookUp(
+                      Office365Groups.ListGroupMembers(objectId.bid).value,
+                      userPrincipalName = User().Email
+                  )
+              ),
+              Set(
+                  IsBID,
+                  true
+              )
+          );
+          If(
+              !IsBlank(
+                  LookUp(
+                      Office365Groups.ListGroupMembers(objectId.tss).value,
+                      userPrincipalName = User().Email
+                  )
+              ),
+              Set(
+                  IsTSS,
+                  true
+              )
+          );
+          If(
+              !IsBlank(
+                  LookUp(
+                      Office365Groups.ListGroupMembers(objectId.fi).value,
+                      userPrincipalName = User().Email
+                  )
+              ),
+              Set(
+                  IsFI,
+                  true
+              )
+          )
+      );
+      If(
+          IsBID,
+          Set(
+              IsTSS,
+              false
+          );
+          Set(
+              IsFI,
+              false
+          );
+      );
+      If(
+          IsTSS,
+          Set(
+              IsFI,
+              false
+          );
+      );
+      Clear(colActiveRoles);
+      If(
+          IsBID,
+          Collect(
+              colActiveRoles,
+              "BID"
+          )
+      );
+      If(
+          IsTSS,
+          Collect(
+              colActiveRoles,
+              "TSS"
+          )
+      );
+      If(
+          IsFI,
+          Collect(
+              colActiveRoles,
+              "FI"
+          )
+      );
+    StartScreen: ='Project Overview Screen'
+    Theme: =PowerAppsTheme

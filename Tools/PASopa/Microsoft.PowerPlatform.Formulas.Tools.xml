@@ -1,0 +1,634 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Microsoft.PowerPlatform.Formulas.Tools</name>
+    </assembly>
+    <members>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument">
+            <summary>
+            Represents a PowerApps document.  This can be save/loaded from a MsApp or Source representation. 
+            This is a full in-memory representation of the msapp file. 
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument.CurrentSourceVersion">
+            <summary>
+            Current source format version. 
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument.LoadFromMsapp(System.String)">
+            <summary>
+            Load an .msapp file for a Canvas Document. 
+            </summary>
+            <param name="fullPathToMsApp">path to an .msapp file</param>
+            <returns>A tuple of the document and errors and warnings. If there are errors, the document is null.  </returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument.SaveToSources(System.String,System.String)">
+            <summary>
+            Save the document in a textual source format that can be checked into source control
+            </summary>
+            <param name="pathToSourceDirectory"></param>
+            <param name="verifyOriginalPath">true if we should immediately repack the sources to verify they successfully roundtrip. </param>
+            <returns></returns>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.ChecksumMaker">
+            <summary>
+            Create a checksum over an .msapp file.
+            Must be tolerant to JSON files being non-canonical.
+            To aide in computing, allow checksum is computed out of order .
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.ChecksumMaker.GetChecksumVersion(System.String)">
+            <summary>
+            Checksum version is of the format: C int version hash. Eg. C6_S88Ujgp7HEnrT7m55yNtgjimcgSoY70Krf8k2HecWYA=
+            This method extracts the int version of the checksum.
+            </summary>
+            <param name="checksum">The checksum.</param>
+            <returns>Returns the int version of the checksum</returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.ChecksumMaker.GetChecksum">
+            <summary>
+            Called after all files are added to get a checksum.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Collections.LazyList`1">
+            <summary>
+            Allows the accumulation of a large number of individual elements,
+            which can then be combined into a single collection at the end of
+            the operation without the creation of many intermediate large
+            memory blocks.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Collections.LazyList`1.With(System.Collections.Generic.IEnumerable{`0})">
+            <summary>
+            Gives a new list with the given elements after the elements in this list.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Collections.LazyList`1.With(`0[])">
+            <summary>
+            Gives a new list with the given elements after the elements in this list.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Collections.LazyList`1.Of(`0[])">
+            <summary>
+            Create a new LazyList with the given starting set of values.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Collections.LazyList`1.Of(System.Collections.Generic.IEnumerable{`0})">
+            <summary>
+            Create a new LazyList with the given starting set of values.
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.ControlTemplates.ControlMetadataXNames.SupportsSetFocusAttribute">
+            <summary>
+            Whether `SetFocus` function in PowerApps language can be used on the control
+            </summary>
+            <remarks>
+            The SetFocus function requests a control to focus itself.
+            This capability does not indicate whether a control is tabbable
+            or focusable through other means.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.EditorState.ControlState">
+            <summary>
+            Per control, this is the studio state content that doesn't wind up in the IR
+            Similar to <seealso cref="T:Microsoft.PowerPlatform.Formulas.Tools.ControlInfoJson.Item"/> without the info encoded by .pa
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.EditorState.ControlTreeState">
+            <summary>
+            Represents the top level of an editor state and its control tree.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.EditorState.ControlTreeState.TopParentName">
+            <summary>
+            The name of the top level control for the editor state.
+            Every control in `ControlStates` will have this set as
+            the `TopParentControl`.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.EditorState.ControlTreeState.ControlStates">
+            <summary>
+            Collection of <seealso cref="T:Microsoft.PowerPlatform.Formulas.Tools.EditorState.ControlState"/> objects for
+            this editor state.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.EditorState.DynamicPropertyState">
+            <summary>
+            Contains property state for AutoLayout properties not written to .pa
+            <see cref="T:Microsoft.PowerPlatform.Formulas.Tools.ControlInfoJson.DynamicPropertyJson"/>
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.EditorState.PropertyState">
+            <summary>
+            Contains property state not written to .pa
+            <see cref="T:Microsoft.PowerPlatform.Formulas.Tools.ControlInfoJson.RuleEntry"/>
+            After ControlPropertyState is cleaned up by studio, that should get merged into this
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Entropy.LocalDatabaseReferencesAsEmpty">
+            <summary>
+            Sometimes, an empty LocalDatabaseReferences is serialized as "" or {}.<br />
+            Need to track which so we can round-trip.<br />
+            if true: "".   Else,  "{}".<br />
+            Note: Both possible values of this field indicate that  LocalDatabaseReferences  was empty.
+            Therefore the value of this field should not be used to check whether LocalDatabaseReferences was empty or not.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Entropy.WasLocalDatabaseReferencesEmpty">
+            <summary>
+            Tracks whether LocalDatabaseReferences  was empty or not.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Entropy.DoesTestStepsMetadataExist">
+            <summary>
+            Tracks whether TestStepsMetadata is empty or not.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IO.ControlPath">
+            <summary>
+            This represents a path to a control in a control tree
+            Each segment is a control name
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IO.DirectoryReader">
+            <summary>
+            Abstraction over file system. 
+            Helps organize full path, relative paths
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IO.DirectoryWriter">
+            <summary>
+            Abstraction over file system. 
+            Helps organize full path, relative paths
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.DirectoryWriter.FileExists(System.String,System.String)">
+            <summary>
+            Checks if the file exists in the specified subdirectory.
+            </summary>
+            <param name="subdir">The subdirectory</param>
+            <param name="filename">Name of  the file.</param>
+            <returns>True if the file exists.</returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.DirectoryWriter.ValidateSafeToDelete(Microsoft.PowerPlatform.Formulas.Tools.ErrorContainer)">
+            <summary>
+            Returns true if it's either an empty directory or it contains CanvasManifest.json file.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.GetResourceRelativePath(Microsoft.PowerPlatform.Formulas.Tools.Schemas.ContentKind)">
+            <summary>
+            Relative path of the file depends on the fileType. eg: Image files go into "Assets\Images\"
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.GetRelativePath(System.String,System.String)">
+            <summary>
+            Create a relative path from one path to another. Paths will be resolved before calculating the difference.
+            Default path comparison for the active platform will be used (OrdinalIgnoreCase for Windows or Mac, Ordinal for Unix).
+              basePath:     C:\foo
+              full: c:\foo\bar\hi.txt
+              returns "bar\hi.txt"
+            </summary>
+            <param name="relativeTo">The source path the output should be relative to. This path is always considered to be a directory.</param>
+            <param name="fullPathFile">The destination path. This is always a full path to a file.</param>
+            <returns>The relative path or path if the paths don't share the same root.</returns>
+            <exception cref="T:System.ArgumentNullException">Thrown if <paramref name="relativeTo"/> or path is <c>null</c> or an empty string.</exception>
+            <remarks>
+            Want to use Path.GetRelativePath() from Net 2.1. But since we target netstandard 2.0, we need to shim it.
+            Convert to URIs and make the relative path. 
+            see https://stackoverflow.com/questions/275689/how-to-get-relative-path-from-absolute-path
+            For reference, see Core's impl at: https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/IO/Path.cs#L861
+            </remarks>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.EscapeFilename(System.String)">
+            <summary>
+            For writing out to a director.
+            </summary>
+            <param name="path"></param>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.UnEscapeFilename(System.String)">
+            <summary>
+            Unescaped is backwards compat.
+            </summary>
+            <param name="path"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.TruncateNameIfTooLong(System.String)">
+            <summary>
+            If the name length is longer than 50, it is truncated and appended with a hash (to avoid collisions).
+            Checks the length of the escaped name, since its possible that the length is under 60 before escaping but goes beyond 60 later.
+            We do modulo by 1000 of the hash to limit it to 3 characters.
+            </summary>
+            <param name="name">The name that needs to be truncated.</param>
+            <returns>Returns the truncated name if the escaped version of it is longer than 50 characters.</returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.TruncateName(System.String,System.Int32)">
+            <summary>
+            Truncates a string with the given length and strips off incomplete escape characters if any.
+            Each EscapeChar (%) must be followed by two integer values if that is not the case then it is likely that the truncation left incomplete escapes.
+            </summary>
+            <param name="name">The string to be truncated</param>
+            <param name="length">The max length of the truncated string.</param>
+            <returns>Truncated string.</returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.GetHash(System.String)">
+            <summary>
+            djb2 algorithm to compute the hash of a string
+            This must be deterministic and stable since it's used in file names
+            </summary>
+            <param name="str">The string for which we need to compute the hash.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.IO.FilePath.HandleFileNameCollisions(System.String)">
+            <summary>
+            If there is a collision in the filename then it generates a new name for the file by appending '_1', '_2' ... to the filename.S
+            </summary>
+            <param name="path">The string representation of the path including filename.</param>
+            <returns>Returns the updated path which has new filename.</returns>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IO.TempFile">
+            <summary>
+            Return a full path for a temporary file, and delete it at Dispose.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IO.TempDir">
+            <summary>
+            Return a unique temporary directory and delete it at Dispose
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.IR.IRNode.SourceSpan">
+            <summary>
+            Source Locations are only present when reading from source
+            And should not be expected during the unpack operation
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IR.BlockNode">
+            <summary>
+            Represents block construct, may have 0-N child blocks and 0-N properties
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IR.TypedNameNode">
+             <summary>
+             Represents names with types like
+             lblTest As label:
+            
+             where
+             Identifier = lblTest
+             Kind = label
+             </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.IR.TypedNameNode.Kind">
+            <summary>
+            Kind is not required in all cases.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.IR.TypeNode">
+            <summary>
+            Represents a template like `label` or `gallery.HorizontalGallery`
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.JsonConverters.JsonDateTimeConverter.ParseDate(System.String)">
+            <summary>
+            Assumes input to be universal and formatted according to
+            <see cref="P:System.Globalization.CultureInfo.InvariantCulture"/>, then parses the input as DateTime 
+            and returns it.
+            </summary>
+            <param name="dateString"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.JsonConverters.JsonDateTimeConverter.WriteDate(System.DateTime)">
+            <summary>
+            Converts date to utc and returns it a string formatted according to
+            <see cref="P:System.Globalization.CultureInfo.InvariantCulture"/>.
+            </summary>
+            <returns>Date as string</returns>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.JsonConverters.JsonNormalizer">
+            <summary>
+            Write out Json in a normalized sorted order. 
+            Orders properties, whitespace/indenting, etc.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.JsonConverters.JsonVersionConverter">
+            <summary>
+            Used to serialize and deserialize <see cref="T:System.Version"/>
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Error">
+            <summary>
+            An Error or warning encountered while doing a source operation. 
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.ErrorCode">
+            <summary>
+            Error codes from reading, writing (compiling) a document.
+            These numbers must stay stable. 
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.ErrorContainer">
+            <summary>
+            Container for errors (which may have prevented the operation)
+            or warnings (which are informational, but could be ignored).
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Parser.CharacterUtils.UniCatFlags">
+            <summary>
+            Bit masks of the UnicodeCategory enum. A couple extra values are defined
+            for convenience for the C# lexical grammar.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlObjectAttribute">
+            <summary>
+            Specifies that a object should be serialized to YAML.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlObjectAttribute.Name">
+            <summary>
+            Name of the object in the YAML file.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPropertyAttribute">
+            <summary>
+            Specifies that a property should be serialized to YAML.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPropertyAttribute.Name">
+            <summary>
+            Name of the property in the YAML file.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPropertyAttribute.Order">
+            <summary>
+            Order in which the property should be serialized.
+            If not specified, the property will be serialized last.
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPropertyAttribute.DefaultValue">
+            <summary>
+            Default value of the property.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPropertyAttribute.CompareTo(Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPropertyAttribute)">
+            <summary>
+            Compare the order of this property to another.
+            </summary>
+            <param name="other"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlConverter">
+            <summary>
+            Convert a dictionary to and from yaml
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlLexer">
+            <summary>
+            Helper to read our strict subset of Yaml.
+            Give useful errors on things outside of the subset.
+            See https://yaml.org/
+            This will strip '=' signs at the start of single property values. 
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlLexer.CurrentLine">
+            <summary>
+            Current line number. 1-based.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlLexer.ReadNext">
+            <summary>
+            Get the next token in the stream. Returns an EOF at the end of document. 
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPocoDeserializer">
+            <summary>
+            Deserializer from Yaml 
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPocoSerializer">
+            <summary>
+            Serializer for Writing POCOs as canonical yaml. 
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPocoSerializer.CanonicalWrite(System.IO.TextWriter,System.Object)">
+            <summary>
+            Write the object out to the stream in a canonical way. Such as:
+            - object ordering
+            - encodings
+            - multi-line
+            - newlines
+            </summary>
+            <param name="writer"></param>
+            <param name="obj"></param>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPocoSerializer.Serialize(System.Object,System.String)">
+            <summary>
+            Serialize the object to the stream.
+            </summary>
+            <param name="obj"></param>
+            <param name="name">Object name in Yaml</param>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlPocoSerializer.WriteCanonicalList(Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlWriter,System.Collections.Generic.List{System.Collections.Generic.KeyValuePair{System.String,System.Object}})">
+            <summary>
+            Write a list of properties (such as an object or dictionary) in an ordered way.
+            </summary>
+            <param name="yaml"></param>
+            <param name="list"></param>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlToken">
+            <summary>
+            A yaml token in the file. 
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlToken.Property">
+            <summary>
+            The name of a property. Valid for Property and StartObj kinds. 
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlToken.Value">
+            <summary>
+            The contents of a Property. Valid for Property kinds. 
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlTokenKind.Property">
+            <summary>
+            A property. Could be 
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlTokenKind.StartObj">
+            <summary>
+            The start of an object. 
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlTokenKind.EndObj">
+            <summary>
+            End of an object. Matches with StartObj. 
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlTokenKind.EndOfFile">
+            <summary>
+            End of the file
+            </summary>
+        </member>
+        <member name="F:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlTokenKind.Error">
+            <summary>
+            Represents a lex error. 
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlWriter">
+            <summary>
+            Helper to write out a safe subset of Yaml.
+            Notably, property values are always either multi-line escaped or
+            prefixed with '=' to block yaml from treating it as a yaml expression.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.Yaml.YamlWriter.WriteProperty(System.String,System.String,System.Boolean)">
+            <summary>
+            Safely write a property. Based on the value, will chose whether single-line (and prefix with an '=')
+            or multi-line and pick the right the escape. 
+            </summary>
+            <param name="propertyName"></param>
+            <param name="value"></param>
+            <param name="includeEquals"></param>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.Schemas.ComponentDependencyInfo">
+            <summary>
+            Describes Properties.LibraryDependencies, which is an ordered json array of these.
+            Each item means a component was downloaded from a library. 
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Schemas.CustomPropertyJson.ScopeVariableInfo.ScopePropertyDataType">
+            <summary>
+            Corresponds to <see cref="T:Microsoft.PowerPlatform.Formulas.Tools.Schemas.PropertyDataType"/>
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Schemas.PcfTemplateJson.Name">
+            <summary>
+            The name of the pcf template
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Schemas.PcfTemplateJson.Version">
+            <summary>
+            The version of this pcf template
+            </summary>
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.Schemas.PcfTemplateJson.PcfConversions">
+            <summary>
+            The conversion information for aligning different version templates to this version
+            </summary>      
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.ControlInfoJson.Item.SkipWriteToSource">
+            These properties should be part of the IR and studio state stuff, but not part of the json
+            Split these out when refactoring
+        </member>
+        <member name="P:Microsoft.PowerPlatform.Formulas.Tools.DataSourceDefinition.UnusedDataSources">
+            <summary>
+            Tracks the unused data sources for the dataset this data source definition belongs too
+            It is IReadOnlyDictionary to avoid mutations as all definitions with same DatasetName share the same instance
+            This is done to avoid copying which could be expensive.
+            Read Only makes the shared instance virtually immutable.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.SourceSerializer.WriteTopParent(Microsoft.PowerPlatform.Formulas.Tools.IO.DirectoryWriter,Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument,System.String,Microsoft.PowerPlatform.Formulas.Tools.IR.BlockNode,System.String,System.String)">
+            This writes out the IR, editor state cache, and potentially component templates
+            for a single top level control, such as the App object, a screen, or component
+            Name refers to the control name
+            Only in case of AppTest, the topParentName is passed down, since for AppTest the TestSuites are sharded into individual files.
+            We truncate the control names to limit it to 50 charactes length (escaped name).
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.SourceSerializer.ValidateIfTemplateExists(Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument,Microsoft.PowerPlatform.Formulas.Tools.IR.BlockNode,Microsoft.PowerPlatform.Formulas.Tools.IR.BlockNode,Microsoft.PowerPlatform.Formulas.Tools.ErrorContainer)">
+            <summary>
+            This method validates if the templates being references in the sources do exist.
+            </summary>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.SourceSerializer.AddTestSuiteControl(Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument,Microsoft.PowerPlatform.Formulas.Tools.IR.BlockNode)">
+            Adds TestSuite as a child control of AppTest control
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.TransformResourceJson.PersistOrderingOfResourcesJsonEntries(Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument)">
+            <summary>
+            Persists the original order of resources in Resources.json in Entropy.
+            </summary>
+            <param name="app">The app.</param>
+        </member>
+        <member name="M:Microsoft.PowerPlatform.Formulas.Tools.TransformResourceJson.AddLocalAssetEntriesToResourceJson(Microsoft.PowerPlatform.Formulas.Tools.CanvasDocument)">
+            <summary>
+            Adds the entries of LocalFile assets to the Resources.json in an ordered manner.
+            </summary>
+            <param name="app">The app.</param>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.SourceTransforms.ComponentDefinitionTransform">
+            <summary>
+            This class is responsible for updating the Types in IR for component definitions
+            And informing the later-run ComponentInstanceTransform about what updates happened.
+            On load from msapp, this changes the type from a guid to Canvas/Data/Function component
+            and adds the guid -> control name pair to the ComponentInstanceTransform to be applied later.
+            The reverse is true for writing to msapp
+            This must always be run before the ComponentInstanceTransform in both directions
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.SourceTransforms.GroupControlTransform">
+            <summary>
+            This class is responsible for rewriting group control definitions based on the GroupedControlsKey
+            present in the definition of group controls.
+            All controls present in that array should be treated as children of the group control
+            to match the experience in studio.
+            The implementation here is a little different from an ordinary template-based transform,
+            since the transform deals with controls that are peers within the IR.
+            As such, it needs to be run on the Parent of the group control, not on the group control itself.
+            </summary>
+        </member>
+        <member name="T:Microsoft.PowerPlatform.Formulas.Tools.SourceTransforms.IControlTemplateTransform">
+            <summary>
+            Interface for changing controls based on the template
+            AfterParse must be symmetric with BeforeWrite
+            They are applied bottom-up, so any child controls will have been already transformed by the time these are called
+            </summary>
+        </member>
+        <member name="F:Microsoft.AppMagic.Authoring.Persistence.DataComponentDefinitionKind.Extension">
+            <summary>
+            Data component type mirrors a CDS entity.
+            </summary>
+        </member>
+        <member name="F:Microsoft.AppMagic.Authoring.Persistence.DataComponentDefinitionKind.Composition">
+            <summary>
+            Component has its own type. e.g. combination of one or more entities
+            </summary>
+        </member>
+        <member name="F:Microsoft.AppMagic.Authoring.Persistence.DataComponentDefinitionKind.Unknown">
+            <summary>
+            Not yet defined.
+            </summary>
+        </member>
+        <member name="T:Microsoft.AppMagic.Authoring.Persistence.DataComponentDefinitionJson">
+            <summary>
+            Schematic class which represents a data component definition, i.e. names and template
+            </summary>
+        </member>
+        <member name="T:Microsoft.AppMagic.Authoring.Persistence.DocumentPropertiesJson">
+            <summary>
+            Schematic class for Properties.json
+            </summary>
+        </member>
+        <member name="P:Microsoft.AppMagic.Authoring.Persistence.TemplatesJson.TemplateJson.Name">
+            <summary>
+            Template Name, matches ControlInfoJson.Template.Name
+            </summary>
+        </member>
+        <member name="P:Microsoft.AppMagic.Authoring.Persistence.TemplatesJson.TemplateJson.Version">
+            <summary>
+            Template Version, matches ControlInfoJson.Template.version
+            </summary>
+        </member>
+        <member name="P:Microsoft.AppMagic.Authoring.Persistence.TemplatesJson.TemplateJson.Template">
+            <summary>
+            Stringified XML control template, from _oam.xml files in PowerApps Codebase
+            </summary>
+        </member>
+        <member name="T:Microsoft.AppMagic.Authoring.Persistence.ThemesJson">
+            <summary>
+            Schematic class for Themes.json
+            </summary>
+        </member>
+    </members>
+</doc>

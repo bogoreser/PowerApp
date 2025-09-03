@@ -1,0 +1,322 @@
+"'f33412c5-bae9-4d98-bf6a-6da9e6915fe0' As TestSuite":
+    Description: =""
+    DisplayName: ="2. Test Project Overview Screen"
+
+    "'6b4c73d8-f942-47f6-a2f1-5d3e88eb694f' As TestCase":
+        Description: ="This test case is intended for preparing the test environment. The flow is used exclusively in this test!"
+        DisplayName: ="Searching Specific Project"
+
+        Step2 As TestStep:
+            Description: ="Recreate Test Project Instance"
+            Screen: =Project Overview Screen
+            Value: |-
+                ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Frankfurt_Search");
+                Navigate('Project Overview Screen', ScreenTransition.None);
+                'CreateProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Frankfurt_Search");
+                Navigate('Project Overview Screen', ScreenTransition.None);
+
+        Step3 As TestStep:
+            Description: ="Select 'btnSearch'"
+            Value: =Select('btnIconButtonFilterIconPOS');
+
+        Step4 As TestStep:
+            Description: ="Search for 'Germany_Klinikum Frankfurt_Search"
+            Screen: =Project Overview Screen
+            Value: |-
+                =SetProperty(cmbFilterCountry.SelectedItems, LookUp(colProjectCountries, Country = "Germany"));
+                SetProperty('cmbFilterCustomers'.SelectedItems, ["Klinikum Frankfurt"]);
+                SetProperty('txtSearchInputProject'.Text, "Search");
+
+        Step1 As TestStep:
+            Description: ="Verify that the found project is 'Germany_Klinikum Frankfurt_Search'"
+            Value: |-
+                =Assert(galProject.AllItemsCount = 1, "There should be only one item with the name 'Germany_Klinikum Frankfurt_Search'.");
+                Assert(galProject.Selected.Name = "Germany_Klinikum Frankfurt_Search","The selected item's Name should be 'Germany_Klinikum Frankfurt_Search'.");
+
+        Step5 As TestStep:
+            Description: ="Clear search filter"
+            Value: |-
+                =SetProperty(cmbFilterCountry.SelectedItems, Table());
+                SetProperty('cmbFilterCustomers'.SelectedItems, Table());
+                SetProperty('txtSearchInputProject'.Text, "");
+                Select('btnIconButtonFilterIconPOS');
+
+        Step6 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Frankfurt_Search");
+
+    "'7a68641f-0dd2-4a3d-b860-cabf595b6d33' As TestCase":
+        Description: =""
+        DisplayName: ="Auto Redirect based on region, country and zone permission"
+
+        Step1 As TestStep:
+            Description: ="Init Dummy-Test Data"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Clear(colProjectQuotes);
+                ClearCollect(colProjects, [
+                    {
+                        Id: "1",
+                        Name: "Germany_Bundesregierung_MRT",
+                        ProjectName: "MRT",
+                        CustomerName: "Bundesregierung",
+                        Region: "Europe, Middle East",
+                        Zone: "CWE",
+                        Country: "Germany"
+                    },
+                    {
+                        Id: "2",
+                        Name: "Germany_Bundestag_MRT",
+                        ProjectName: "MRT",
+                        CustomerName: "Bundestag",
+                        Region: "Europe, Middle East",
+                        Zone: "CWE",
+                        Country: "Germany"
+                    },
+                    {
+                        Id: "3",
+                        Name: "Switzerland_Kanton Bern_XRay",
+                        ProjectName: "XRay",
+                        CustomerName: "Kanton Bern",
+                        Region: "Europe, Middle East",
+                        Zone: "CWE",
+                        Country: "Switzerland"
+                    },
+                    {
+                        Id: "4",
+                        Name: "Italy_Ministero dell'Economia e delle Finanze_Wassersprudler",
+                        ProjectName: "Wassersprudler",
+                        CustomerName: "Ministero dell'Economia e delle Finanze",
+                        Region: "Europe, Middle East",
+                        Zone: "SEU",
+                        Country: "Italy"
+                    },
+                    {
+                        Id: "5",
+                        Name: "USA_Oval Office_Rettungshubschrauber",
+                        ProjectName: "Rettungshubschrauber",
+                        CustomerName: "Oval Office",
+                        Region: "America",
+                        Zone: "North America",
+                        Country: "USA"
+                    },
+                    {
+                        Id: "6",
+                        Name: "Australia_Opera House_Krankenwagen",
+                        ProjectName: "Krankenwagen",
+                        CustomerName: "Opera House",
+                        Region: "Asia Pacific Japan",
+                        Zone: "Australia",
+                        Country: "Australia"
+                    },
+                    {
+                        Id: "7",
+                        Name: "New Zealand_Christchurch City Council_MRT",
+                        ProjectName: "MRT",
+                        CustomerName: "Christchurch City Council",
+                        Region: "Asia Pacific Japan",
+                        Zone: "Australia",
+                        Country: "New Zealand"
+                    }
+                ]);
+                ClearCollect(colProjectRegions, ["Europe, Middle East", "America", "Asia Pacific Japan"]);
+                ClearCollect(colProjectCountries, [
+                    {
+                        Region: "Europe, Middle East",
+                        Zone: "CWE",
+                        Country: "Germany"
+                    },
+                    {
+                        Region: "Europe, Middle East",
+                        Zone: "CWE",
+                        Country: "Switzerland"
+                    },
+                    {
+                        Region: "Europe, Middle East",
+                        Zone: "SEU",
+                        Country: "Italy"
+                    },
+                    {
+                        Region: "America",
+                        Zone: "North America",
+                        Country: "USA"
+                    },
+                    {
+                        Region: "Asia Pacific Japan",
+                        Zone: "Australia",
+                        Country: "Australia"
+                    },
+                    {
+                        Region: "Asia Pacific Japan",
+                        Zone: "Australia",
+                        Country: "New Zealand"
+                    }
+                ]);
+                ClearCollect(colProjectZones, [
+                    {
+                        Region: "Europe, Middle East",
+                        Zone: "CWE"
+                    },
+                    {
+                        Region: "Europe, Middle East",
+                        Zone: "SEU"
+                    },
+                    {
+                        Region: "America",
+                        Zone: "North America"
+                    },
+                    {
+                        Region: "Asia Pacific Japan",
+                        Zone: "Australia"
+                    }
+                ]);
+                ClearCollect(colCustomers, Distinct(colProjects, CustomerName));
+
+        Step2 As TestStep:
+            Description: ="Assert 3 Regions Visible"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(galRegion.Visible);
+                Assert(CountRows(galRegion.AllItems) = 3, "3 regions should be visible");
+
+        Step3 As TestStep:
+            Description: ="Select 'Europe, Middle East'"
+            Screen: =Project Overview Screen
+            Value: =Select('galRegion', 3)
+
+        Step4 As TestStep:
+            Description: ="Assert 2 Zones in 'Europe, Middle East'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbRegion.Text = "Europe, Middle East", "We should be located in 'Europe, Middle East'");
+                Assert(galZone.Visible);
+                Assert(galZone.AllItemsCount = 2, "2 zones should be visible");
+
+        Step5 As TestStep:
+            Description: ="Select 'CWE'"
+            Screen: =Project Overview Screen
+            Value: =Select('galZone', 1)
+
+        Step6 As TestStep:
+            Description: ="Assert 2 countries in 'CWE'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbZone.Text = "CWE", "We should be located in 'CWE'");
+                Assert(galCountry.Visible);
+                Assert(galCountry.AllItemsCount = 2, "2 countries should be visible");
+
+        Step7 As TestStep:
+            Description: ="Select 'Germany'"
+            Screen: =Project Overview Screen
+            Value: =Select('galCountry', 1)
+
+        Step8 As TestStep:
+            Description: ="Assert 2 projects in 'Germany'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbCountry.Text = "Germany", "We should be located in 'Germany'");
+                Assert(galProject.Visible);
+                Assert(galProject.AllItemsCount = 2, "2 project(s) should be visible");
+
+        Step9 As TestStep:
+            Description: ="Return to Zones of 'Europe, Middle East'"
+            Screen: =Project Overview Screen
+            Value: =Select('btnBreadcrumbZone')
+
+        Step10 As TestStep:
+            Description: ="Select 'SEU'"
+            Screen: =Project Overview Screen
+            Value: =Select('galZone', 2, 'lblTitleZone')
+
+        Step11 As TestStep:
+            Description: ="Assert autoredirectred to 'Italy' because there is only one country in 'SEU'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbCountry.Text = "Italy", "We should be located in 'Italy'");
+                Assert(galProject.Visible);
+                Assert(galProject.AllItemsCount = 1, "1 project(s) should be visible");
+
+        Step12 As TestStep:
+            Description: ="Return to Region overview"
+            Screen: =Project Overview Screen
+            Value: =Select('btnBreadcrumbRegion')
+
+        Step13 As TestStep:
+            Description: ="Select 'Asia Pacific Japan'"
+            Screen: =Project Overview Screen
+            Value: =Select('galRegion', 2, 'lblTitleRegion')
+
+        Step14 As TestStep:
+            Description: ="Assert autoredirectred to Zone 'Australia' because there is only one zone in region 'Asia Pacific Japan'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbZone.Text = "Australia", "We should be located in 'Australia'");
+                Assert(galCountry.Visible);
+                Assert(galCountry.AllItemsCount = 2, "2 countries should be visible");
+
+        Step15 As TestStep:
+            Description: ="Return to Region overview again"
+            Screen: =Project Overview Screen
+            Value: =Select('btnBreadcrumbRegion')
+
+        Step16 As TestStep:
+            Description: ="Select 'America'"
+            Screen: =Project Overview Screen
+            Value: =Select('galRegion', 1)
+
+        Step17 As TestStep:
+            Description: ="Assert autoredirectred to Country 'USA' because there is only one zone and one country in region 'America'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbCountry.Text = "USA", "We should be located in 'USA'");
+                Assert(galProject.Visible);
+                Assert(galProject.AllItemsCount = 1, "1 project(s) should be visible");
+
+        Step24 As TestStep:
+            Description: ="Select 'btnIconButtonFilterIconPOS'"
+            Value: =Select('btnIconButtonFilterIconPOS')
+
+        Step18 As TestStep:
+            Description: ="Set 'cmbFilterCountry'.SelectedItems to 'Germany'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =SetProperty('cmbFilterCountry'.SelectedItems, Table({'Region':"Europe, Middle East",'Zone':"CWE",'Country':"Germany"}))
+
+        Step19 As TestStep:
+            Description: ="Assert be redirected to region because country filter was filtered for a country that is not in the current region"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(galRegion.Visible);
+                Assert(galRegion.AllItemsCount = 1, "Regions should be filtered for that region that contains this country");
+
+        Step20 As TestStep:
+            Description: ="Select 'Europe, Middle East'"
+            Screen: =Project Overview Screen
+            Value: =Select('galRegion', 1)
+
+        Step21 As TestStep:
+            Description: ="Assert autoredirect to country 'Germany' because this is the only country that applies to the current filter"
+            Screen: =Project Overview Screen
+            Value: |-
+                =Assert(btnBreadcrumbCountry.Text = "Germany", "We should be located in 'Germany'");
+                Assert(galProject.Visible);
+                Assert(galProject.AllItemsCount = 2, "2 project(s) should be visible");
+
+        Step23 As TestStep:
+            Description: ="Clear and Close Filter"
+            Screen: =Project Overview Screen
+            Value: |-
+                =SetProperty(cmbFilterCountry.SelectedItems, Table());
+                SetProperty('cmbFilterCustomers'.SelectedItems, Table());
+                SetProperty('txtSearchInputProject'.Text, "");
+                Select('btnIconButtonFilterIconPOS');
+
+        Step22 As TestStep:
+            Description: ="Return to gallery"
+            Screen: =Project Overview Screen
+            Value: =Select('btnBreadcrumbRegion')
+
+        Step25 As TestStep:
+            Description: ="Reload initial data to remove dummy data"
+            Value: =Navigate('Project Overview Screen', ScreenTransition.None)
+

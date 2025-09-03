@@ -1,0 +1,167 @@
+"'5a29ba1e-65b3-405d-8b30-eeaaf3ca8574' As TestSuite":
+    Description: ="This should be the first test to be executed."
+    DisplayName: ="1. Test Create Project Screen"
+
+    "'e5dad80e-445c-4808-b788-134d62e95e56' As TestCase":
+        Description: =""
+        DisplayName: ="Can not save empty required input fields"
+
+        Step1 As TestStep:
+            Description: ="Open Create Project Screen"
+            Screen: =Project Overview Screen
+            Value: =Select(btnAddProject)
+
+        Step3 As TestStep:
+            Description: ="Verify that empty required input fields are not saved"
+            Screen: =Add Project Screen
+            Value: =Assert(btnAddProjectSave.DisplayMode = DisplayMode.Disabled)
+
+        Step2 As TestStep:
+            Description: ="Select 'btnAddProjectCancel'"
+            Screen: =Add Project Screen
+            Value: =Select(btnAddProjectCancel)
+
+        Step4 As TestStep:
+            Description: ="Verify for switching the Screen to 'Add Project Screen'"
+            Screen: =Project Overview Screen
+            Value: =Assert(App.ActiveScreen <> 'Add Project Screen')
+
+    "'3316e3d8-22b7-4f9a-a6a8-b0520bf40d16' As TestCase":
+        Description: =""
+        DisplayName: |-
+            ="Create New Project: Germany_Klinikum Frankfurt_Create Project"
+
+        Step1 As TestStep:
+            Description: ="Delete Project"
+            Screen: =Project Overview Screen
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Berlin_Create Project")
+
+        Step2 As TestStep:
+            Description: ="Select Add new Project Button"
+            Screen: =Project Overview Screen
+            Value: =Select('btnAddProject');
+
+        Step3 As TestStep:
+            Description: ="Verify for the correct screen"
+            Screen: =Add Project Screen
+            Value: =Assert(App.ActiveScreen = 'Add Project Screen');
+
+        Step9 As TestStep:
+            Description: ="Set all fields"
+            Screen: =Add Project Screen
+            Value: |-
+                =SetProperty('txtCustomer'.Text, "Klinikum Berlin");
+                SetProperty('txtProject'.Text, "Create Project");
+                Select('drpCountry');
+                SetProperty('drpCountry'.SelectedText, LookUp(gblMetaData.countries, ThisRecord.Country = "Germany"));
+                SetProperty('txtProjectId'.Text, "12345678");
+                SetProperty('txtDurationOfMaintainance'.Text, "5");
+                SetProperty('txtGenProjectInfo'.Text, "Test");
+
+        Step10 As TestStep:
+            Description: ="Select save new Project"
+            Screen: =Add Project Screen
+            Value: =Select('btnAddProjectSave')
+
+        Step12 As TestStep:
+            Description: ="Verfiy for beeing in the 'Quote Line Edit Screen' after saving"
+            Screen: =Quote Line Edit Screen
+            Value: =Assert(App.ActiveScreen = 'Quote Line Edit Screen')
+
+        Step4 As TestStep:
+            Description: ="Select Back form 'Quote Line Edit Screen'"
+            Screen: =Quote Line Edit Screen
+            Value: =Select('icoBack')
+
+        Step5 As TestStep:
+            Description: ="Select Search"
+            Screen: =Project Overview Screen
+            Value: =Select('btnIconButtonFilterIconPOS')
+
+        Step6 As TestStep:
+            Description: ="Search for 'Germany_Klinikum Berlin_Create Project'"
+            Screen: =Project Overview Screen
+            Value: |-
+                =SetProperty(cmbFilterCountry.SelectedItems, LookUp(colProjectCountries, Country = "Germany"));
+                SetProperty('cmbFilterCustomers'.SelectedItems, ["Klinikum Berlin"]);
+                SetProperty('txtSearchInputProject'.Text, "Create Project");
+
+        Step7 As TestStep:
+            Description: ="Verify for finding the correct project"
+            Screen: =Project Overview Screen
+            Value: =Assert(galProject.AllItemsCount = 1, "There should be only one item with the name 'Germany_Klinikum Berlin_Create Project'.")
+
+        Step8 As TestStep:
+            Description: ="Verify for getting the correct Project with the name 'Germany_Klinikum Berlin_Create Project'"
+            Screen: =Project Overview Screen
+            Value: =Assert(galProject.Selected.Name = "Germany_Klinikum Berlin_Create Project","The selected item's Name should be 'Germany_Klinikum Berlin_Create Project'.")
+
+        Step11 As TestStep:
+            Description: ="Clear and Close Filter"
+            Screen: =Project Overview Screen
+            Value: |-
+                =SetProperty(cmbFilterCountry.SelectedItems, Table());
+                SetProperty('cmbFilterCustomers'.SelectedItems, Table());
+                SetProperty('txtSearchInputProject'.Text, "");
+                Select('btnIconButtonFilterIconPOS');
+
+        Step13 As TestStep:
+            Description: ="Delete Project"
+            Value: ='DeleteProject(IsOnlyUsedInTest)'.Run("Germany_Klinikum Berlin_Create Project")
+
+    "'1721c811-2351-415d-819e-29cd8ce45d8d' As TestCase":
+        Description: =""
+        DisplayName: ="Can not create Project if it contains invalid characters"
+
+        Step1 As TestStep:
+            Description: ="Select 'btnAddProject'"
+            Screen: =Project Overview Screen
+            Value: =Select('btnAddProject')
+
+        Step3 As TestStep:
+            Description: ="Set valid Project Data"
+            Screen: =Add Project Screen
+            Value: |-
+                =SetProperty('txtCustomer'.Text, "Klinikum Berlin");
+                SetProperty('txtProject'.Text, "MRT");
+                SetProperty('drpCountry'.SelectedText, LookUp(gblMetaData.countries, ThisRecord.Country = "Germany"));
+                SetProperty('txtProjectId'.Text, "12345678");
+                SetProperty('txtDurationOfMaintainance'.Text, "5");
+
+        Step5 As TestStep:
+            Description: ="Select 'txtGenProjectInfo'"
+            Screen: =Add Project Screen
+            Value: =Select('txtGenProjectInfo')
+
+        Step6 As TestStep:
+            Description: ="Assert can click save"
+            Screen: =Add Project Screen
+            Value: =Assert(btnAddProjectSave.DisplayMode = DisplayMode.Edit);
+
+        Step7 As TestStep:
+            Description: ="SetProperty - Invalid Customer"
+            Screen: =Add Project Screen
+            Value: =SetProperty('txtCustomer'.Text, "Hallo_Welt");
+
+        Step4 As TestStep:
+            Description: ="Assert can not click save"
+            Screen: =Add Project Screen
+            Value: =Assert(btnAddProjectSave.DisplayMode = DisplayMode.Disabled);
+
+        Step8 As TestStep:
+            Description: ="SetProperty - Invalid Project"
+            Screen: =Add Project Screen
+            Value: |-
+                =SetProperty('txtCustomer'.Text, "Klinikum Berlin");
+                SetProperty('txtProject'.Text, "MRT_V1");
+
+        Step9 As TestStep:
+            Description: ="Assert can not click save"
+            Screen: =Add Project Screen
+            Value: =Assert(btnAddProjectSave.DisplayMode = DisplayMode.Disabled);
+
+        Step2 As TestStep:
+            Description: ="Select 'btnAddProjectCancel'"
+            Screen: =Add Project Screen
+            Value: =Select('btnAddProjectCancel')
+
